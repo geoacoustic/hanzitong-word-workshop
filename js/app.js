@@ -14,7 +14,7 @@ function defaultState(){
     checkins: [],            // 签到日期数组 'YYYY-MM-DD'
     records: {},             // wordId -> {c:对,w:错,last:ts}
     rootLearned: {},         // rootId -> ts
-    pet: { idx:0, sat:70, owned:['cat'], clothes:[], wearing:{hat:false,glasses:false,scarf:false} },
+    pet: { active:'cat', sat:70, owned:['cat'], clothes:[], wearing:{hat:false,glasses:false,scarf:false} },
     daily: {},               // 'YYYY-MM-DD' -> 学习次数
     timeline: [],            // {ts,text}
     totalLearned: 0
@@ -23,7 +23,15 @@ function defaultState(){
 function loadState(){
   try{
     const s = JSON.parse(localStorage.getItem(DB_KEY));
-    if(s && s.pet) return Object.assign(defaultState(), s, {pet:Object.assign(defaultState().pet, s.pet)});
+    if(s && s.pet){
+      const merged = Object.assign(defaultState(), s, {pet:Object.assign(defaultState().pet, s.pet)});
+      // 从旧版本 idx 迁移到 active
+      if(!merged.pet.active || merged.pet.active.indexOf('__')===0){
+        merged.pet.active = PETS[merged.pet.idx||0] ? PETS[merged.pet.idx||0].id : 'cat';
+      }
+      if(!merged.pet.owned.includes(merged.pet.active)) merged.pet.owned.push(merged.pet.active);
+      return merged;
+    }
   }catch(e){}
   return defaultState();
 }
@@ -41,10 +49,11 @@ function toast(msg){
 }
 
 // ---------------- 顶部状态 ----------------
+function activePet(){ return PETS.find(p=>p.id===S.pet.active) || PETS[0]; }
 function refreshChips(){
   document.getElementById('chip-points').innerHTML='⭐ <b>'+S.points+'</b> 积分';
   document.getElementById('chip-streak').innerHTML='🔥 <b>'+streak()+'</b> 天连续';
-  const p=PETS[S.pet.idx];
+  const p=activePet();
   document.getElementById('chip-pet').innerHTML=p.emoji+' '+p.name;
 }
 function streak(){
@@ -55,11 +64,11 @@ function streak(){
 }
 
 // ---------------- 语音 ----------------
-let voices=[];
+let voices=[], currentAccent='en-GB';
 function loadVoices(){ voices=speechSynthesis.getVoices(); }
 if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
 function speak(text, lang){
-  lang = lang || 'en-GB';
+  lang = lang || currentAccent;
   if(!('speechSynthesis' in window)){ toast('此设备不支持发音'); return; }
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
@@ -68,25 +77,32 @@ function speak(text, lang){
   if(v) u.voice=v;
   speechSynthesis.speak(u);
 }
-// 跟读识别
+// 跟读识别：兼容 Safari 的 webkitSpeechRecognition；失败时给出明确提示和可自评回退
 let recog=null, recogBusy=false;
-function listenAndScore(target, done){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ done(null); return; }
+function speechSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function listenAndScore(target, lang, done){
+  const SR=window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ done({error:'unsupported'}); return; }
   if(recogBusy) return;
-  try{
-    recog=new SR(); recog.lang='en-GB'; recog.interimResults=false; recog.maxAlternatives=3;
-  }catch(e){ done(null); return; }
-  recogBusy=true;
+  try{ recog=new SR(); }catch(e){ done({error:'start'}); return; }
+  recog.lang=lang||currentAccent; recog.interimResults=false; recog.maxAlternatives=3;
+  recog.continuous=false;
+  let finished=false;
+  const finish=(payload)=>{
+    if(finished) return; finished=true; recogBusy=false;
+    try{ recog.stop(); }catch(e){}
+    done(payload);
+  };
   recog.onresult=(e)=>{
-    recogBusy=false;
     const alts=[];
     for(let i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript);
-    done(alts);
+    finish({alts:alts.length?alts:null});
   };
-  recog.onerror=()=>{ recogBusy=false; done(null); };
-  recog.onend=()=>{ recogBusy=false; };
-  try{ recog.start(); }catch(e){ recogBusy=false; done(null); }
+  recog.onerror=(e)=>finish({error:e.error||'error'});
+  recog.onend=()=>finish({error:'no-speech'});
+  recogBusy=true;
+  setTimeout(()=>finish({error:'timeout'}),9000);
+  try{ recog.start(); }catch(e){ finish({error:'start'}); }
 }
 function norm(s){ return (s||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(); }
 function levenshtein(a,b){
@@ -105,20 +121,47 @@ function judgeText(alts, target){
   let best=0, heard='';
   (alts||[]).forEach(t=>{
     const s1=similarity(norm(t),norm(target));
-    // 整句识别时把目标词单独比对
     norm(t).split(' ').forEach(w=>{ const s2=similarity(w,norm(target)); if(s2>s1&&s2>best){best=s2;heard=w;} });
     if(s1>best){best=s1;heard=t;}
   });
   return {score:best, heard:heard};
 }
-function renderScore(el, res, target){
+function renderScore(el, res, id, target){
   const s=res.score;
   const cls=s>=80?'score-hi':(s>=55?'score-mid':'score-lo');
   const word=s>=85?'太棒了！发音超标准 🌟':(s>=55?'不错哦，再接近一点点！💪':'再听一遍标准音，慢慢来～🌱');
   el.innerHTML='<div class="score-ring '+cls+'">'+s+'<small>发音得分</small></div>'+
     '<div class="rec-tip">'+word+(res.heard?'<br>我听到你说的像：「'+res.heard+'」':'')+'</div>';
-  if(s>=80){ addPoints(5,'跟读优秀'); recordWord(target,'c'); }
-  else if(s>=55){ addPoints(2,'跟读练习'); recordWord(target,'w'); }
+  if(s>=80){ addPoints(5,'跟读优秀'); recordWord(id,'c'); }
+  else if(s>=55){ addPoints(2,'跟读练习'); recordWord(id,'w'); }
+  else { recordWord(id,'w'); }
+}
+function bindMic(){
+  const mic=document.getElementById('mic-btn');
+  if(!mic || !wordFocusId) return;
+  const w=WORDS.find(x=>x.id===wordFocusId);
+  const box=document.getElementById('rec-result');
+  mic.addEventListener('click',()=>{
+    speechSynthesis.cancel();
+    mic.classList.add('rec'); mic.disabled=true;
+    box.innerHTML='<div class="rec-tip">🎧 正在听你说「'+w.w+'」…请大声读！</div>';
+    listenAndScore(w.w,currentAccent,(res)=>{
+      mic.classList.remove('rec'); mic.disabled=false;
+      if(res.alts){ renderScore(box,judgeText(res.alts,w.w),w.id,w.w); return; }
+      const map={unsupported:'这个浏览器不支持语音识别。 iPad Safari 请更新系统后重试；也可以点下方「自己评一评」。',
+        'not-allowed':'麦克风权限被拒绝。请在 Safari 设置里允许本网站使用麦克风。',
+        'no-speech':'没有听到声音，请靠近 iPad 大声读一遍～',
+        timeout:'超时啦，再试一次吧～',
+        error:'没听清楚，再试一次吧～'};
+      box.innerHTML='<div class="rec-tip">😥 '+(map[res.error]||map.error)+'</div>';
+    });
+  });
+}
+function selfScore(level,id){
+  if(level==='good'){ addPoints(5,'跟读自评优秀'); recordWord(id,'c'); }
+  else if(level==='ok'){ addPoints(2,'跟读自评练习'); recordWord(id,'w'); }
+  else recordWord(id,'w');
+  toast('已记录，继续保持！');
 }
 
 // ---------------- 学习记录 ----------------
@@ -140,6 +183,7 @@ function wordLearned(id){ return (S.records[id]&&(S.records[id].c+S.records[id].
 const views={};
 let currentTab='home';
 let rootDetailId=null, wordFocusId=null, activeGame=null, gameData=null;
+let currentGrade='全部', wordBackTab='roots';
 
 function nav(tab){
   currentTab=tab; rootDetailId=null; wordFocusId=null; activeGame=null;
@@ -151,13 +195,14 @@ function render(){
   const v=document.getElementById('view');
   v.innerHTML = views[currentTab] ? views[currentTab]() : '';
   if(views[currentTab+'After']) views[currentTab+'After']();
+  bindMic();
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.tab)));
 
 // ---------------- 首页 ----------------
 views.home=function(){
   const doneToday=checkinDone();
-  const p=PETS[S.pet.idx];
+  const p=activePet();
   const week=weekRow();
   const q=DAILY_QUOTES[new Date().getDate()%DAILY_QUOTES.length];
   return `
@@ -165,7 +210,7 @@ views.home=function(){
     <h2>你好，梓桐！今天也要加油哦 💪</h2>
     <div class="muted">每日一句：${q.en} —— ${q.cn}<br><span style="color:#d64570">${q.rootTip}</span></div>
     <div class="pet-line" onclick="nav('pet')">
-      <span class="pet-face">${p.emoji}</span>
+      <img class="mini-pet" src="${p.image}" alt="${p.name}">
       <div><b>${p.name}</b> 说：「${doneToday?'今天已经签过到啦，去学点新单词吧！':'别忘了先签到哦～'}</div>
     </div>
   </div>
@@ -176,6 +221,8 @@ views.home=function(){
   </div>
   <div class="grid2">
     <button class="entry" onclick="nav('roots')"><div class="e-ico">🧩</div><div class="e-t">词根工坊</div><div class="e-d">拆积木·学词根</div></button>
+    <button class="entry" onclick="nav('levels')"><div class="e-ico">📚</div><div class="e-t">分级词库</div><div class="e-d">幼儿园→四六级</div></button>
+    <button class="entry" onclick="nav('particles')"><div class="e-ico">🔵</div><div class="e-t">小品词</div><div class="e-d">on/over/up 怎么讲</div></button>
     <button class="entry" onclick="nav('graph')"><div class="e-ico">🕸️</div><div class="e-t">知识图谱</div><div class="e-d">单词之间的秘密</div></button>
     <button class="entry" onclick="nav('phonics')"><div class="e-ico">🔤</div><div class="e-t">自然拼读</div><div class="e-d">会读就会写</div></button>
     <button class="entry" onclick="nav('games')"><div class="e-ico">🎮</div><div class="e-t">游戏乐园</div><div class="e-d">连线·打怪兽·小厨房</div></button>
@@ -228,17 +275,27 @@ function todayTasks(){
   return t.map(x=>'<div class="muted" style="font-size:13.5px;padding:3px 0">'+x+'</div>').join('');
 }
 
+// ---------------- 分级选项卡 ----------------
+const GRADES=['全部','幼儿园','小学','初中','高中','四六级'];
+function gradeTabs(){
+  return '<div class="grade-tabs">'+GRADES.map(g=>'<button class="grade-tab '+(currentGrade===g?'active':'')+'" onclick="setGrade(\''+g+'\')">'+g+'</button>').join('')+'</div>';
+}
+function setGrade(g){ currentGrade=g; render(); window.scrollTo(0,0); }
+const FREQ_RANK={'高频':0,'中频':1,'低频':2};
+function sortByFreq(list){ return list.slice().sort((a,b)=>(FREQ_RANK[a.freq]||9)-(FREQ_RANK[b.freq]||9)); }
+
 // ---------------- 词根工坊 ----------------
 views.roots=function(){
   if(wordFocusId) return wordCardView(wordFocusId);
   if(rootDetailId) return rootView(rootDetailId);
-  let h=`<input class="searchbar" id="rootsearch" placeholder="🔍 搜索词根或单词，比如：cess / port / 看见">
+  let h=gradeTabs()+`<div class="grade-hint">当前：${currentGrade} —— 词根按高频 → 中频 → 低频排列</div>
+  <input class="searchbar" id="rootsearch" placeholder="🔍 搜索词根或单词，比如：cess / port / 看见">
   <div class="legend"><span><i style="background:#ff8fab"></i>词根家族</span><span>点击任意词根，一起记住它的一串单词！</span></div>`;
-  const q='';
-  ROOTS.forEach(r=>{
+  const list=sortByFreq(ROOTS.filter(r=>currentGrade==='全部'||r.level===currentGrade));
+  list.forEach(r=>{
     const ws=WORDS.filter(w=>w.rootId===r.id);
     const learnedN=ws.filter(w=>wordLearned(w.id)).length;
-    h+=`<button class="root-item" onclick="openRoot('${r.id}')">
+    h+=`<button class="root-item" data-id="${r.id}" onclick="openRoot('${r.id}')">
       <span class="r-emoji">${r.emoji}</span>
       <span class="r-main">
         <div class="r-root">${r.root}</div>
@@ -272,9 +329,19 @@ views.rootsAfter=function(){
     });
   });
 };
-function openRoot(id){ rootDetailId=id; wordFocusId=null; render(); window.scrollTo(0,0); }
-function openWord(id){ wordFocusId=id; render(); window.scrollTo(0,0); }
-function backRoots(){ if(wordFocusId){wordFocusId=null;render();} else {rootDetailId=null;render();} }
+function openRoot(id,from){ rootDetailId=id; wordFocusId=null; if(from) wordBackTab=from; render(); window.scrollTo(0,0); }
+function openWord(id,from){ wordFocusId=id; if(from) wordBackTab=from; render(); window.scrollTo(0,0); }
+function backFromWord(){
+  wordFocusId=null;
+  if(wordBackTab==='roots' && rootDetailId){ render(); return; }
+  if(wordBackTab!==currentTab){
+    currentTab=wordBackTab;
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===currentTab));
+  }
+  render();
+  window.scrollTo(0,0);
+}
+function backRoots(){ if(wordFocusId){backFromWord();} else {rootDetailId=null;render();} }
 
 function rootView(id){
   const r=ROOTS.find(x=>x.id===id);
@@ -286,6 +353,7 @@ function rootView(id){
   <div class="card">
     <h2 style="font-size:22px">${r.emoji} ${r.root} <span class="pill high">${r.freq}</span><span class="pill lv">${r.level}</span></h2>
     <div style="color:#d64570;font-weight:800;font-size:16px;margin:4px 0">=「${r.cn}」</div>
+    ${rootScene(r.id)}
     <div class="story-box">📜 <b>词根小故事（来源）</b><br>${r.story}</div>
     <div class="variant-box" style="margin-top:10px">🔁 <b>变体规律（什么时候换衣服）</b><br>${r.variants}</div>
     <div class="muted" style="margin-top:10px">💡 ${r.tip}</div>
@@ -303,6 +371,15 @@ function rootView(id){
 }
 
 // ---------------- 单词卡 ----------------
+function speakWord(id){ const w=WORDS.find(x=>x.id===id); if(w) speak(w.w); }
+function speakSentence(id){ const w=WORDS.find(x=>x.id===id); if(w) speak(w.sent); }
+function speakPhrase(id,i){ const w=WORDS.find(x=>x.id===id); if(w&&w.phrases[i]) speak(w.phrases[i].p); }
+function speakForm(id,key){ const w=WORDS.find(x=>x.id===id); if(w&&w.forms[key]) speak(w.forms[key]); }
+function sceneForWord(w){
+  if(w.rootId) return rootScene(w.rootId);
+  const p=PARTICLES.find(x=>'particle_'+x.id===w.id);
+  return p ? particleScene(p.id) : rootScene('cess');
+}
 function parseParts(w){
   let h='';
   if(w.prefix){ h+='<span class="parse-part pre">'+w.prefix+'</span><span class="parse-arrow">+</span>'; }
@@ -314,26 +391,43 @@ function parseParts(w){
 function wordCardView(id){
   const w=WORDS.find(x=>x.id===id);
   const m=mastery(id);
-  let h=`<button class="back" onclick="backRoots()">← 返回</button>
+  const r=w.rootId?ROOTS.find(x=>x.id===w.rootId):null;
+  let h=`<button class="back" onclick="backFromWord()">← 返回</button>
   <div class="card word-hero">
     <div class="wh-emoji">${w.emoji}</div>
     <div class="wh-word">${w.w}</div>
     <div class="wh-ipa">${w.ipa}</div>
     <div class="parse-flow">${parseParts(w)}</div>
     <div class="muted">${w.parse} —— ${w.senses[0].note||''}</div>
-    ${w.src.map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">掌握度 ${m}%</span>
+    ${w.src.map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">${w.level}</span><span class="pill ${w.freq==='高频'?'high':(w.freq==='中频'?'mid':'low')}">${w.freq}</span><span class="pill lv">掌握度 ${m}%</span>
     <div class="speak-row">
-      <button class="btn small" onclick="speak('${w.w}','en-GB')">🇬🇧 英式发音</button>
+      <button class="btn small" onclick="speakWord('${w.id}','en-GB')">🇬🇧 英式发音</button>
       <button class="btn small blue" onclick="speak('${w.w}','en-US')">🇺🇸 美式发音</button>
-      <button class="btn small green" onclick="speak('${w.sent}','en-GB')">🔊 读例句</button>
+      <button class="btn small green" onclick="speakSentence('${w.id}')">🔊 读例句</button>
     </div>
   </div>
   <div class="card">
-    <h2>🎤 跟读打分（对着 iPad 读，我来给你评分！）</h2>
+    <h2>🎬 记忆画面（会动的小剧场）</h2>
+    ${sceneForWord(w)}
+    ${r?'<div class="muted" style="text-align:center">这是「'+r.root+' = '+r.cn+'」家族的画面。点下面按钮可回到整个家族。</div>':'<div class="muted" style="text-align:center">小词也有画面：记住它的核心方向，短语就好懂了。</div>'}
+    ${r?'<button class="btn small ghost" style="margin-top:8px" onclick="openRoot(\''+r.id+'\',\''+wordBackTab+'\')">🌳 回到 '+r.root.split(' / ')[0]+' 家族</button>':''}
+  </div>
+  <div class="card">
+    <h2>🎤 跟读打分（对着 iPad 读，我来评分！）</h2>
     <div class="rec-panel" id="rec-panel">
-      <button class="mic-btn" id="mic-btn">🎤</button>
+      <div class="speak-row" style="margin-top:0">
+        <button class="btn small ${currentAccent==='en-GB'?'':'ghost'}" onclick="setAccent('en-GB','${w.id}')">🇬🇧 英音跟读</button>
+        <button class="btn small ${currentAccent==='en-US'?'':'ghost'}" onclick="setAccent('en-US','${w.id}')">🇺🇸 美音跟读</button>
+      </div>
+      <button class="mic-btn" id="mic-btn" style="margin-top:10px">🎤</button>
       <div class="rec-tip">点击麦克风，大声读出「${w.w}」</div>
+      <div class="mic-support">${speechSupported()?'✓ 当前浏览器支持语音识别，首次使用请允许麦克风':'⚠ 当前浏览器不支持语音识别，可用下方「自己评一评」'}</div>
       <div id="rec-result"></div>
+      <div class="speak-row" style="margin-top:12px">
+        <button class="btn small green" onclick="selfScore('good','${w.id}')">👏 我读得很标准 +5</button>
+        <button class="btn small ghost" onclick="selfScore('ok','${w.id}')">🙂 差不多 +2</button>
+        <button class="btn small ghost" onclick="selfScore('try','${w.id}')">🌱 还要多练</button>
+      </div>
     </div>
   </div>
   <div class="card">
@@ -344,7 +438,7 @@ function wordCardView(id){
   ${phrasesView(w)}
   <div class="card">
     <h2>✏️ 例句</h2>
-    <div class="sent-box">${w.sent}<br><button class="btn small ghost" style="margin-top:8px" onclick="speak('${w.sent}','en-GB')">🔊 再听一遍</button></div>
+    <div class="sent-box">${w.sent}<br><button class="btn small ghost" style="margin-top:8px" onclick="speakSentence('${w.id}')">🔊 再听一遍</button></div>
   </div>
   <div class="card">
     <h2>🧪 考考你</h2>
@@ -352,24 +446,25 @@ function wordCardView(id){
   </div>`;
   return h;
 }
+function setAccent(lang,id){ currentAccent=lang; speakWord(id); render(); }
 function formsView(w){
   const f=w.forms||{}; const cards=[];
-  const add=(label,val)=>{ if(val) cards.push('<div class="form-card"><div class="f-label">'+label+'</div><div class="f-val" onclick="speak(\''+val+'\')">'+val+' 🔊</div></div>'); };
-  if(f.plural) add('名词复数',f.plural);
-  if(f.past) add('过去式',f.past);
-  if(f.pp) add('过去分词',f.pp);
-  if(f.ing) add('现在分词',f.ing);
-  if(f.s) add('三单形式',f.s);
-  if(f.comp) add('比较级',f.comp);
-  if(f.sup) add('最高级',f.sup);
+  const add=(label,key)=>{ const val=f[key]; if(val) cards.push('<div class="form-card"><div class="f-label">'+label+'</div><div class="f-val" onclick="speakForm(\''+w.id+'\',\''+key+'\')">'+val+' 🔊</div></div>'); };
+  add('名词复数','plural');
+  add('过去式','past');
+  add('过去分词','pp');
+  add('现在分词','ing');
+  add('三单形式','s');
+  add('比较级','comp');
+  add('最高级','sup');
   if(!cards.length) return '';
   return '<div class="card"><h2>🔄 词形变化（点击可发音）</h2><div class="forms-grid">'+cards.join('')+'</div></div>';
 }
 function phrasesView(w){
   if(!w.phrases||!w.phrases.length) return '';
   let h='<div class="card"><h2>💬 常见短语搭配（为什么是这个意思？）</h2>';
-  w.phrases.forEach(p=>{
-    h+='<div class="phrase-card"><div class="ph-p" onclick="speak(\''+p.p+'\')">🔊 '+p.p+'</div>'+
+  w.phrases.forEach((p,i)=>{
+    h+='<div class="phrase-card"><div class="ph-p" onclick="speakPhrase(\''+w.id+'\','+i+')">🔊 '+p.p+'</div>'+
        '<div class="ph-cn">'+p.cn+'</div><div class="ph-why">🧠 为什么要这样理解：'+p.why+'</div></div>';
   });
   return h+'</div>';
@@ -382,7 +477,7 @@ function miniQuiz(w){
     opts.map((o,i)=>'<button class="quiz-opt" onclick="miniAnswer(this,'+o.ok+')">'+String.fromCharCode(65+i)+'. '+o.c+'</button>').join('');
 }
 function miniAnswer(btn,ok){
-  if(ok){ btn.classList.add('right'); addPoints(3,'答对小测'); recordWord(wordFocusId,'c'); toast('🎉 答对啦！'); const rid=WORDS.find(w=>w.id===wordFocusId).rootId; setTimeout(()=>{wordFocusId=null;rootDetailId=rid;render();},700); }
+  if(ok){ btn.classList.add('right'); addPoints(3,'答对小测'); recordWord(wordFocusId,'c'); toast('🎉 答对啦！'); setTimeout(backFromWord,700); }
   else { btn.classList.add('wrong'); recordWord(wordFocusId,'w'); toast('再想想哦～提示：看词根拆解！'); }
 }
 views.rootsAfterCheck=true;
@@ -392,27 +487,52 @@ views.rootsAfter=function(){
   if(!inp) return;
   inp.addEventListener('input',()=>{
     const q=inp.value.trim().toLowerCase();
-    document.querySelectorAll('.root-item').forEach((el,i)=>{
-      const r=ROOTS[i];
+    document.querySelectorAll('.root-item').forEach(el=>{
+      const r=ROOTS.find(x=>x.id===el.dataset.id);
       const ws=WORDS.filter(w=>w.rootId===r.id).map(w=>w.w).join(' ');
       const hay=(r.root+r.cn+r.tip+ws).toLowerCase();
       el.style.display = (!q||hay.indexOf(q)>=0)?'':'none';
     });
   });
-  const mic=document.getElementById('mic-btn');
-  if(mic && wordFocusId){
-    const target=WORDS.find(w=>w.id===wordFocusId).w;
-    mic.addEventListener('click',()=>{
-      mic.classList.add('rec');
-      document.getElementById('rec-result').innerHTML='<div class="rec-tip">🎧 正在听你说…请大声读！</div>';
-      listenAndScore(target,(alts)=>{
-        mic.classList.remove('rec');
-        const res=judgeText(alts,target);
-        if(!alts){ document.getElementById('rec-result').innerHTML='<div class="rec-tip">😥 没听清（可能不支持麦克风）。<br>可以多听几遍标准音，然后自己大声读 3 次～</div>'; return; }
-        renderScore(document.getElementById('rec-result'),res,target);
-      });
+};
+
+// ---------------- 分级词库 ----------------
+views.levels=function(){
+  if(wordFocusId) return wordCardView(wordFocusId);
+  const list=sortByFreq(WORDS.filter(w=>currentGrade==='全部'||w.level===currentGrade));
+  let h=gradeTabs()+`<div class="grade-hint">${currentGrade} 共 ${list.length} 个单词 · 按高频 → 中频 → 低频排列 · 每个词都有画面和跟读</div>`;
+  ['高频','中频','低频'].forEach(f=>{
+    const group=list.filter(w=>w.freq===f);
+    if(!group.length) return;
+    h+='<div class="card"><h2>'+(f==='高频'?'🔥':(f==='中频'?'⭐':'💎'))+' '+f+'词（'+group.length+'）</h2>';
+    group.forEach(w=>{
+      h+=`<div class="word-chip" onclick="openWord('${w.id}','levels')">
+        <span class="wc-emoji">${w.emoji}</span>
+        <span style="flex:1"><div class="wc-w">${w.w} <span class="pill lv">${w.level}</span></div>
+        <div class="wc-parse">${w.parse||w.senses[0].cn}</div></span>
+        ${wordLearned(w.id)?'<span>✅</span>':''}</div>`;
     });
-  }
+    h+='</div>';
+  });
+  return h;
+};
+
+// ---------------- 小品词：on / over / up 等 ----------------
+views.particles=function(){
+  if(wordFocusId) return wordCardView(wordFocusId);
+  let h=`<div class="card"><h2>🔵 小品词大学问</h2>
+  <div class="muted">on、over、up、out 这些词拼得很短，却是英语短语的"方向钥匙"。<br>
+  先记住它们的<b>核心画面</b>，再看短语就不再是死记硬背——比如 over = 从上方越过，所以 get over = 从困难上面跨过去。</div></div>`;
+  PARTICLES.forEach(p=>{
+    h+=`<div class="card">
+      <h2>${p.emoji} ${p.w} <span class="pill lv">${p.level}</span><span class="pill high">${p.freq}</span></h2>
+      ${particleScene(p.scenes)}
+      <div class="story-box">🎯 <b>核心含义：</b>${p.core}<br><b>为什么能解释短语：</b>${p.why}</div>
+      ${p.uses.map(u=>`<div class="phrase-card"><div class="ph-p" onclick="speak('${u.p.replace(/'/g,'')}')">🔊 ${u.p}</div><div class="ph-cn">${u.cn}</div><div class="ph-why">🧠 ${u.why}</div></div>`).join('')}
+      <button class="btn small" onclick="openWord('particle_${p.id}','particles')">📖 进入 ${p.w} 单词卡（含跟读）</button>
+    </div>`;
+  });
+  return h;
 };
 
 // ---------------- 前后缀弹窗 ----------------
@@ -442,7 +562,8 @@ function checkWord(wname){
 views.graph=function(){
   let h=`<div class="card"><h2>🕸️ 单词知识图谱</h2>
   <div class="muted">中间的粉色圆是<b>词根</b>（家族的姓），蓝色是<b>前缀</b>（方向牌），绿色是<b>后缀</b>（词性标签），白/金色是<b>单词</b>（金色=你已经学过啦）。<br>点击任意圆圈：词根→进入家族；单词→进入单词卡！</div></div>`;
-  let svg='<svg id="gsvg" viewBox="0 0 820 2600" style="width:100%;display:block">';
+  const graphH=ROOTS.length*300+260;
+  let svg='<svg id="gsvg" viewBox="0 0 820 '+graphH+'" style="width:100%;display:block">';
   let y=40;
   const edges=[],nodes=[];
   ROOTS.forEach(r=>{
@@ -453,11 +574,11 @@ views.graph=function(){
       const ang=(-Math.PI/2)+i*(Math.PI*2/Math.max(ws.length,3));
       const wx=cx+Math.cos(ang)*rx, wy=cy+Math.sin(ang)*120;
       const cls=wordLearned(w.id)?'word done':'word';
-      nodes.push({x:wx,y:wy,t:w.w,cls:cls,ref:"openWord('"+w.id+"')"});
+      nodes.push({x:wx,y:wy,t:w.w,cls:cls,ref:"openWord('"+w.id+"','graph')"});
       edges.push({x1:cx,y1:cy,x2:wx,y2:wy,strong:true});
       const pre=GRAPH_PREFIX_LINKS[w.id];
       if(pre){
-        const a=(PREFIXES.find(p=>p.id===pre)||{}).p||pre;
+        const a=((PREFIXES.find(p=>p.id===pre)||{}).p||pre).split('/')[0].replace(/-/g,'');
         const px=(wx+cx)/2-40, py=(wy+cy)/2;
         nodes.push({x:px,y:py,t:a,cls:'pre',ref:"showAffix('pre','"+pre+"')"});
         edges.push({x1:cx,y1:cy,x2:px,y2:py});
@@ -466,9 +587,18 @@ views.graph=function(){
     });
     // 词根相关后缀
     const sfx=SUFFIXES[0];
-    nodes.push({x:cx-190,y:cy-95,t:sfx.p,cls:'suf',ref:"showAffix('suf','"+sfx.id+"')"});
+    nodes.push({x:cx-190,y:cy-95,t:sfx.p.split('/')[0].replace('-',''),cls:'suf',ref:"showAffix('suf','"+sfx.id+"')"});
     edges.push({x1:cx,y1:cy,x2:cx-190,y2:cy-95});
     y+=300;
+  });
+  // 小品词家族：短语的"方向钥匙"
+  const pcy=y+80;
+  nodes.push({x:410,y:pcy,t:'小品词',cls:'root',ref:"nav('particles')"});
+  PARTICLES.forEach((p,i)=>{
+    const ang=(-Math.PI/2)+i*(Math.PI*2/PARTICLES.length);
+    const px=410+Math.cos(ang)*260, py=pcy+Math.sin(ang)*90;
+    nodes.push({x:px,y:py,t:p.w,cls:'pre',ref:"openWord('particle_"+p.id+"','particles')"});
+    edges.push({x1:410,y1:pcy,x2:px,y2:py});
   });
   edges.forEach(e=>svg+='<line class="edge'+(e.strong?' strong':'')+'" x1="'+e.x1+'" y1="'+e.y1+'" x2="'+e.x2+'" y2="'+e.y2+'"/>');
   nodes.forEach(n=>{
@@ -714,59 +844,73 @@ function gameResult(){
   </div>`;
 }
 
-// ---------------- 宠物小屋 ----------------
+// ---------------- 宠物小屋（分阶段解锁，真实图片） ----------------
 function checkEvolution(){
   let changed=false;
-  for(let i=PETS.length-1;i>=0;i--){
-    if(S.points>=PETS[i].need && S.pet.owned.indexOf(PETS[i].id)<0){ S.pet.owned.push(PETS[i].id); changed=true; }
-  }
-  if(changed){
-    const newIdx=Math.max(...PETS.map((p,i)=>S.points>=p.need?i:-1));
-    if(newIdx>S.pet.idx){
-      S.pet.idx=newIdx;
-      logT('🎉 宠物进化成了 '+PETS[newIdx].name+'！');
-      setTimeout(()=>toast('🎉 恭喜！'+PETS[newIdx].emoji+' '+PETS[newIdx].name+' 解锁啦！'),600);
+  PETS.forEach(p=>{
+    if(S.points>=p.need && S.pet.owned.indexOf(p.id)<0){
+      S.pet.owned.push(p.id); changed=true;
+      logT('🎉 解锁新宠物：'+p.name);
+      setTimeout(()=>toast('🎉 解锁 '+p.emoji+' '+p.name+'！去宠物小屋看看它吧'),500);
     }
-    save();
+  });
+  if(changed) save();
+}
+function activatePet(id){
+  if(!S.pet.owned.includes(id)){
+    const p=PETS.find(x=>x.id===id);
+    toast('还差 ⭐'+(p.need-S.points)+' 积分才能解锁 '+p.name+'！');
+    return;
   }
+  S.pet.active=id; save();
+  toast('已切换到 '+activePet().name); render();
 }
 views.pet=function(){
-  const p=PETS[S.pet.idx];
-  const next=PETS[S.pet.idx+1];
+  const p=activePet();
   const sat=Math.max(0,Math.min(100,S.pet.sat));
   const hat=S.pet.wearing.hat?'<span class="pet-hat">🎩</span>':'';
   const gl=S.pet.wearing.glasses?'<span class="pet-hat" style="top:auto;bottom:52px;font-size:28px">👓</span>':'';
   const sc=S.pet.wearing.scarf?'<span class="pet-hat" style="top:auto;bottom:40px;font-size:30px">🧣</span>':'';
+  const next=PETS.find(pt=>!S.pet.owned.includes(pt.id));
   return `<div class="pet-stage">
     ${hat}${gl}${sc}
-    <span class="pet-big">${p.emoji}</span>
+    <img class="pet-photo" src="${p.image}" alt="${p.name}">
+    <div class="pet-credit">图片：${p.photoCredit} · Wikimedia Commons</div>
     <div class="pet-name">${p.name}</div>
     <div class="pet-evo">${p.desc}</div>
-    <div class="muted" style="margin-top:8px">🍔 饱食度</div>
+    <div class="muted" style="margin-top:8px">🍔 饱食度（所有伙伴共用）</div>
     <div class="sat-bar"><div class="sat-fill" style="width:${sat}%"></div></div>
     <div class="muted">${sat>=80?'吃得饱饱的，学习更有劲！':(sat>=40?'有点饿了…喂点吃的吧':'好饿好饿！快喂我～')}</div>
+  </div>
+  <div class="card"><h2>🐾 我的宠物伙伴（点已解锁的切换）</h2>
+    <div class="pet-grid">${PETS.map(pt=>{
+      const owned=S.pet.owned.includes(pt.id);
+      const on=S.pet.active===pt.id;
+      return `<button class="pet-card ${on?'active':''} ${owned?'':'locked'}" onclick="activatePet('${pt.id}')">
+        <img src="${pt.image}" alt="${pt.name}">
+        <div class="pc-name">${pt.name} ${on?'⭐':''}</div>
+        <div class="pc-need">${owned?(on?'正在陪你':'点击召唤'):'⭐'+pt.need+' 解锁'}</div>
+      </button>`;
+    }).join('')}</div>
+    <div class="muted" style="text-align:center;margin-top:8px">${next?'再攒 ⭐'+(next.need-S.points)+' 积分解锁 '+next.name:'所有伙伴都已解锁，你已是驯兽大师！'}</div>
   </div>
   <div class="card"><h2>🍖 喂食（用积分买）</h2>
     <div class="shop-row">${FOODS.map(f=>'<button class="shop-item" onclick="buyFood(\''+f.id+'\')">'+f.emoji+' '+f.name+'<br>⭐'+f.price+'（+'+f.sat+'饱食）</button>').join('')}</div>
   </div>
-  <div class="card"><h2>👗 装扮小屋（买过就能穿脱）</h2>
+  <div class="card"><h2>👗 装扮小屋（买过就能穿脱，所有宠物共享）</h2>
     <div class="shop-row">${CLOTHES.map(c=>{
       const owned=S.pet.clothes.indexOf(c.id)>=0;
       const on=S.pet.wearing[c.id];
       return '<button class="shop-item '+(owned?'owned':'')+'" onclick="toggleCloth(\''+c.id+'\')">'+c.emoji+' '+c.name+'<br>'+(owned?(on?'点击脱下':'点击穿上'):'⭐'+c.price+' 购买')+'</button>';
     }).join('')}</div>
-  </div>
-  <div class="card"><h2>🐣 进化之路</h2>
-    <div class="evo-track">${PETS.map((pt,i)=>'<span class="evo-node '+(S.pet.owned.indexOf(pt.id)>=0?'on':'')+'" title="'+pt.name+'（'+pt.need+'分解锁）">'+pt.emoji+'</span>'+(i<PETS.length-1?'<span class="evo-arrow">→</span>':'')).join('')}</div>
-    <div class="muted" style="text-align:center;margin-top:8px">${next?'再攒 ⭐'+(next.need-S.points)+' 积分，'+next.name+'就来了！':'上古神兽已召唤！你就是单词大魔王驯兽师！'}</div>
   </div>`;
 };
 function buyFood(id){
   const f=FOODS.find(x=>x.id===id);
   if(S.points<f.price){ toast('积分不够啦，去学习或玩游戏赚积分吧！'); return; }
   S.points-=f.price; S.pet.sat=Math.min(100,S.pet.sat+f.sat);
-  logT('给'+PETS[S.pet.idx].name+'买了'+f.name);
-  save(); toast(f.emoji+' '+PETS[S.pet.idx].name+'吃得津津有味！'); render();
+  logT('给'+activePet().name+'买了'+f.name);
+  save(); toast(f.emoji+' '+activePet().name+'吃得津津有味！'); render();
 }
 function toggleCloth(id){
   const c=CLOTHES.find(x=>x.id===id);
@@ -802,7 +946,7 @@ views.me=function(){
     }).join('')}
   </div>
   <div class="card"><h2>🎯 薄弱点 & 强化训练</h2>
-    ${weak.length?weak.map(x=>'<div class="weak-card"><span style="font-size:24px">'+x.w.emoji+'</span><div style="flex:1"><b>'+x.w.w+'</b>（'+x.w.senses[0].cn+'）<div class="muted">掌握度 '+x.m+'% —— 建议重新读一遍词根拆解</div></div><button class="btn small" onclick="openWord(\''+x.w.id+'\')">去复习</button></div>').join('')
+    ${weak.length?weak.map(x=>'<div class="weak-card"><span style="font-size:24px">'+x.w.emoji+'</span><div style="flex:1"><b>'+x.w.w+'</b>（'+x.w.senses[0].cn+'）<div class="muted">掌握度 '+x.m+'% —— 建议重新读一遍词根拆解</div></div><button class="btn small" onclick="openWord(\''+x.w.id+'\',\'me\')">去复习</button></div>').join('')
       :'<div class="muted">暂无薄弱点，继续保持！先去词根工坊学几个新单词吧～</div>'}
     <button class="btn green" style="margin-top:6px" onclick="nav('games')">🎮 开始针对性闯关训练</button>
     <div class="muted" style="margin-top:6px">💡 打怪兽和连连看会优先拿你学过的（尤其是错的多的）单词来出题，错越多练越多！</div>

@@ -35,6 +35,8 @@
   <nav class="tabbar">
     <button class="tab active" data-tab="home">🏠<span>小窝</span></button>
     <button class="tab" data-tab="roots">🧩<span>词根工坊</span></button>
+    <button class="tab" data-tab="levels">📚<span>分级词库</span></button>
+    <button class="tab" data-tab="particles">🔵<span>小品词</span></button>
     <button class="tab" data-tab="graph">🕸️<span>知识图谱</span></button>
     <button class="tab" data-tab="phonics">🔤<span>自然拼读</span></button>
     <button class="tab" data-tab="games">🎮<span>游戏乐园</span></button>
@@ -45,6 +47,8 @@
 <div id="toast" class="toast"></div>
 <audio id="fx"></audio>
 <script src="js/data.js"></script>
+<script src="js/data-extra.js"></script>
+<script src="js/visuals.js"></script>
 <script src="js/app.js"></script>
 <script>
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }

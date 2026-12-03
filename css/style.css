@@ -242,3 +242,78 @@ body{
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none!important}
+
+/* ============ 动画小画面 ============ */
+.scene-wrap{position:relative;margin:10px 0;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:#fff6f8}
+.scene-wrap svg{width:100%;display:block;height:auto}
+.scene-label{position:absolute;right:8px;bottom:6px;font-size:10px;color:#a49bb5;background:rgba(255,255,255,.75);padding:2px 7px;border-radius:8px}
+.anim-walk{animation:walkBob 1.2s ease-in-out infinite}
+.anim-walk .leg-a{animation:legA .6s ease-in-out infinite alternate}
+.anim-walk .leg-b{animation:legB .6s ease-in-out infinite alternate}
+@keyframes walkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes legA{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes legB{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
+.anim-slide{animation:slideArrow 1.6s ease-in-out infinite}
+@keyframes slideArrow{0%,100%{opacity:.45;transform:translateX(-6px)}50%{opacity:1;transform:translateX(6px)}}
+.anim-wave{animation:waveMove 2s ease-in-out infinite}
+.anim-wave.d2{animation-delay:.6s}
+@keyframes waveMove{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+.anim-eye{animation:eyeMove 2.4s ease-in-out infinite}
+@keyframes eyeMove{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.anim-throw{animation:throwBall 2s ease-in-out infinite}
+@keyframes throwBall{0%{transform:translate(0,0)}50%{transform:translate(130px,-70px)}100%{transform:translate(200px,0)}}
+.anim-pop,.anim-drop{animation:popDrop 1.8s ease-in-out infinite}
+.anim-pop.d2,.anim-drop.d2{animation-delay:.5s}
+@keyframes popDrop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.06)}}
+.anim-send{animation:sendMove 2s ease-in-out infinite}
+@keyframes sendMove{0%,100%{transform:translateX(0)}50%{transform:translateX(25px)}}
+.anim-spin{animation:spinArrow 3s linear infinite;transform-origin:160px 100px}
+@keyframes spinArrow{to{transform:rotate(360deg)}}
+.anim-bob{animation:walkBob 2s ease-in-out infinite}
+.anim-fade{animation:fadePulse 2s ease-in-out infinite}
+@keyframes fadePulse{0%,100%{opacity:.3}50%{opacity:1}}
+.anim-write{animation:writeMove 2s ease-in-out infinite;transform-origin:110px 110px}
+@keyframes writeMove{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.anim-draw{stroke-dasharray:120;animation:drawLine 2.4s ease-in-out infinite}
+@keyframes drawLine{0%{stroke-dashoffset:120}50%,100%{stroke-dashoffset:0}}
+.anim-pulse{animation:heartPulse 1.2s ease-in-out infinite;transform-origin:160px 90px}
+@keyframes heartPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.12)}}
+.anim-grow{animation:growUp 2.4s ease-in-out infinite;transform-origin:160px 120px}
+@keyframes growUp{0%{transform:scaleY(.5)}60%,100%{transform:scaleY(1)}}
+.anim-hand{animation:handTick 3s ease-in-out infinite;transform-origin:160px 88px}
+.anim-hand.d2{animation-duration:8s}
+@keyframes handTick{to{transform:rotate(360deg)}}
+.anim-fold{animation:foldPaper 2s ease-in-out infinite;transform-origin:145px 90px}
+@keyframes foldPaper{0%,100%{transform:rotate(12deg)}50%{transform:rotate(70deg)}}
+.anim-rise{animation:riseUp 2s ease-in-out infinite}
+@keyframes riseUp{0%{transform:translateY(35px)}100%{transform:translateY(-10px);opacity:.2}}
+.anim-out{animation:outMove 2s ease-in-out infinite}
+@keyframes outMove{0%,100%{transform:translateX(-10px)}50%{transform:translateX(25px)}}
+.anim-in{animation:inMove 2s ease-in-out infinite}
+@keyframes inMove{0%{transform:translateX(-45px);opacity:.2}100%{transform:translateX(0);opacity:1}}
+.anim-fall{animation:fallDown 2s ease-in-out infinite}
+@keyframes fallDown{0%{transform:translateY(-10px)}100%{transform:translateY(55px);opacity:.2}}
+.anim-orbit{animation:orbit 3s linear infinite;transform-origin:160px 85px}
+.anim-orbit.d2{animation-delay:.75s}.anim-orbit.d3{animation-delay:1.5s}.anim-orbit.d4{animation-delay:2.25s}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* ============ 分级选项卡 ============ */
+.grade-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.grade-tabs::-webkit-scrollbar{display:none}
+.grade-tab{flex:0 0 auto;border:2px solid #ffe0e8;background:#fff;color:#8a86a0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.grade-tab.active{background:linear-gradient(135deg,#ff8fab,#ffb26b);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(255,143,171,.4)}
+.grade-hint{font-size:12px;color:var(--muted);margin-bottom:8px}
+
+/* ============ 真实宠物图片 ============ */
+.pet-photo{width:100%;max-width:360px;height:230px;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);display:block;margin:0 auto}
+.pet-credit{font-size:10px;color:#a49bb5;text-align:center;margin-top:5px}
+.pet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pet-card{background:#fff;border-radius:18px;padding:10px;text-align:center;box-shadow:var(--shadow);border:3px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s}
+.pet-card:active{transform:scale(.96)}
+.pet-card.active{border-color:var(--pink)}
+.pet-card.locked{filter:grayscale(.8);opacity:.65;cursor:not-allowed}
+.pet-card img{width:100%;height:95px;object-fit:cover;border-radius:12px}
+.pet-card .pc-name{font-weight:900;font-size:13px;margin-top:6px}
+.pet-card .pc-need{font-size:10.5px;color:var(--muted)}
+.mic-support{font-size:11px;color:var(--muted);margin-top:6px}
+.mini-pet{width:56px;height:56px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:var(--shadow)}

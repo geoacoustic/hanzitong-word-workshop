@@ -135,6 +135,18 @@ body{
 .score-mid{background:radial-gradient(circle,#ffd76e,#f0a63a)}
 .score-lo{background:radial-gradient(circle,#ff9d9d,#e57373)}
 .rec-tip{font-size:12.5px;color:var(--muted);margin-top:6px}
+.wave-box{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:40px;margin:10px auto 4px}
+.wave-box i{display:block;width:4px;height:6px;border-radius:3px;background:linear-gradient(180deg,#ff9db4,#ffb26b);transition:height .08s linear}
+.rec-count{font-size:11.5px;color:#d64570;font-weight:700;margin-top:2px}
+.score-dims{margin:12px auto 0;max-width:260px}
+.dim-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:11.5px;font-weight:700}
+.dim-row span{width:56px;text-align:left;color:var(--muted)}
+.dim-track{flex:1;height:9px;background:#f0ebf5;border-radius:99px;overflow:hidden}
+.dim-fill{height:100%;border-radius:99px;transition:width .4s}
+.dim-fill.good{background:linear-gradient(90deg,#7ed6c2,#4caf7d)}
+.dim-fill.mid{background:linear-gradient(90deg,#ffd76e,#f0a63a)}
+.dim-fill.bad{background:linear-gradient(90deg,#ffb08f,#e57373)}
+.dim-row b{width:24px;text-align:right;color:#5b4a8f}
 
 /* ---------- 知识图谱 ---------- */
 .graph-wrap{overflow:auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}

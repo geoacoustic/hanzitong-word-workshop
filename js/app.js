@@ -80,32 +80,92 @@ function speak(text, lang){
   if(v) u.voice=v;
   speechSynthesis.speak(u);
 }
-// 跟读识别：兼容 Safari 的 webkitSpeechRecognition；失败时给出明确提示和可自评回退
-let recog=null, recogBusy=false;
+// 跟读双通道：语音识别（准确度） + 本地音量分析（表现分，识别失败也能评分）
 function speechSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
-function listenAndScore(target, lang, done){
-  const SR=window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ done({error:'unsupported'}); return; }
-  if(recogBusy) return;
-  try{ recog=new SR(); }catch(e){ done({error:'start'}); return; }
-  recog.lang=lang||currentAccent; recog.interimResults=false; recog.maxAlternatives=3;
-  recog.continuous=false;
-  let finished=false;
-  const finish=(payload)=>{
-    if(finished) return; finished=true; recogBusy=false;
-    try{ recog.stop(); }catch(e){}
-    done(payload);
-  };
+function micSupported(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext||window.webkitAudioContext)); }
+function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+// ---- 通道 B：本地麦克风音量采样（离线可用，是超时兜底的核心）----
+let audioCtx=null, analyser=null, micStream=null, sampleTimer=null, samples=[];
+async function startMeter(){
+  if(!micSupported()) return false;
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const AC=window.AudioContext||window.webkitAudioContext;
+    audioCtx=new AC(); if(audioCtx.state==='suspended'){ try{ await audioCtx.resume(); }catch(e){} }
+    const src=audioCtx.createMediaStreamSource(micStream);
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=.2;
+    src.connect(analyser);
+    samples=[];
+    const buf=new Uint8Array(analyser.fftSize);
+    sampleTimer=setInterval(()=>{
+      analyser.getByteTimeDomainData(buf);
+      let sum=0,peak=0;
+      for(let i=0;i<buf.length;i++){ const v=(buf[i]-128)/128; sum+=v*v; if(Math.abs(v)>peak) peak=Math.abs(v); }
+      const rms=Math.sqrt(sum/buf.length);
+      samples.push({rms:rms,peak:peak});
+      drawWave(rms);
+    },50);
+    return true;
+  }catch(e){ return false; }
+}
+function stopMeter(){
+  if(sampleTimer){ clearInterval(sampleTimer); sampleTimer=null; }
+  if(micStream){ try{ micStream.getTracks().forEach(t=>t.stop()); }catch(e){} micStream=null; }
+  if(audioCtx){ try{ audioCtx.close(); }catch(e){} audioCtx=null; }
+  analyser=null;
+}
+function drawWave(rms){
+  const box=document.getElementById('wave-box'); if(!box||!box.children.length) return;
+  const bars=box.children, lvl=Math.min(1,rms*6);
+  for(let i=0;i<bars.length-1;i++) bars[i].style.height=bars[i+1].style.height;
+  bars[bars.length-1].style.height=(6+lvl*30)+'px';
+}
+function waveHTML(){
+  let h='<div class="wave-box" id="wave-box">';
+  for(let i=0;i<24;i++) h+='<i></i>';
+  return h+'</div>';
+}
+function analyzeMeter(){
+  if(!samples.length) return null;
+  const n=samples.length, rms=samples.map(s=>s.rms);
+  const peak=Math.max.apply(null,samples.map(s=>s.peak));
+  const sorted=rms.slice().sort((a,b)=>a-b), med=sorted[Math.floor(n/2)];
+  const thr=Math.max(0.02,med*0.6,0.015);
+  const voiced=rms.filter(v=>v>thr).length, ratio=voiced/n;
+  let seg=0,prev=false;
+  rms.forEach(v=>{ const on=v>thr; if(on&&!prev) seg++; prev=on; });
+  const dur=n*0.05;
+  const loud=clamp(Math.round((peak-0.05)/0.5*100),0,100);
+  const sustain=clamp(Math.round(ratio*100),0,100);
+  const fluency=clamp(Math.round(100-Math.max(0,seg-2)*18),0,100);
+  const complete=clamp(Math.round(dur/1.2*100),0,100);
+  const score=Math.round(loud*.3+sustain*.3+fluency*.2+complete*.2);
+  return {loud:loud,sustain:sustain,fluency:fluency,complete:complete,score:score,dur:Math.round(dur*10)/10,voiced:voiced};
+}
+
+// ---- 通道 A：语音识别（拿到文本→算准确度）----
+let recog=null, recogBusy=false;
+function listen(lang,onText,onEnd,onError){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||recogBusy){ if(onError) onError(); return null; }
+  try{ recog=new SR(); }catch(e){ if(onError) onError(); return null; }
+  recog.lang=lang||currentAccent;
+  recog.interimResults=true; recog.maxAlternatives=3; recog.continuous=false;
+  const texts=[];
   recog.onresult=(e)=>{
-    const alts=[];
-    for(let i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript);
-    finish({alts:alts.length?alts:null});
+    let gotFinal=false;
+    for(let i=0;i<e.results.length;i++){
+      const r=e.results[i], t=(r[0]&&r[0].transcript||'').trim();
+      if(t){ texts.push(t); if(onText) onText(t); if(r.isFinal) gotFinal=true; }
+    }
+    if(gotFinal&&onEnd) onEnd();
   };
-  recog.onerror=(e)=>finish({error:e.error||'error'});
-  recog.onend=()=>finish({error:'no-speech'});
+  recog.onerror=()=>{ if(onError) onError(); };
+  recog.onend=()=>{ if(onEnd) onEnd(); };
   recogBusy=true;
-  setTimeout(()=>finish({error:'timeout'}),9000);
-  try{ recog.start(); }catch(e){ finish({error:'start'}); }
+  try{ recog.start(); }catch(e){ recogBusy=false; if(onError) onError(); return null; }
+  return { stop(){ try{ recog.stop(); }catch(e){} recogBusy=false; }, texts(){ return texts.slice(); } };
 }
 function norm(s){ return (s||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(); }
 function levenshtein(a,b){
@@ -129,36 +189,96 @@ function judgeText(alts, target){
   });
   return {score:best, heard:heard};
 }
-function renderScore(el, res, id, target){
+function dimRow(label,v){
+  const c=v>=75?'good':(v>=45?'mid':'bad');
+  return '<div class="dim-row"><span>'+label+'</span><div class="dim-track"><div class="dim-fill '+c+'" style="width:'+v+'%"></div></div><b>'+v+'</b></div>';
+}
+function renderScore(el,res,id,target){
   const s=res.score;
   const cls=s>=80?'score-hi':(s>=55?'score-mid':'score-lo');
   const word=s>=85?'太棒了！发音超标准 🌟':(s>=55?'不错哦，再接近一点点！💪':'再听一遍标准音，慢慢来～🌱');
-  el.innerHTML='<div class="score-ring '+cls+'">'+s+'<small>发音得分</small></div>'+
-    '<div class="rec-tip">'+word+(res.heard?'<br>我听到你说的像：「'+res.heard+'」':'')+'</div>';
+  let detail='';
+  if(res.meter){
+    const m=res.meter;
+    detail='<div class="score-dims">'+dimRow('🔊 响亮',m.loud)+dimRow('⏱️ 持续',m.sustain)+dimRow('🎵 流畅',m.fluency)+dimRow('✅ 完整',m.complete)+'</div>';
+  }
+  const label=res.meterOnly?'跟读表现分':'发音得分';
+  const heard=res.heard?'<br>👂 我听到你说：「'+res.heard+'」':'';
+  const meterNote=res.meterOnly?'<div class="rec-tip">📱 这次没识别出文字，先按你的声音表现打分。多练几遍，发音会越来越准！</div>':'';
+  const accNote=(!res.meterOnly&&res.meter)?'<div class="rec-tip">上面是发音准确度，下面是你读得响亮/流畅程度～</div>':'';
+  el.innerHTML='<div class="score-ring '+cls+'">'+s+'<small>'+label+'</small></div>'+
+    '<div class="rec-tip">'+word+heard+'</div>'+meterNote+accNote+detail;
   if(s>=80){ addPoints(5,'跟读优秀'); recordWord(id,'c'); }
   else if(s>=55){ addPoints(2,'跟读练习'); recordWord(id,'w'); }
   else { recordWord(id,'w'); }
+}
+let readSession=null;
+function finishRead(reason){
+  const s=readSession; if(!s||s.done) return;
+  s.done=true; clearInterval(s.tick);
+  if(s.rec) s.rec.stop();
+  const meter=analyzeMeter();
+  stopMeter();
+  const mic=document.getElementById('mic-btn');
+  if(mic){ mic.classList.remove('rec'); mic.textContent='🎤'; mic.disabled=false; }
+  const box=document.getElementById('rec-result');
+  const w=WORDS.find(x=>x.id===wordFocusId);
+  if(!box||!w) return;
+  const alts=s.alts.slice();
+  // ① 有识别文本 → 准确度为主，声音表现为辅
+  if(alts.length){
+    const j=judgeText(alts,w.w);
+    const finalScore=meter?Math.round(j.score*.65+meter.score*.35):j.score;
+    renderScore(box,{score:finalScore,heard:j.heard,meter:meter},w.id,w.w);
+    return;
+  }
+  // ② 无文字但录到声音 → 表现分兜底（关键：不再"超时无评价"）
+  if(meter && meter.voiced>2){
+    renderScore(box,{score:meter.score,meter:meter,meterOnly:true},w.id,w.w);
+    return;
+  }
+  // ③ 真没声音 → 明确提示 + 自评引导
+  const map={
+    timeout:'刚才没听到声音。请靠近 iPad，点麦克风后大声读一遍～',
+    'not-allowed':'麦克风权限被拒绝。请在 Safari 设置里允许本网站使用麦克风，或用下方自评。',
+    unsupported:'这个浏览器不支持语音识别。请用 iPad Safari，或用下方「自己评一评」。'
+  };
+  box.innerHTML='<div class="rec-tip">😥 '+(map[reason]||'没太听清，再大声读一遍，或用下方自评～')+'</div>';
+}
+function startRead(w){
+  if(readSession) return;
+  const box=document.getElementById('rec-result'), mic=document.getElementById('mic-btn');
+  mic.classList.add('rec'); mic.textContent='⏹'; mic.disabled=false;
+  const deadline=Date.now()+15000;
+  box.innerHTML='<div class="rec-tip">🎧 大声读「'+w.w+'」…读完点 ⏹ 或等 15 秒自动评分</div>'+waveHTML()+
+    '<div class="rec-count" id="rec-count">还有 15 秒</div><div class="rec-tip" id="live-heard"></div>';
+  const session={alts:[],done:false,rec:null};
+  readSession=session;
+  session.tick=setInterval(()=>{
+    const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    const c=document.getElementById('rec-count'); if(c) c.textContent='还有 '+left+' 秒 · 读完点 ⏹';
+    if(left<=0) finishRead('timeout');
+  },300);
+  // 本地音量采样（先请求麦克风，作为兜底）
+  startMeter().then(ok=>{
+    if(session.done){ stopMeter(); return; }
+    if(!ok){ const lh=document.getElementById('live-heard'); if(lh) lh.textContent='⚠ 没拿到麦克风，只能用语音识别评分'; }
+  });
+  // 语音识别（并行）
+  session.rec=listen(currentAccent,(t)=>{
+    session.alts.push(t);
+    const lh=document.getElementById('live-heard'); if(lh) lh.textContent='👂 听到：'+t;
+  },()=>{ if(session.alts.length) finishRead('recognized'); },()=>{ /* 识别报错不急，等声音分析或超时 */ });
 }
 function bindMic(){
   const mic=document.getElementById('mic-btn');
   if(!mic || !wordFocusId) return;
   const w=WORDS.find(x=>x.id===wordFocusId);
-  const box=document.getElementById('rec-result');
-  mic.addEventListener('click',()=>{
+  mic.onclick=()=>{
     speechSynthesis.cancel();
-    mic.classList.add('rec'); mic.disabled=true;
-    box.innerHTML='<div class="rec-tip">🎧 正在听你说「'+w.w+'」…请大声读！</div>';
-    listenAndScore(w.w,currentAccent,(res)=>{
-      mic.classList.remove('rec'); mic.disabled=false;
-      if(res.alts){ renderScore(box,judgeText(res.alts,w.w),w.id,w.w); return; }
-      const map={unsupported:'这个浏览器不支持语音识别。 iPad Safari 请更新系统后重试；也可以点下方「自己评一评」。',
-        'not-allowed':'麦克风权限被拒绝。请在 Safari 设置里允许本网站使用麦克风。',
-        'no-speech':'没有听到声音，请靠近 iPad 大声读一遍～',
-        timeout:'超时啦，再试一次吧～',
-        error:'没听清楚，再试一次吧～'};
-      box.innerHTML='<div class="rec-tip">😥 '+(map[res.error]||map.error)+'</div>';
-    });
-  });
+    if(readSession){ finishRead('manual'); return; }
+    startRead(w);
+  };
 }
 function selfScore(level,id){
   if(level==='good'){ addPoints(5,'跟读自评优秀'); recordWord(id,'c'); }
@@ -188,8 +308,13 @@ let currentTab='home';
 let rootDetailId=null, wordFocusId=null, activeGame=null, gameData=null;
 let currentGrade='全部', wordBackTab='roots', currentSource='全部教材';
 
+function stopReading(){
+  if(readSession){ readSession.done=true; clearInterval(readSession.tick); if(readSession.rec) readSession.rec.stop(); readSession=null; }
+  stopMeter();
+}
 function nav(tab){
   currentTab=tab; rootDetailId=null; wordFocusId=null; activeGame=null;
+  stopReading();
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   render();
   window.scrollTo(0,0);
@@ -205,6 +330,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>nav(
 
 // ---------------- 首页 ----------------
 views.home=function(){
+  if(wordFocusId) return wordCardView(wordFocusId);
   const doneToday=checkinDone();
   const p=activePet();
   const week=weekRow();
@@ -333,9 +459,10 @@ views.rootsAfter=function(){
     });
   });
 };
-function openRoot(id,from){ rootDetailId=id; wordFocusId=null; if(from) wordBackTab=from; render(); window.scrollTo(0,0); }
-function openWord(id,from){ wordFocusId=id; if(from) wordBackTab=from; render(); window.scrollTo(0,0); }
+function openRoot(id,from){ stopReading(); rootDetailId=id; wordFocusId=null; if(from) wordBackTab=from; render(); window.scrollTo(0,0); }
+function openWord(id,from){ stopReading(); wordFocusId=id; if(from) wordBackTab=from; render(); window.scrollTo(0,0); }
 function backFromWord(){
+  stopReading();
   wordFocusId=null;
   if(wordBackTab==='roots' && rootDetailId){ render(); return; }
   if(wordBackTab!==currentTab){
@@ -431,7 +558,7 @@ function wordCardView(id){
       </div>
       <button class="mic-btn" id="mic-btn" style="margin-top:10px">🎤</button>
       <div class="rec-tip">点击麦克风，大声读出「${w.w}」</div>
-      <div class="mic-support">${speechSupported()?'✓ 当前浏览器支持语音识别，首次使用请允许麦克风':'⚠ 当前浏览器不支持语音识别，可用下方「自己评一评」'}</div>
+      <div class="mic-support">${micSupported()?'✓ 会同时用「语音识别 + 声音分析」评分：即使没听清文字，也能根据你读的响亮/流畅程度给分。首次请允许麦克风':'⚠ 当前浏览器拿不到麦克风，仍可用下方「自己评一评」'}</div>
       <div id="rec-result"></div>
       <div class="speak-row" style="margin-top:12px">
         <button class="btn small green" onclick="selfScore('good','${w.id}')">👏 我读得很标准 +5</button>

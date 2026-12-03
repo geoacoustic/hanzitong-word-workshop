@@ -50,6 +50,9 @@ function toast(msg){
 
 // ---------------- 顶部状态 ----------------
 function activePet(){ return PETS.find(p=>p.id===S.pet.active) || PETS[0]; }
+function float3dOn(){ return S.pet.float3d!==false; }
+window.onPet3DHide=function(){ S.pet.float3d=false; save(); const pv=document.getElementById('float3d-toggle'); if(pv) pv.textContent='💤 开启悬浮 3D 小宠'; };
+function toggle3D(){ S.pet.float3d=!float3dOn(); save(); if(window.Pet3D) window.Pet3D.sync(); render(); toast(float3dOn()?'3D 小宠已悬浮到页面，拖动旋转、轻点互动～':'3D 小宠已收起'); }
 function refreshChips(){
   document.getElementById('chip-points').innerHTML='⭐ <b>'+S.points+'</b> 积分';
   document.getElementById('chip-streak').innerHTML='🔥 <b>'+streak()+'</b> 天连续';
@@ -183,7 +186,7 @@ function wordLearned(id){ return (S.records[id]&&(S.records[id].c+S.records[id].
 const views={};
 let currentTab='home';
 let rootDetailId=null, wordFocusId=null, activeGame=null, gameData=null;
-let currentGrade='全部', wordBackTab='roots';
+let currentGrade='全部', wordBackTab='roots', currentSource='全部教材';
 
 function nav(tab){
   currentTab=tab; rootDetailId=null; wordFocusId=null; activeGame=null;
@@ -196,6 +199,7 @@ function render(){
   v.innerHTML = views[currentTab] ? views[currentTab]() : '';
   if(views[currentTab+'After']) views[currentTab+'After']();
   bindMic();
+  if(window.Pet3D) window.Pet3D.sync();
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.tab)));
 
@@ -371,7 +375,13 @@ function rootView(id){
 }
 
 // ---------------- 单词卡 ----------------
-function speakWord(id){ const w=WORDS.find(x=>x.id===id); if(w) speak(w.w); }
+function examFreq(w){
+  // 生活高频：幼儿园/小学/初中常见词；考试词：高中/四六级或新概念三/四
+  const examSrc=(w.src||[]).some(s=>/新概念[三四]/.test(s));
+  if(w.level==='高中'||w.level==='四六级'||examSrc) return {tag:'考试常考',cls:'src'};
+  return {tag:'生活常用',cls:'lv'};
+}
+function speakWord(id,lang){ const w=WORDS.find(x=>x.id===id); if(w) speak(w.w,lang); }
 function speakSentence(id){ const w=WORDS.find(x=>x.id===id); if(w) speak(w.sent); }
 function speakPhrase(id,i){ const w=WORDS.find(x=>x.id===id); if(w&&w.phrases[i]) speak(w.phrases[i].p); }
 function speakForm(id,key){ const w=WORDS.find(x=>x.id===id); if(w&&w.forms[key]) speak(w.forms[key]); }
@@ -399,7 +409,7 @@ function wordCardView(id){
     <div class="wh-ipa">${w.ipa}</div>
     <div class="parse-flow">${parseParts(w)}</div>
     <div class="muted">${w.parse} —— ${w.senses[0].note||''}</div>
-    ${w.src.map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">${w.level}</span><span class="pill ${w.freq==='高频'?'high':(w.freq==='中频'?'mid':'low')}">${w.freq}</span><span class="pill lv">掌握度 ${m}%</span>
+    ${w.src.map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">${w.level}</span><span class="pill ${w.freq==='高频'?'high':(w.freq==='中频'?'mid':'low')}">${w.freq}</span><span class="pill ${examFreq(w).cls}">${examFreq(w).tag}</span><span class="pill lv">掌握度 ${m}%</span>
     <div class="speak-row">
       <button class="btn small" onclick="speakWord('${w.id}','en-GB')">🇬🇧 英式发音</button>
       <button class="btn small blue" onclick="speak('${w.w}','en-US')">🇺🇸 美式发音</button>
@@ -447,6 +457,15 @@ function wordCardView(id){
   return h;
 }
 function setAccent(lang,id){ currentAccent=lang; speakWord(id); render(); }
+const FORM_RULES={
+  plural:'一般加 -s；s/x/ch/sh 结尾加 -es；辅音+y 结尾变 y 为 ies',
+  past:'规则动词加 -ed；e 结尾只加 -d；辅音+y 变 ied；重读闭音节双写末字母',
+  pp:'过去分词常与过去式同形（-ed）；不规则动词需单独记忆',
+  ing:'一般加 -ing；不发音的 e 结尾去掉 e 再加；重读闭音节双写末字母',
+  s:'主语是第三人称单数时，一般加 -s；s/x/ch/sh 结尾加 -es',
+  comp:'两者比较用比较级：短词加 -er，长词用 more',
+  sup:'三者及以上比较用最高级：短词加 -est，长词用 most'
+};
 function formsView(w){
   const f=w.forms||{}; const cards=[];
   const add=(label,key)=>{ const val=f[key]; if(val) cards.push('<div class="form-card"><div class="f-label">'+label+'</div><div class="f-val" onclick="speakForm(\''+w.id+'\',\''+key+'\')">'+val+' 🔊</div></div>'); };
@@ -458,7 +477,8 @@ function formsView(w){
   add('比较级','comp');
   add('最高级','sup');
   if(!cards.length) return '';
-  return '<div class="card"><h2>🔄 词形变化（点击可发音）</h2><div class="forms-grid">'+cards.join('')+'</div></div>';
+  const rules=Object.keys(FORM_RULES).filter(k=>f[k]).map(k=>'<div class="muted" style="font-size:11.5px;padding:3px 0">• <b>'+({plural:'复数',past:'过去式',pp:'过去分词',ing:'现在分词',s:'三单',comp:'比较级',sup:'最高级'}[k])+'</b>：'+FORM_RULES[k]+'</div>').join('');
+  return '<div class="card"><h2>🔄 词形变化（点击可发音）</h2><div class="forms-grid">'+cards.join('')+'</div>'+(rules?'<div class="variant-box" style="margin-top:10px">📐 <b>变化规律</b><br>'+rules+'</div>':'')+'</div>';
 }
 function phrasesView(w){
   if(!w.phrases||!w.phrases.length) return '';
@@ -496,11 +516,22 @@ views.rootsAfter=function(){
   });
 };
 
+const SOURCES=['全部教材','新概念英语','课本'];
+function sourceTabs(){
+  return '<div class="grade-tabs" style="margin-top:2px">'+SOURCES.map(s=>'<button class="grade-tab '+(currentSource===s?'active':'')+'" onclick="setSource(\''+s+'\')">'+s+'</button>').join('')+'</div>';
+}
+function setSource(s){ currentSource=s; render(); }
+function matchSource(w){
+  if(currentSource==='全部教材') return true;
+  if(currentSource==='新概念英语') return (w.src||[]).some(x=>/新概念/.test(x));
+  if(currentSource==='课本') return (w.src||[]).some(x=>/课本|PEP|三年级起点/.test(x));
+  return true;
+}
 // ---------------- 分级词库 ----------------
 views.levels=function(){
   if(wordFocusId) return wordCardView(wordFocusId);
-  const list=sortByFreq(WORDS.filter(w=>currentGrade==='全部'||w.level===currentGrade));
-  let h=gradeTabs()+`<div class="grade-hint">${currentGrade} 共 ${list.length} 个单词 · 按高频 → 中频 → 低频排列 · 每个词都有画面和跟读</div>`;
+  const list=sortByFreq(WORDS.filter(w=>(currentGrade==='全部'||w.level===currentGrade)&&matchSource(w)));
+  let h=gradeTabs()+sourceTabs()+`<div class="grade-hint">${currentGrade} · ${currentSource} 共 ${list.length} 个单词 · 按高频 → 中频 → 低频排列 · 每个词都有画面和跟读</div>`;
   ['高频','中频','低频'].forEach(f=>{
     const group=list.filter(w=>w.freq===f);
     if(!group.length) return;
@@ -658,10 +689,23 @@ views.games=function(){
   <div class="card"><h2>🏆 游戏积分榜（本地）</h2><div class="muted">当前积分：⭐ ${S.points} —— 快去宠物小屋兑换奖励吧！</div></div>`;
 };
 function startGame(g){ activeGame=g; gameData=null; render(); }
+// 薄弱点优先：错得越多，权重越高；没学过的词保底少量混入
 function pickWords(n){
   const learned=WORDS.filter(w=>S.records[w.id]);
   const pool=learned.length>=n?learned:WORDS;
-  return pool.slice().sort(()=>Math.random()-0.5).slice(0,n);
+  const weight=w=>{
+    const r=S.records[w.id]; if(!r) return 1;
+    const wrong=r.w||0, correct=r.c||0;
+    return 1 + wrong*3 - Math.min(correct,3)*0.5; // 错1次≈多3倍机会，答对越多权重略降
+  };
+  const chosen=[], rest=pool.slice();
+  while(chosen.length<n && rest.length){
+    const total=rest.reduce((s,w)=>s+Math.max(0.2,weight(w)),0);
+    let r=Math.random()*total, idx=0;
+    for(;idx<rest.length;idx++){ r-=Math.max(0.2,weight(rest[idx])); if(r<=0) break; }
+    chosen.push(rest.splice(Math.min(idx,rest.length-1),1)[0]);
+  }
+  return chosen;
 }
 
 // ---- 连连看 ----
@@ -872,13 +916,24 @@ views.pet=function(){
   const gl=S.pet.wearing.glasses?'<span class="pet-hat" style="top:auto;bottom:52px;font-size:28px">👓</span>':'';
   const sc=S.pet.wearing.scarf?'<span class="pet-hat" style="top:auto;bottom:40px;font-size:30px">🧣</span>':'';
   const next=PETS.find(pt=>!S.pet.owned.includes(pt.id));
-  return `<div class="pet-stage">
-    ${hat}${gl}${sc}
-    <img class="pet-photo" src="${p.image}" alt="${p.name}">
-    <div class="pet-credit">图片：${p.photoCredit} · Wikimedia Commons</div>
-    <div class="pet-name">${p.name}</div>
+  return `<div class="pet-stage p3d-home">
+    <div class="p3d-stage-label">🪄 3D 立体伙伴 · 拖动可转圈</div>
+    <div class="p3d-stage-wrap">
+      <canvas id="pet3d-stage" class="p3d-stage-canvas" width="260" height="260"></canvas>
+      <div class="p3d-wear">${hat}${gl}${sc}</div>
+    </div>
+    <div class="p3d-stage-actions">
+      <button class="btn small" onclick="Pet3D.spin()">🔄 转一圈</button>
+      <button class="btn small blue" onclick="Pet3D.pat()">👋 摸摸它</button>
+    </div>
+    <div class="pet-name">${p.name} <span class="pill lv">3D</span></div>
     <div class="pet-evo">${p.desc}</div>
-    <div class="muted" style="margin-top:8px">🍔 饱食度（所有伙伴共用）</div>
+    <div class="pet-photo-row">
+      <img class="pet-photo-thumb" src="${p.image}" alt="${p.name}真实照片">
+      <span class="pet-credit">真实原型：${p.photoCredit}</span>
+    </div>
+    <button class="btn small ghost" id="float3d-toggle" style="margin-top:8px" onclick="toggle3D()">${float3dOn()?'✅ 悬浮中 · 点此收起':'💤 开启悬浮 3D 小宠'}</button>
+    <div class="muted" style="margin-top:6px">🍔 饱食度（所有伙伴共用）</div>
     <div class="sat-bar"><div class="sat-fill" style="width:${sat}%"></div></div>
     <div class="muted">${sat>=80?'吃得饱饱的，学习更有劲！':(sat>=40?'有点饿了…喂点吃的吧':'好饿好饿！快喂我～')}</div>
   </div>

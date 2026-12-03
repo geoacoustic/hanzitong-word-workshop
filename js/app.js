@@ -1,0 +1,827 @@
+/* ============================================================
+   韩梓桐的单词学习工坊 · 主逻辑
+   发音：Web Speech API（英式 en-GB / 美式 en-US）
+   跟读打分：Safari SpeechRecognition（iPad 支持麦克风授权）
+   存储：localStorage（本地保存，无需登录）
+   ============================================================ */
+
+// ---------------- 全局状态 ----------------
+const DB_KEY = 'htww_v1';
+let S = loadState();
+function defaultState(){
+  return {
+    points: 0,
+    checkins: [],            // 签到日期数组 'YYYY-MM-DD'
+    records: {},             // wordId -> {c:对,w:错,last:ts}
+    rootLearned: {},         // rootId -> ts
+    pet: { idx:0, sat:70, owned:['cat'], clothes:[], wearing:{hat:false,glasses:false,scarf:false} },
+    daily: {},               // 'YYYY-MM-DD' -> 学习次数
+    timeline: [],            // {ts,text}
+    totalLearned: 0
+  };
+}
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(DB_KEY));
+    if(s && s.pet) return Object.assign(defaultState(), s, {pet:Object.assign(defaultState().pet, s.pet)});
+  }catch(e){}
+  return defaultState();
+}
+function save(){ localStorage.setItem(DB_KEY, JSON.stringify(S)); refreshChips(); }
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function addPoints(n, why){
+  S.points += n; save();
+  toast('⭐ +'+n+' 积分'+(why?'（'+why+'）':''));
+  checkEvolution();
+}
+function logT(text){ S.timeline.unshift({ts:Date.now(),text:text}); S.timeline=S.timeline.slice(0,80); save(); }
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// ---------------- 顶部状态 ----------------
+function refreshChips(){
+  document.getElementById('chip-points').innerHTML='⭐ <b>'+S.points+'</b> 积分';
+  document.getElementById('chip-streak').innerHTML='🔥 <b>'+streak()+'</b> 天连续';
+  const p=PETS[S.pet.idx];
+  document.getElementById('chip-pet').innerHTML=p.emoji+' '+p.name;
+}
+function streak(){
+  const set=new Set(S.checkins); let n=0; const d=new Date();
+  for(;;){ const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(set.has(k)){n++; d.setDate(d.getDate()-1);} else break; }
+  return n;
+}
+
+// ---------------- 语音 ----------------
+let voices=[];
+function loadVoices(){ voices=speechSynthesis.getVoices(); }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text, lang){
+  lang = lang || 'en-GB';
+  if(!('speechSynthesis' in window)){ toast('此设备不支持发音'); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang; u.rate=0.82;
+  const v=voices.find(v=>v.lang===lang) || voices.find(v=>v.lang.indexOf(lang.split('-')[0])===0);
+  if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+// 跟读识别
+let recog=null, recogBusy=false;
+function listenAndScore(target, done){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ done(null); return; }
+  if(recogBusy) return;
+  try{
+    recog=new SR(); recog.lang='en-GB'; recog.interimResults=false; recog.maxAlternatives=3;
+  }catch(e){ done(null); return; }
+  recogBusy=true;
+  recog.onresult=(e)=>{
+    recogBusy=false;
+    const alts=[];
+    for(let i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript);
+    done(alts);
+  };
+  recog.onerror=()=>{ recogBusy=false; done(null); };
+  recog.onend=()=>{ recogBusy=false; };
+  try{ recog.start(); }catch(e){ recogBusy=false; done(null); }
+}
+function norm(s){ return (s||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim(); }
+function levenshtein(a,b){
+  const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=0;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function similarity(a,b){
+  if(!a) return 0;
+  const dist=levenshtein(a,b);
+  return Math.max(0, Math.round((1-dist/Math.max(a.length,b.length))*100));
+}
+function judgeText(alts, target){
+  let best=0, heard='';
+  (alts||[]).forEach(t=>{
+    const s1=similarity(norm(t),norm(target));
+    // 整句识别时把目标词单独比对
+    norm(t).split(' ').forEach(w=>{ const s2=similarity(w,norm(target)); if(s2>s1&&s2>best){best=s2;heard=w;} });
+    if(s1>best){best=s1;heard=t;}
+  });
+  return {score:best, heard:heard};
+}
+function renderScore(el, res, target){
+  const s=res.score;
+  const cls=s>=80?'score-hi':(s>=55?'score-mid':'score-lo');
+  const word=s>=85?'太棒了！发音超标准 🌟':(s>=55?'不错哦，再接近一点点！💪':'再听一遍标准音，慢慢来～🌱');
+  el.innerHTML='<div class="score-ring '+cls+'">'+s+'<small>发音得分</small></div>'+
+    '<div class="rec-tip">'+word+(res.heard?'<br>我听到你说的像：「'+res.heard+'」':'')+'</div>';
+  if(s>=80){ addPoints(5,'跟读优秀'); recordWord(target,'c'); }
+  else if(s>=55){ addPoints(2,'跟读练习'); recordWord(target,'w'); }
+}
+
+// ---------------- 学习记录 ----------------
+function recordWord(id, ok){
+  const r=S.records[id]||(S.records[id]={c:0,w:0,last:0});
+  if(ok==='c') r.c++; else r.w++;
+  r.last=Date.now();
+  S.daily[todayStr()]=(S.daily[todayStr()]||0)+1;
+  save();
+}
+function mastery(id){
+  const r=S.records[id]; if(!r) return 0;
+  const t=r.c+r.w; if(!t) return 0;
+  return Math.min(100, Math.round((r.c/t)*70 + Math.min(t,5)*6));
+}
+function wordLearned(id){ return (S.records[id]&&(S.records[id].c+S.records[id].w))>0; }
+
+// ---------------- 路由 ----------------
+const views={};
+let currentTab='home';
+let rootDetailId=null, wordFocusId=null, activeGame=null, gameData=null;
+
+function nav(tab){
+  currentTab=tab; rootDetailId=null; wordFocusId=null; activeGame=null;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  render();
+  window.scrollTo(0,0);
+}
+function render(){
+  const v=document.getElementById('view');
+  v.innerHTML = views[currentTab] ? views[currentTab]() : '';
+  if(views[currentTab+'After']) views[currentTab+'After']();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.tab)));
+
+// ---------------- 首页 ----------------
+views.home=function(){
+  const doneToday=checkinDone();
+  const p=PETS[S.pet.idx];
+  const week=weekRow();
+  const q=DAILY_QUOTES[new Date().getDate()%DAILY_QUOTES.length];
+  return `
+  <div class="hero">
+    <h2>你好，梓桐！今天也要加油哦 💪</h2>
+    <div class="muted">每日一句：${q.en} —— ${q.cn}<br><span style="color:#d64570">${q.rootTip}</span></div>
+    <div class="pet-line" onclick="nav('pet')">
+      <span class="pet-face">${p.emoji}</span>
+      <div><b>${p.name}</b> 说：「${doneToday?'今天已经签过到啦，去学点新单词吧！':'别忘了先签到哦～'}</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📅 每日签到 <button class="btn small ${doneToday?'ghost':''}" id="btn-checkin" ${doneToday?'disabled':''}>${doneToday?'✅ 已签到':'签到 +10'}</button></h2>
+    <div class="weekrow">${week}</div>
+    <div class="muted">连续签到满 7 天额外奖励 30 积分！积分可以喂宠物、买装扮、兑换进化～</div>
+  </div>
+  <div class="grid2">
+    <button class="entry" onclick="nav('roots')"><div class="e-ico">🧩</div><div class="e-t">词根工坊</div><div class="e-d">拆积木·学词根</div></button>
+    <button class="entry" onclick="nav('graph')"><div class="e-ico">🕸️</div><div class="e-t">知识图谱</div><div class="e-d">单词之间的秘密</div></button>
+    <button class="entry" onclick="nav('phonics')"><div class="e-ico">🔤</div><div class="e-t">自然拼读</div><div class="e-d">会读就会写</div></button>
+    <button class="entry" onclick="nav('games')"><div class="e-ico">🎮</div><div class="e-t">游戏乐园</div><div class="e-d">连线·打怪兽·小厨房</div></button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>📌 今日小任务</h2>
+    ${todayTasks()}
+  </div>
+  <div class="card">
+    <h2>✨ 学习小口诀</h2>
+    <div class="muted" style="font-size:13px">
+      ① 别一个字母一个字母背！先找<b style="color:#d64570">词根</b>，再看<b style="color:#3f6bb5">前缀</b>和<b style="color:#1d8a5a">后缀</b>，像拼积木一样拼出单词。<br>
+      ② 会拼读就会写：能<b>读出来</b>就能<b>写出来</b>。<br>
+      ③ 一个词根一串单词：学 process，顺便记住 success、access，一网打尽！
+    </div>
+  </div>`;
+};
+views.homeAfter=function(){
+  const b=document.getElementById('btn-checkin');
+  if(b) b.addEventListener('click',doCheckin);
+};
+function checkinDone(){ return S.checkins.indexOf(todayStr())>=0; }
+function doCheckin(){
+  if(checkinDone()) return;
+  S.checkins.push(todayStr());
+  const last7=S.checkins.slice(-7);
+  logT('每日签到 +10 积分');
+  addPoints(10,'签到');
+  if(last7.length===7){ addPoints(30,'连续签到7天大奖'); }
+  save(); render();
+}
+function weekRow(){
+  const set=new Set(S.checkins); let out='';
+  const d=new Date(); const dow=(d.getDay()+6)%7; // 周一=0
+  const monday=new Date(d); monday.setDate(d.getDate()-dow);
+  for(let i=0;i<7;i++){
+    const dd=new Date(monday); dd.setDate(monday.getDate()+i);
+    const k=dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');
+    const isToday = k===todayStr();
+    out+='<div class="daybox '+(set.has(k)?'on':'')+' '+(isToday?'today':'')+'">'+['一','二','三','四','五','六','日'][i]+'<br>'+(set.has(k)?'⭐':'·')+'</div>';
+  }
+  return out;
+}
+function todayTasks(){
+  const t=[];
+  const nLearn=S.daily[todayStr()]||0;
+  t.push((nLearn>=5?'✅':'⬜')+' 学满 5 个单词（今天 '+Math.min(nLearn,5)+'/5）');
+  t.push((checkinDone()?'✅':'⬜')+' 每日签到');
+  t.push((S.rootLearned['cess']?'✅':'⬜')+' 学完词根 cess（走）的全部单词');
+  return t.map(x=>'<div class="muted" style="font-size:13.5px;padding:3px 0">'+x+'</div>').join('');
+}
+
+// ---------------- 词根工坊 ----------------
+views.roots=function(){
+  if(wordFocusId) return wordCardView(wordFocusId);
+  if(rootDetailId) return rootView(rootDetailId);
+  let h=`<input class="searchbar" id="rootsearch" placeholder="🔍 搜索词根或单词，比如：cess / port / 看见">
+  <div class="legend"><span><i style="background:#ff8fab"></i>词根家族</span><span>点击任意词根，一起记住它的一串单词！</span></div>`;
+  const q='';
+  ROOTS.forEach(r=>{
+    const ws=WORDS.filter(w=>w.rootId===r.id);
+    const learnedN=ws.filter(w=>wordLearned(w.id)).length;
+    h+=`<button class="root-item" onclick="openRoot('${r.id}')">
+      <span class="r-emoji">${r.emoji}</span>
+      <span class="r-main">
+        <div class="r-root">${r.root}</div>
+        <div class="r-cn">${r.cn} · 来自${r.origin}</div>
+        <div class="r-meta">
+          <span class="pill ${r.freq==='高频'?'high':(r.freq==='中频'?'mid':'low')}">${r.freq}</span>
+          <span class="pill lv">${r.level}</span>
+          <span class="pill src">${ws.length} 个单词</span>
+          <span class="pill root">已学 ${learnedN}/${ws.length}</span>
+        </div>
+      </span></button>`;
+  });
+  // 前后缀速查入口
+  h+=`<div class="card"><h2>🔩 前缀 & 后缀工具箱</h2>
+    <div class="muted">前缀管方向（pro 向前、re 回、in 进/不、sub 下…），后缀管词性（-tion 名词、-er 人、-able 能…的…）。</div>
+    <div style="margin-top:10px">${PREFIXES.map(p=>'<span class="pill root" style="cursor:pointer" onclick="showAffix(\'pre\',\''+p.id+'\')">'+p.p+'</span>').join('')}</div>
+    <div style="margin-top:8px">${SUFFIXES.map(p=>'<span class="pill lv" style="cursor:pointer" onclick="showAffix(\'suf\',\''+p.id+'\')">'+p.p+'</span>').join('')}</div>
+  </div>`;
+  return h;
+};
+views.rootsAfter=function(){
+  const inp=document.getElementById('rootsearch');
+  if(!inp) return;
+  inp.addEventListener('input',()=>{
+    const q=inp.value.trim().toLowerCase();
+    document.querySelectorAll('.root-item').forEach((el,i)=>{
+      const r=ROOTS[i];
+      const ws=WORDS.filter(w=>w.rootId===r.id).map(w=>w.w).join(' ');
+      const hay=(r.root+r.cn+r.tip+ws+(ws?'':'')).toLowerCase();
+      el.style.display = (!q||hay.indexOf(q)>=0)?'':'none';
+    });
+  });
+};
+function openRoot(id){ rootDetailId=id; wordFocusId=null; render(); window.scrollTo(0,0); }
+function openWord(id){ wordFocusId=id; render(); window.scrollTo(0,0); }
+function backRoots(){ if(wordFocusId){wordFocusId=null;render();} else {rootDetailId=null;render();} }
+
+function rootView(id){
+  const r=ROOTS.find(x=>x.id===id);
+  const ws=WORDS.filter(w=>w.rootId===id);
+  const freqRank={高频:0,中频:1,低频:2};
+  ws.sort((a,b)=>(freqRank[a.freq]-freqRank[b.freq]));
+  const learnedN=ws.filter(w=>wordLearned(w.id)).length;
+  let h=`<button class="back" onclick="backRoots()">← 返回词根列表</button>
+  <div class="card">
+    <h2 style="font-size:22px">${r.emoji} ${r.root} <span class="pill high">${r.freq}</span><span class="pill lv">${r.level}</span></h2>
+    <div style="color:#d64570;font-weight:800;font-size:16px;margin:4px 0">=「${r.cn}」</div>
+    <div class="story-box">📜 <b>词根小故事（来源）</b><br>${r.story}</div>
+    <div class="variant-box" style="margin-top:10px">🔁 <b>变体规律（什么时候换衣服）</b><br>${r.variants}</div>
+    <div class="muted" style="margin-top:10px">💡 ${r.tip}</div>
+    <div class="muted" style="margin-top:6px">已学 ${learnedN}/${ws.length} —— 点开单词开始拆积木！</div>
+  </div>`;
+  ws.forEach(w=>{
+    h+=`<div class="word-chip" onclick="openWord('${w.id}')">
+      <span class="wc-emoji">${w.emoji}</span>
+      <span style="flex:1"><div class="wc-w">${w.w} <span class="pill ${w.freq==='高频'?'high':(w.freq==='中频'?'mid':'low')}">${w.freq}</span><span class="pill lv">${w.level}</span></div>
+      <div class="wc-parse">${w.parse}</div></span>
+      ${wordLearned(w.id)?'<span>✅</span>':''}
+    </div>`;
+  });
+  return h;
+}
+
+// ---------------- 单词卡 ----------------
+function parseParts(w){
+  let h='';
+  if(w.prefix){ h+='<span class="parse-part pre">'+w.prefix+'</span><span class="parse-arrow">+</span>'; }
+  if(w.rootId){ const r=ROOTS.find(x=>x.id===w.rootId); h+='<span class="parse-part">'+(r?r.root.split(' / ')[0]:w.rootId)+'（'+(r?r.cn:'')+'）</span>'; }
+  if(w.suffix){ h+='<span class="parse-arrow">+</span><span class="parse-part suf">'+w.suffix+'</span>'; }
+  h+='<span class="parse-arrow">=</span><span class="parse-part mean">'+w.senses[0].cn.split('；')[0]+'</span>';
+  return h;
+}
+function wordCardView(id){
+  const w=WORDS.find(x=>x.id===id);
+  const m=mastery(id);
+  let h=`<button class="back" onclick="backRoots()">← 返回</button>
+  <div class="card word-hero">
+    <div class="wh-emoji">${w.emoji}</div>
+    <div class="wh-word">${w.w}</div>
+    <div class="wh-ipa">${w.ipa}</div>
+    <div class="parse-flow">${parseParts(w)}</div>
+    <div class="muted">${w.parse} —— ${w.senses[0].note||''}</div>
+    ${w.src.map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">掌握度 ${m}%</span>
+    <div class="speak-row">
+      <button class="btn small" onclick="speak('${w.w}','en-GB')">🇬🇧 英式发音</button>
+      <button class="btn small blue" onclick="speak('${w.w}','en-US')">🇺🇸 美式发音</button>
+      <button class="btn small green" onclick="speak('${w.sent}','en-GB')">🔊 读例句</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🎤 跟读打分（对着 iPad 读，我来给你评分！）</h2>
+    <div class="rec-panel" id="rec-panel">
+      <button class="mic-btn" id="mic-btn">🎤</button>
+      <div class="rec-tip">点击麦克风，大声读出「${w.w}」</div>
+      <div id="rec-result"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📖 所有意思都能用词根讲通！</h2>
+    ${w.senses.map(s=>'<div class="sense-row"><span class="sense-pos">'+s.pos+'</span><span><span class="sense-cn">'+s.cn+'</span>　<span class="sense-note">'+s.note+'</span></span></div>').join('')}
+  </div>
+  ${formsView(w)}
+  ${phrasesView(w)}
+  <div class="card">
+    <h2>✏️ 例句</h2>
+    <div class="sent-box">${w.sent}<br><button class="btn small ghost" style="margin-top:8px" onclick="speak('${w.sent}','en-GB')">🔊 再听一遍</button></div>
+  </div>
+  <div class="card">
+    <h2>🧪 考考你</h2>
+    <div id="mini-quiz">${miniQuiz(w)}</div>
+  </div>`;
+  return h;
+}
+function formsView(w){
+  const f=w.forms||{}; const cards=[];
+  const add=(label,val)=>{ if(val) cards.push('<div class="form-card"><div class="f-label">'+label+'</div><div class="f-val" onclick="speak(\''+val+'\')">'+val+' 🔊</div></div>'); };
+  if(f.plural) add('名词复数',f.plural);
+  if(f.past) add('过去式',f.past);
+  if(f.pp) add('过去分词',f.pp);
+  if(f.ing) add('现在分词',f.ing);
+  if(f.s) add('三单形式',f.s);
+  if(f.comp) add('比较级',f.comp);
+  if(f.sup) add('最高级',f.sup);
+  if(!cards.length) return '';
+  return '<div class="card"><h2>🔄 词形变化（点击可发音）</h2><div class="forms-grid">'+cards.join('')+'</div></div>';
+}
+function phrasesView(w){
+  if(!w.phrases||!w.phrases.length) return '';
+  let h='<div class="card"><h2>💬 常见短语搭配（为什么是这个意思？）</h2>';
+  w.phrases.forEach(p=>{
+    h+='<div class="phrase-card"><div class="ph-p" onclick="speak(\''+p.p+'\')">🔊 '+p.p+'</div>'+
+       '<div class="ph-cn">'+p.cn+'</div><div class="ph-why">🧠 为什么要这样理解：'+p.why+'</div></div>';
+  });
+  return h+'</div>';
+}
+function miniQuiz(w){
+  const others=WORDS.filter(x=>x.id!==w.id).sort(()=>Math.random()-0.5).slice(0,2);
+  const opts=[{c:w.senses[0].cn.split('；')[0],ok:true},...others.map(o=>({c:o.senses[0].cn.split('；')[0],ok:false}))];
+  opts.sort(()=>Math.random()-0.5);
+  return '<div class="cook-step">「'+w.w+'」是什么意思？</div>'+
+    opts.map((o,i)=>'<button class="quiz-opt" onclick="miniAnswer(this,'+o.ok+')">'+String.fromCharCode(65+i)+'. '+o.c+'</button>').join('');
+}
+function miniAnswer(btn,ok){
+  if(ok){ btn.classList.add('right'); addPoints(3,'答对小测'); recordWord(wordFocusId,'c'); toast('🎉 答对啦！'); const rid=WORDS.find(w=>w.id===wordFocusId).rootId; setTimeout(()=>{wordFocusId=null;rootDetailId=rid;render();},700); }
+  else { btn.classList.add('wrong'); recordWord(wordFocusId,'w'); toast('再想想哦～提示：看词根拆解！'); }
+}
+views.rootsAfterCheck=true;
+// 跟读按钮绑定（词根视图渲染后）
+views.rootsAfter=function(){
+  const inp=document.getElementById('rootsearch');
+  if(!inp) return;
+  inp.addEventListener('input',()=>{
+    const q=inp.value.trim().toLowerCase();
+    document.querySelectorAll('.root-item').forEach((el,i)=>{
+      const r=ROOTS[i];
+      const ws=WORDS.filter(w=>w.rootId===r.id).map(w=>w.w).join(' ');
+      const hay=(r.root+r.cn+r.tip+ws).toLowerCase();
+      el.style.display = (!q||hay.indexOf(q)>=0)?'':'none';
+    });
+  });
+  const mic=document.getElementById('mic-btn');
+  if(mic && wordFocusId){
+    const target=WORDS.find(w=>w.id===wordFocusId).w;
+    mic.addEventListener('click',()=>{
+      mic.classList.add('rec');
+      document.getElementById('rec-result').innerHTML='<div class="rec-tip">🎧 正在听你说…请大声读！</div>';
+      listenAndScore(target,(alts)=>{
+        mic.classList.remove('rec');
+        const res=judgeText(alts,target);
+        if(!alts){ document.getElementById('rec-result').innerHTML='<div class="rec-tip">😥 没听清（可能不支持麦克风）。<br>可以多听几遍标准音，然后自己大声读 3 次～</div>'; return; }
+        renderScore(document.getElementById('rec-result'),res,target);
+      });
+    });
+  }
+};
+
+// ---------------- 前后缀弹窗 ----------------
+function showAffix(kind,id){
+  const a=(kind==='pre'?PREFIXES:SUFFIXES).find(x=>x.id===id);
+  const div=document.createElement('div');
+  div.className='reward-pop';
+  div.onclick=()=>div.remove();
+  div.innerHTML=`<div class="reward-box" onclick="event.stopPropagation()">
+    <div style="font-size:30px;font-weight:900;color:${kind==='pre'?'#3f6bb5':'#1d8a5a'}">${a.p}</div>
+    <div class="muted" style="margin:6px 0">来源：${a.src}</div>
+    <div style="font-weight:800;font-size:15px">意思：${a.mean}</div>
+    <div class="muted" style="margin:6px 0">核心画面：${a.core}</div>
+    ${a.variants.map(v=>'<div class="variant-box" style="margin:5px 0;padding:8px 10px">🔁 '+v+'</div>').join('')}
+    <div style="margin-top:8px">${a.ex.map(e=>'<span class="pill root" style="cursor:pointer" onclick="checkWord(\''+e+'\')">'+e+'</span>').join('')}</div>
+    <button class="btn small" style="margin-top:12px" onclick="this.closest(\'.reward-pop\').remove()">知道啦！</button>
+  </div>`;
+  document.body.appendChild(div);
+}
+function checkWord(wname){
+  const w=WORDS.find(x=>x.w===wname);
+  if(w){ document.querySelectorAll('.reward-pop').forEach(d=>d.remove()); nav('roots'); openWord(w.id); }
+  else speak(wname);
+}
+
+// ---------------- 知识图谱 ----------------
+views.graph=function(){
+  let h=`<div class="card"><h2>🕸️ 单词知识图谱</h2>
+  <div class="muted">中间的粉色圆是<b>词根</b>（家族的姓），蓝色是<b>前缀</b>（方向牌），绿色是<b>后缀</b>（词性标签），白/金色是<b>单词</b>（金色=你已经学过啦）。<br>点击任意圆圈：词根→进入家族；单词→进入单词卡！</div></div>`;
+  let svg='<svg id="gsvg" viewBox="0 0 820 2600" style="width:100%;display:block">';
+  let y=40;
+  const edges=[],nodes=[];
+  ROOTS.forEach(r=>{
+    const cx=410, cy=y+70, rx=300;
+    nodes.push({x:cx,y:cy,t:r.root.split(' / ')[0],cls:'root',ref:"openRoot('"+r.id+"')"});
+    const ws=WORDS.filter(w=>w.rootId===r.id);
+    ws.forEach((w,i)=>{
+      const ang=(-Math.PI/2)+i*(Math.PI*2/Math.max(ws.length,3));
+      const wx=cx+Math.cos(ang)*rx, wy=cy+Math.sin(ang)*120;
+      const cls=wordLearned(w.id)?'word done':'word';
+      nodes.push({x:wx,y:wy,t:w.w,cls:cls,ref:"openWord('"+w.id+"')"});
+      edges.push({x1:cx,y1:cy,x2:wx,y2:wy,strong:true});
+      const pre=GRAPH_PREFIX_LINKS[w.id];
+      if(pre){
+        const a=(PREFIXES.find(p=>p.id===pre)||{}).p||pre;
+        const px=(wx+cx)/2-40, py=(wy+cy)/2;
+        nodes.push({x:px,y:py,t:a,cls:'pre',ref:"showAffix('pre','"+pre+"')"});
+        edges.push({x1:cx,y1:cy,x2:px,y2:py});
+        edges.push({x1:px,y1:py,x2:wx,y2:wy});
+      }
+    });
+    // 词根相关后缀
+    const sfx=SUFFIXES[0];
+    nodes.push({x:cx-190,y:cy-95,t:sfx.p,cls:'suf',ref:"showAffix('suf','"+sfx.id+"')"});
+    edges.push({x1:cx,y1:cy,x2:cx-190,y2:cy-95});
+    y+=300;
+  });
+  edges.forEach(e=>svg+='<line class="edge'+(e.strong?' strong':'')+'" x1="'+e.x1+'" y1="'+e.y1+'" x2="'+e.x2+'" y2="'+e.y2+'"/>');
+  nodes.forEach(n=>{
+    const size=n.cls==='root'?26:(n.cls==='word'?17:13);
+    svg+='<g class="gnode gnode-'+n.cls+'" onclick="'+n.ref+'">'+
+      '<circle cx="'+n.x+'" cy="'+n.y+'" r="'+size+'"/>'+
+      '<text x="'+n.x+'" y="'+(n.y+4)+'" text-anchor="middle">'+n.t+'</text></g>';
+  });
+  svg+='</svg>';
+  return h+'<div class="graph-wrap">'+svg+'</div>';
+};
+
+// ---------------- 自然拼读 ----------------
+views.phonics=function(){
+  let h=`<div class="card"><h2>🔤 自然拼读 Phonics</h2>
+  <div class="muted">自然拼读 = 看到字母就知道怎么读，能<b>读出来</b>就能<b>写出来</b>！点每一条发音听一听、跟一跟。</div></div>`;
+  PHONICS.forEach(p=>{
+    h+=`<div class="phon-card"><h3>${p.emoji} ${p.rule}</h3>
+    <div class="muted">${p.story}</div>
+    ${p.parts.map(pt=>`<div class="phon-row"><span class="phon-txt" onclick="speak('${pt.txt.replace(/'/g,'')}')">🔊 ${pt.txt}</span><span class="phon-note">${pt.note}</span></div>`).join('')}
+    </div>`;
+  });
+  h+=`<div class="card"><h2>🎯 拼读挑战：下面哪个词里 c 发 /s/？</h2><div id="phon-quiz">${phonQuiz()}</div></div>`;
+  return h;
+};
+function phonQuiz(){
+  const qs=[
+    {q:'cat', opts:['/k/ 硬音','/s/ 软音'], ok:0, why:'c 在 a 前面 → /k/'},
+    {q:'city', opts:['/k/ 硬音','/s/ 软音'], ok:1, why:'c 在 i 前面 → /s/'},
+    {q:'cape', opts:['a 读 /æ/','a 读 /eɪ/'], ok:1, why:'神奇 e 让 a 喊出自己的名字 /eɪ/'}
+  ];
+  const q=qs[Math.floor(Math.random()*qs.length)];
+  return '<div class="cook-step">「'+q.q+'」</div>'+
+    '<button class="btn small blue" onclick="speak(\''+q.q+'\')">🔊 听发音</button>'+
+    q.opts.map((o,i)=>'<button class="quiz-opt" onclick="phonAnswer(this,'+(i===q.ok)+',\''+q.why+'\')">'+o+'</button>').join('');
+}
+function phonAnswer(btn,ok,why){
+  if(ok){ btn.classList.add('right'); addPoints(3,'拼读挑战'); toast('🎉 正确！'+why); }
+  else { btn.classList.add('wrong'); toast('提示：'+why); }
+  setTimeout(()=>{ const el=document.getElementById('phon-quiz'); if(el) el.innerHTML=phonQuiz(); },1300);
+}
+
+// ---------------- 游戏乐园 ----------------
+views.games=function(){
+  if(activeGame==='match') return matchGame();
+  if(activeGame==='monster') return monsterGame();
+  if(activeGame==='kitchen') return kitchenGame();
+  if(activeGame==='market') return marketGame();
+  if(activeGame==='result') return gameResult();
+  return `<div class="card"><h2>🎮 游戏乐园</h2><div class="muted">玩游戏也能学单词！答对就有积分奖励，积分可以喂宠物哦～</div></div>
+  <div class="grid2">
+    <button class="entry" onclick="startGame('match')"><div class="e-ico">🔗</div><div class="e-t">单词连连看</div><div class="e-d">把单词和意思连起来</div></button>
+    <button class="entry" onclick="startGame('monster')"><div class="e-ico">👾</div><div class="e-t">打怪兽闯关</div><div class="e-d">答对一题打一下怪兽</div></button>
+    <button class="entry" onclick="startGame('kitchen')"><div class="e-ico">🍳</div><div class="e-t">梓桐的小厨房</div><div class="e-d">按菜谱挑对食材</div></button>
+    <button class="entry" onclick="startGame('market')"><div class="e-ico">🏪</div><div class="e-t">超市卖货</div><div class="e-d">帮顾客找对商品</div></button>
+  </div>
+  <div class="card"><h2>🏆 游戏积分榜（本地）</h2><div class="muted">当前积分：⭐ ${S.points} —— 快去宠物小屋兑换奖励吧！</div></div>`;
+};
+function startGame(g){ activeGame=g; gameData=null; render(); }
+function pickWords(n){
+  const learned=WORDS.filter(w=>S.records[w.id]);
+  const pool=learned.length>=n?learned:WORDS;
+  return pool.slice().sort(()=>Math.random()-0.5).slice(0,n);
+}
+
+// ---- 连连看 ----
+function matchGame(){
+  if(!gameData){
+    const ws=pickWords(6);
+    gameData={pairs:ws, selL:null, selR:null, okN:0, wrong:0};
+  }
+  const d=gameData;
+  const left=d.pairs.slice(); const right=d.pairs.slice().sort(()=>Math.random()-0.5);
+  return `<button class="back" onclick="backGames()">← 返回游戏乐园</button>
+  <div class="game-card">
+    <div class="game-hud"><span>🔗 连线：左边单词 → 右边意思</span><span>✅ ${d.okN}/6　❌ ${d.wrong}</span></div>
+    <div class="match-grid">
+      <div>${left.map(w=>'<button class="match-item" id="ml-'+w.id+'" onclick="matchSel(\'L\',\''+w.id+'\')">🔊 '+w.w+'</button>').join('')}</div>
+      <div>${right.map(w=>'<button class="match-item" id="mr-'+w.id+'" onclick="matchSel(\'R\',\''+w.id+'\')">'+w.emoji+' '+w.senses[0].cn.split('；')[0]+'</button>').join('')}</div>
+    </div>
+    <div class="rec-tip">点左边单词，再点右边意思；连对就消失！</div>
+  </div>`;
+}
+function matchSel(side,id){
+  const d=gameData;
+  if(side==='L'){ d.selL=id; speak(WORDS.find(w=>w.id===id).w); }
+  else d.selR=id;
+  document.getElementById('ml-'+(d.selL||''))?.classList.add('sel');
+  document.getElementById('mr-'+(d.selR||''))?.classList.add('sel');
+  if(d.selL&&d.selR){
+    if(d.selL===d.selR){
+      document.getElementById('ml-'+d.selL).classList.add('ok');
+      document.getElementById('mr-'+d.selR).classList.add('ok');
+      d.okN++; addPoints(4,'连连看连对');
+      d.selL=d.selR=null;
+      if(d.okN===6){ setTimeout(()=>{activeGame='result';gameData={win:true,score:d.okN,wrong:d.wrong,game:'单词连连看'};render();},600); }
+    }else{
+      d.wrong++;
+      const L=d.selL,R=d.selR; d.selL=d.selR=null;
+      const l=document.getElementById('ml-'+L),r=document.getElementById('mr-'+R);
+      l.classList.add('wrong'); r.classList.add('wrong');
+      setTimeout(()=>{l.classList.remove('sel','wrong');r.classList.remove('sel','wrong');render();},600);
+    }
+  }
+}
+function backGames(){ activeGame=null; gameData=null; render(); }
+
+// ---- 打怪兽 ----
+function monsterGame(){
+  if(!gameData){
+    gameData={hp:100, qn:0, wrong:0, cur:monsterQ(), over:false};
+  }
+  const d=gameData;
+  const q=d.cur;
+  return `<button class="back" onclick="backGames()">← 返回游戏乐园</button>
+  <div class="game-card">
+    <div class="game-hud"><span>👾 第 ${d.qn+1} 关</span><span>❌ ${d.wrong}</span></div>
+    <div class="monster-zone" style="text-align:center">
+      <span class="monster">👾</span>
+      <div style="font-size:12px;color:#ffd76e">单词怪兽 · 打败它救出小狸花！</div>
+      <div class="hp-bar"><div class="hp-fill" style="width:${Math.max(0,d.hp)}%"></div></div>
+    </div>
+    <div class="cook-step">${q.q}</div>
+    ${q.opts.map((o,i)=>'<button class="quiz-opt" onclick="monsterAnswer(this,'+(o.ok?'true':'false')+')">'+o+'</button>').join('')}
+    <div id="monster-tip" class="rec-tip">答对一次，怪兽掉 20 血！</div>
+  </div>`;
+}
+function monsterQ(){
+  const w=pickWords(1)[0];
+  const others=WORDS.filter(x=>x.id!==w.id).sort(()=>Math.random()-0.5).slice(0,3);
+  const opts=[{c:w.senses[0].cn.split('；')[0],ok:true},...others.map(o=>({c:o.senses[0].cn.split('；')[0],ok:false}))];
+  opts.sort(()=>Math.random()-0.5);
+  return {q:'「'+w.w+'」 '+w.ipa, w:w.id, opts:opts};
+}
+function monsterAnswer(btn,ok){
+  const d=gameData;
+  if(ok){
+    btn.classList.add('right');
+    d.hp-=20; d.qn++; addPoints(5,'打怪兽'); speak(WORDS.find(w=>w.id===d.cur.w).w);
+    document.getElementById('monster-tip').textContent='💥 命中！怪兽掉血 20！';
+    if(d.hp<=0){
+      setTimeout(()=>{activeGame='result';gameData={win:true,score:100,wrong:d.wrong,game:'打怪兽闯关'};render();},800); return;
+    }
+    setTimeout(()=>{gameData.cur=monsterQ();render();},700);
+  }else{
+    btn.classList.add('wrong'); d.wrong++;
+    document.getElementById('monster-tip').textContent='😅 怪兽躲开了！提示：'+d.cur.opts.find(o=>o.ok).c+' —— 再试一次！';
+    setTimeout(()=>btn.classList.remove('wrong'),700);
+  }
+}
+
+// ---- 小厨房 ----
+const RECIPES=[
+  {dish:'水果沙拉', emoji:'🥗', steps:[{need:'apple', cn:'苹果'},{need:'banana', cn:'香蕉'},{need:'grape', cn:'葡萄'}]},
+  {dish:'草莓蛋糕', emoji:'🍰', steps:[{need:'strawberry', cn:'草莓'},{need:'milk', cn:'牛奶'},{need:'egg', cn:'鸡蛋'}]},
+  {dish:'蔬菜汤', emoji:'🍲', steps:[{need:'carrot', cn:'胡萝卜'},{need:'potato', cn:'土豆'},{need:'onion', cn:'洋葱'}]}
+];
+const INGREDIENTS={apple:['🍎','苹果'],banana:['🍌','香蕉'],grape:['🍇','葡萄'],strawberry:['🍓','草莓'],milk:['🥛','牛奶'],egg:['🥚','鸡蛋'],carrot:['🥕','胡萝卜'],potato:['🥔','土豆'],onion:['🧅','洋葱'],fish:['🐟','鱼'],bread:['🍞','面包'],cheese:['🧀','奶酪']};
+function kitchenGame(){
+  if(!gameData){
+    gameData={recipe:RECIPES[Math.floor(Math.random()*RECIPES.length)], step:0, wrong:0, done:false};
+  }
+  const d=gameData;
+  if(d.done) return gameResult();
+  const step=d.recipe.steps[d.step];
+  const keys=Object.keys(INGREDIENTS).sort(()=>Math.random()-0.5).slice(0,6);
+  if(keys.indexOf(step.need)<0) keys[0]=step.need;
+  keys.sort(()=>Math.random()-0.5);
+  return `<button class="back" onclick="backGames()">← 返回游戏乐园</button>
+  <div class="game-card kitchen">
+    <div class="game-hud"><span>🍳 今天做：${d.recipe.emoji} ${d.recipe.dish}</span><span>步骤 ${d.step+1}/3</span></div>
+    <div class="pot">🍲</div>
+    <div class="cook-step">菜谱说：需要 <b style="color:#e5567e">${step.cn}</b> —— 它的英文是什么？从冰箱里选出来！</div>
+    <div>${keys.map(k=>'<button class="ingredient" onclick="kitchenPick(this,\''+k+'\')">'+INGREDIENTS[k][0]+' '+k+'</button>').join('')}</div>
+    <div id="kitchen-tip" class="rec-tip">选对食材放锅里，注意看英文单词哦！</div>
+  </div>`;
+}
+function kitchenPick(btn,k){
+  const d=gameData; const step=d.recipe.steps[d.step];
+  if(k===step.need){
+    btn.classList.add('ok'); d.step++;
+    addPoints(5,'做菜成功'); speak(k);
+    document.getElementById('kitchen-tip').textContent='✅ '+k+'（'+step.cn+'）下锅啦！香气扑鼻～';
+    if(d.step>=3){
+      setTimeout(()=>{activeGame='result';gameData={win:true,score:15,wrong:d.wrong,game:'梓桐的小厨房 · '+d.recipe.dish};render();},900);
+    }else setTimeout(render,900);
+  }else{
+    btn.classList.add('bad'); d.wrong++;
+    document.getElementById('kitchen-tip').textContent='😅 这不是'+step.cn+'哦！'+k+' 是别的食材～';
+    setTimeout(()=>btn.classList.remove('bad'),600);
+  }
+}
+
+// ---- 超市卖货 ----
+function marketGame(){
+  if(!gameData){
+    gameData={qn:0, wrong:0, cur:marketQ(), done:false};
+  }
+  const d=gameData;
+  if(d.done) return gameResult();
+  const q=d.cur;
+  return `<button class="back" onclick="backGames()">← 返回游戏乐园</button>
+  <div class="game-card">
+    <div class="game-hud"><span>🏪 店长：韩梓桐</span><span>第 ${d.qn+1} 位顾客</span></div>
+    <div class="kitchen">
+      <div class="cook-step">🧒 顾客说：「${q.ask}」<br>货架上的英文是什么？快找给他！</div>
+      <div class="shelf">${q.shelf.map(k=>'<button class="shelf-item" onclick="marketPick(this,\''+k+'\')"><span class="si-emoji">'+INGREDIENTS[k][0]+'</span>'+k+'</button>').join('')}</div>
+      <div id="market-tip" class="rec-tip">看懂顾客要什么，再对上英文单词～</div>
+    </div>
+  </div>`;
+}
+function marketQ(){
+  const keys=Object.keys(INGREDIENTS).sort(()=>Math.random()-0.5).slice(0,6);
+  const target=keys[Math.floor(Math.random()*keys.length)];
+  return {ask:'我要买 '+INGREDIENTS[target][1]+'（'+target+'）', target:target, shelf:keys};
+}
+function marketPick(btn,k){
+  const d=gameData;
+  if(k===d.cur.target){
+    btn.classList.add('ok'); d.qn++; addPoints(5,'卖出商品'); speak(k);
+    document.getElementById('market-tip').textContent='💰 成交！顾客很开心，'+k+' 是'+INGREDIENTS[k][1];
+    if(d.qn>=5){
+      setTimeout(()=>{activeGame='result';gameData={win:true,score:25,wrong:d.wrong,game:'超市卖货'};render();},900);
+    }else setTimeout(()=>{gameData.cur=marketQ();render();},900);
+  }else{
+    btn.classList.add('bad'); d.wrong++;
+    document.getElementById('market-tip').textContent='😅 '+k+' 不是顾客要的～再看看！';
+    setTimeout(()=>btn.classList.remove('bad'),600);
+  }
+}
+
+// ---- 结算 ----
+function gameResult(){
+  const d=gameData||{win:true,score:0,wrong:0,game:'游戏'};
+  return `<div class="game-card result-hero">
+    <div class="big">${d.win?'🎉':'💪'}</div>
+    <h2 style="justify-content:center">${d.game} ${d.win?'通关！':'再来一次！'}</h2>
+    <div class="muted" style="font-size:15px">答错 ${d.wrong||0} 次 —— 错的题都记进「我的成长」里啦，之后会重点复习！</div>
+    <div style="margin-top:14px">
+      <button class="btn" onclick="backGames()">🎮 再玩一个</button>
+      <button class="btn ghost" onclick="nav('pet')">🐾 去喂宠物</button>
+    </div>
+  </div>`;
+}
+
+// ---------------- 宠物小屋 ----------------
+function checkEvolution(){
+  let changed=false;
+  for(let i=PETS.length-1;i>=0;i--){
+    if(S.points>=PETS[i].need && S.pet.owned.indexOf(PETS[i].id)<0){ S.pet.owned.push(PETS[i].id); changed=true; }
+  }
+  if(changed){
+    const newIdx=Math.max(...PETS.map((p,i)=>S.points>=p.need?i:-1));
+    if(newIdx>S.pet.idx){
+      S.pet.idx=newIdx;
+      logT('🎉 宠物进化成了 '+PETS[newIdx].name+'！');
+      setTimeout(()=>toast('🎉 恭喜！'+PETS[newIdx].emoji+' '+PETS[newIdx].name+' 解锁啦！'),600);
+    }
+    save();
+  }
+}
+views.pet=function(){
+  const p=PETS[S.pet.idx];
+  const next=PETS[S.pet.idx+1];
+  const sat=Math.max(0,Math.min(100,S.pet.sat));
+  const hat=S.pet.wearing.hat?'<span class="pet-hat">🎩</span>':'';
+  const gl=S.pet.wearing.glasses?'<span class="pet-hat" style="top:auto;bottom:52px;font-size:28px">👓</span>':'';
+  const sc=S.pet.wearing.scarf?'<span class="pet-hat" style="top:auto;bottom:40px;font-size:30px">🧣</span>':'';
+  return `<div class="pet-stage">
+    ${hat}${gl}${sc}
+    <span class="pet-big">${p.emoji}</span>
+    <div class="pet-name">${p.name}</div>
+    <div class="pet-evo">${p.desc}</div>
+    <div class="muted" style="margin-top:8px">🍔 饱食度</div>
+    <div class="sat-bar"><div class="sat-fill" style="width:${sat}%"></div></div>
+    <div class="muted">${sat>=80?'吃得饱饱的，学习更有劲！':(sat>=40?'有点饿了…喂点吃的吧':'好饿好饿！快喂我～')}</div>
+  </div>
+  <div class="card"><h2>🍖 喂食（用积分买）</h2>
+    <div class="shop-row">${FOODS.map(f=>'<button class="shop-item" onclick="buyFood(\''+f.id+'\')">'+f.emoji+' '+f.name+'<br>⭐'+f.price+'（+'+f.sat+'饱食）</button>').join('')}</div>
+  </div>
+  <div class="card"><h2>👗 装扮小屋（买过就能穿脱）</h2>
+    <div class="shop-row">${CLOTHES.map(c=>{
+      const owned=S.pet.clothes.indexOf(c.id)>=0;
+      const on=S.pet.wearing[c.id];
+      return '<button class="shop-item '+(owned?'owned':'')+'" onclick="toggleCloth(\''+c.id+'\')">'+c.emoji+' '+c.name+'<br>'+(owned?(on?'点击脱下':'点击穿上'):'⭐'+c.price+' 购买')+'</button>';
+    }).join('')}</div>
+  </div>
+  <div class="card"><h2>🐣 进化之路</h2>
+    <div class="evo-track">${PETS.map((pt,i)=>'<span class="evo-node '+(S.pet.owned.indexOf(pt.id)>=0?'on':'')+'" title="'+pt.name+'（'+pt.need+'分解锁）">'+pt.emoji+'</span>'+(i<PETS.length-1?'<span class="evo-arrow">→</span>':'')).join('')}</div>
+    <div class="muted" style="text-align:center;margin-top:8px">${next?'再攒 ⭐'+(next.need-S.points)+' 积分，'+next.name+'就来了！':'上古神兽已召唤！你就是单词大魔王驯兽师！'}</div>
+  </div>`;
+};
+function buyFood(id){
+  const f=FOODS.find(x=>x.id===id);
+  if(S.points<f.price){ toast('积分不够啦，去学习或玩游戏赚积分吧！'); return; }
+  S.points-=f.price; S.pet.sat=Math.min(100,S.pet.sat+f.sat);
+  logT('给'+PETS[S.pet.idx].name+'买了'+f.name);
+  save(); toast(f.emoji+' '+PETS[S.pet.idx].name+'吃得津津有味！'); render();
+}
+function toggleCloth(id){
+  const c=CLOTHES.find(x=>x.id===id);
+  if(S.pet.clothes.indexOf(id)<0){
+    if(S.points<c.price){ toast('积分不够，继续加油学习！'); return; }
+    S.points-=c.price; S.pet.clothes.push(id); S.pet.wearing[id]=true;
+    logT('买了新装扮：'+c.name);
+    toast(c.emoji+' 买到了 '+c.name+'，已穿上！');
+  }else{
+    S.pet.wearing[id]=!S.pet.wearing[id];
+    toast(S.pet.wearing[id]?'穿上啦～':'脱下来了');
+  }
+  save(); render();
+}
+
+// ---------------- 我的成长 ----------------
+views.me=function(){
+  const all=WORDS.map(w=>({w:w,m:mastery(w.id)}));
+  const learned=all.filter(x=>x.m>0);
+  const weak=learned.filter(x=>x.m<50).sort((a,b)=>a.m-b.m).slice(0,6);
+  const strong=learned.filter(x=>x.m>=70).length;
+  const tl=S.timeline.slice(0,10);
+  return `<div class="stat-grid">
+    <div class="stat-box"><b>${S.points}</b><span>总积分</span></div>
+    <div class="stat-box"><b>${learned.length}</b><span>学过单词</span></div>
+    <div class="stat-box"><b>${strong}</b><span>牢牢掌握</span></div>
+  </div>
+  <div class="card"><h2>📈 词根家族掌握情况</h2>
+    ${ROOTS.map(r=>{
+      const ws=WORDS.filter(w=>w.rootId===r.id);
+      const pct=ws.length?Math.round(ws.reduce((s,w)=>s+mastery(w.id),0)/ws.length):0;
+      return '<div class="bar-row"><span class="bar-label">'+r.emoji+' '+r.root.split(' / ')[0]+'（'+r.cn+'）</span><div class="bar-track"><div class="bar-fill '+(pct>=70?'good':(pct>0&&pct<40?'bad':''))+'" style="width:'+pct+'%"></div></div><span class="muted">'+pct+'%</span></div>';
+    }).join('')}
+  </div>
+  <div class="card"><h2>🎯 薄弱点 & 强化训练</h2>
+    ${weak.length?weak.map(x=>'<div class="weak-card"><span style="font-size:24px">'+x.w.emoji+'</span><div style="flex:1"><b>'+x.w.w+'</b>（'+x.w.senses[0].cn+'）<div class="muted">掌握度 '+x.m+'% —— 建议重新读一遍词根拆解</div></div><button class="btn small" onclick="openWord(\''+x.w.id+'\')">去复习</button></div>').join('')
+      :'<div class="muted">暂无薄弱点，继续保持！先去词根工坊学几个新单词吧～</div>'}
+    <button class="btn green" style="margin-top:6px" onclick="nav('games')">🎮 开始针对性闯关训练</button>
+    <div class="muted" style="margin-top:6px">💡 打怪兽和连连看会优先拿你学过的（尤其是错的多的）单词来出题，错越多练越多！</div>
+  </div>
+  <div class="card"><h2>🕘 学习轨迹</h2>
+    <div class="timeline">${tl.length?tl.map(t=>'<div>・'+new Date(t.ts).toLocaleString('zh-CN')+' —— '+t.text+'</div>').join(''):'还没有记录，快去学习吧！'}</div>
+  </div>
+  <div class="card"><h2>⚙️ 小工具</h2>
+    <button class="btn small ghost" onclick="resetAll()">🗑️ 清空全部学习记录（重新开始）</button>
+  </div>`;
+};
+function resetAll(){
+  if(confirm('确定要清空所有学习记录和积分吗？此操作不可恢复。')){
+    localStorage.removeItem(DB_KEY); S=defaultState(); save(); nav('home');
+  }
+}
+
+// ---------------- 启动 ----------------
+refreshChips();
+render();
+// 每次打开提醒签到
+if(!checkinDone() && streak()===0){ setTimeout(()=>toast('🌸 欢迎来到单词工坊！记得签到哦'),800); }

@@ -2,13 +2,43 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="韩梓桐单词工坊">
 <title>韩梓桐的单词学习工坊</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/style.css">
+
+<!-- ① 路径单一入口：必须最先同步加载 -->
+<script src="config.js"></script>
+<!-- ② 尽早注册 Service Worker（head 内执行，不等待 load） -->
+<script>
+(function(){
+  var APP = window.APP || {
+    asset: function(p){ return p; },
+    BASE: './',
+    CONFIG: { THEME_COLOR:'#ff8fab', SW_FILE:'service-worker.js' }
+  };
+  try{
+    document.write(
+      '<link rel="manifest" href="' + APP.asset('manifest.json') + '">' +
+      '<link rel="stylesheet" href="' + APP.asset('css/style.css') + '">' +
+      '<link rel="apple-touch-icon" href="' + APP.asset('icons/icon-192.png') + '">' +
+      '<meta name="theme-color" content="' + APP.CONFIG.THEME_COLOR + '">'
+    );
+  }catch(e){}
+  // standalone 模式标记，供 CSS 做安全区适配
+  if (window.navigator.standalone ||
+      (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+    document.documentElement.className += ' standalone';
+  }
+  if ('serviceWorker' in navigator) {
+    // 把 base 透传给 SW，使 SW 缓存路径也来自 config.js 这一处
+    var sw = APP.asset(APP.CONFIG.SW_FILE) + '?base=' + encodeURIComponent(APP.BASE);
+    navigator.serviceWorker.register(sw).catch(function(){});
+  }
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -46,13 +76,17 @@
 </div>
 <div id="toast" class="toast"></div>
 <audio id="fx"></audio>
-<script src="js/data.js"></script>
-<script src="js/data-extra.js"></script>
-<script src="js/visuals.js"></script>
-<script src="js/pet3d.js"></script>
-<script src="js/app.js"></script>
+
+<!-- ③ 业务脚本：按依赖顺序注入，全部经 APP.asset() 解析 base -->
 <script>
-if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+(function(){
+  // 降级：config.js 未加载成功时退回相对路径，保证不白屏
+  var A = window.APP ? APP.asset : function(p){ return p; };
+  var list = ['js/data.js','js/data-extra.js','js/visuals.js','js/db.js','js/pet3d.js','js/app.js'];
+  for (var i=0;i<list.length;i++) {
+    document.write('<script src="' + A(list[i]) + '"><\/script>');
+  }
+})();
 </script>
 </body>
 </html>

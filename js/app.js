@@ -2,10 +2,12 @@
    韩梓桐的单词学习工坊 · 主逻辑
    发音：Web Speech API（英式 en-GB / 美式 en-US）
    跟读打分：Safari SpeechRecognition（iPad 支持麦克风授权）
-   存储：localStorage（本地保存，无需登录）
+   存储：IndexedDB（js/db.js，本地保存，无需登录；localStorage 仅作即时镜像/降级）
    ============================================================ */
 
 // ---------------- 全局状态 ----------------
+// 数据层：IndexedDB（js/db.js）为主存储，localStorage 仅作即时镜像与降级。
+// 首屏先同步读镜像渲染，随后异步从 IndexedDB 载入权威数据并重新渲染。
 const DB_KEY = 'htww_v1';
 let S = loadState();
 function defaultState(){
@@ -14,28 +16,30 @@ function defaultState(){
     checkins: [],            // 签到日期数组 'YYYY-MM-DD'
     records: {},             // wordId -> {c:对,w:错,last:ts}
     rootLearned: {},         // rootId -> ts
-    pet: { active:'cat', sat:70, owned:['cat'], clothes:[], wearing:{hat:false,glasses:false,scarf:false} },
+    pet: { active:'cat', sat:70, owned:['cat'], clothes:[], wearing:{hat:false,glasses:false,scarf:false}, float3d:true },
     daily: {},               // 'YYYY-MM-DD' -> 学习次数
     timeline: [],            // {ts,text}
     totalLearned: 0
   };
 }
-function loadState(){
-  try{
-    const s = JSON.parse(localStorage.getItem(DB_KEY));
-    if(s && s.pet){
-      const merged = Object.assign(defaultState(), s, {pet:Object.assign(defaultState().pet, s.pet)});
-      // 从旧版本 idx 迁移到 active
-      if(!merged.pet.active || merged.pet.active.indexOf('__')===0){
-        merged.pet.active = PETS[merged.pet.idx||0] ? PETS[merged.pet.idx||0].id : 'cat';
-      }
-      if(!merged.pet.owned.includes(merged.pet.active)) merged.pet.owned.push(merged.pet.active);
-      return merged;
-    }
-  }catch(e){}
-  return defaultState();
+function mergeState(raw){
+  if(!raw || !raw.pet) return defaultState();
+  const merged = Object.assign(defaultState(), raw, {pet:Object.assign(defaultState().pet, raw.pet)});
+  // 从旧版本 idx 迁移到 active
+  if(!merged.pet.active || merged.pet.active.indexOf('__')===0){
+    merged.pet.active = PETS[merged.pet.idx||0] ? PETS[merged.pet.idx||0].id : 'cat';
+  }
+  if(!merged.pet.owned.includes(merged.pet.active)) merged.pet.owned.push(merged.pet.active);
+  return merged;
 }
-function save(){ localStorage.setItem(DB_KEY, JSON.stringify(S)); refreshChips(); }
+function loadState(){
+  try{ return mergeState(JSON.parse(localStorage.getItem(DB_KEY))); }catch(e){ return defaultState(); }
+}
+function save(){
+  if(window.HTWW) HTWW.save(S);                       // 同步镜像 + 防抖写 IndexedDB
+  else { try{ localStorage.setItem(DB_KEY, JSON.stringify(S)); }catch(e){} }
+  refreshChips();
+}
 function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function addPoints(n, why){
   S.points += n; save();
@@ -294,6 +298,7 @@ function recordWord(id, ok){
   r.last=Date.now();
   S.daily[todayStr()]=(S.daily[todayStr()]||0)+1;
   save();
+  if(window.HTWW) HTWW.logScore({ wordId:id, ok:ok, c:r.c, w:r.w });  // 答题记录明细
 }
 function mastery(id){
   const r=S.records[id]; if(!r) return 0;
@@ -340,7 +345,7 @@ views.home=function(){
     <h2>你好，梓桐！今天也要加油哦 💪</h2>
     <div class="muted">每日一句：${q.en} —— ${q.cn}<br><span style="color:#d64570">${q.rootTip}</span></div>
     <div class="pet-line" onclick="nav('pet')">
-      <img class="mini-pet" src="${p.image}" alt="${p.name}">
+      <img class="mini-pet" src="${APP.asset(p.image)}" alt="${p.name}" loading="lazy" decoding="async">
       <div><b>${p.name}</b> 说：「${doneToday?'今天已经签过到啦，去学点新单词吧！':'别忘了先签到哦～'}</div>
     </div>
   </div>
@@ -1056,7 +1061,7 @@ views.pet=function(){
     <div class="pet-name">${p.name} <span class="pill lv">3D</span></div>
     <div class="pet-evo">${p.desc}</div>
     <div class="pet-photo-row">
-      <img class="pet-photo-thumb" src="${p.image}" alt="${p.name}真实照片">
+      <img class="pet-photo-thumb" src="${APP.asset(p.image)}" alt="${p.name}真实照片" loading="lazy" decoding="async">
       <span class="pet-credit">真实原型：${p.photoCredit}</span>
     </div>
     <button class="btn small ghost" id="float3d-toggle" style="margin-top:8px" onclick="toggle3D()">${float3dOn()?'✅ 悬浮中 · 点此收起':'💤 开启悬浮 3D 小宠'}</button>
@@ -1069,7 +1074,7 @@ views.pet=function(){
       const owned=S.pet.owned.includes(pt.id);
       const on=S.pet.active===pt.id;
       return `<button class="pet-card ${on?'active':''} ${owned?'':'locked'}" onclick="activatePet('${pt.id}')">
-        <img src="${pt.image}" alt="${pt.name}">
+        <img src="${APP.asset(pt.image)}" alt="${pt.name}" loading="lazy" decoding="async">
         <div class="pc-name">${pt.name} ${on?'⭐':''}</div>
         <div class="pc-need">${owned?(on?'正在陪你':'点击召唤'):'⭐'+pt.need+' 解锁'}</div>
       </button>`;
@@ -1136,18 +1141,62 @@ views.me=function(){
   <div class="card"><h2>🕘 学习轨迹</h2>
     <div class="timeline">${tl.length?tl.map(t=>'<div>・'+new Date(t.ts).toLocaleString('zh-CN')+' —— '+t.text+'</div>').join(''):'还没有记录，快去学习吧！'}</div>
   </div>
-  <div class="card"><h2>⚙️ 小工具</h2>
-    <button class="btn small ghost" onclick="resetAll()">🗑️ 清空全部学习记录（重新开始）</button>
+  <div class="card"><h2>⚙️ 小工具 · 数据备份</h2>
+    <div class="backup-row">
+      <button class="btn small blue" onclick="exportBackup()">⬇️ 导出 JSON 备份</button>
+      <button class="btn small green" onclick="document.getElementById('backup-file').click()">⬆️ 导入备份</button>
+      <input type="file" id="backup-file" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
+    </div>
+    <div class="muted" style="margin-top:8px">💾 数据保存在本机（IndexedDB），断网也能完整学习。换设备时先导出备份，再到新设备导入即可恢复全部进度。</div>
+    <div style="margin-top:10px"><button class="btn small ghost" onclick="resetAll()">🗑️ 清空全部学习记录（重新开始）</button></div>
   </div>`;
 };
 function resetAll(){
   if(confirm('确定要清空所有学习记录和积分吗？此操作不可恢复。')){
-    localStorage.removeItem(DB_KEY); S=defaultState(); save(); nav('home');
+    const done=()=>{ S=defaultState(); save(); nav('home'); };
+    if(window.HTWW) HTWW.clearAll().then(done, done); else { localStorage.removeItem(DB_KEY); done(); }
   }
+}
+function exportBackup(){
+  if(!window.HTWW) return toast('数据层未就绪，请稍后再试');
+  HTWW.flush()
+    .then(()=>HTWW.exportJSON())
+    .then((txt)=>{
+      const blob=new Blob([txt],{type:'application/json;charset=utf-8'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='韩梓桐单词工坊_备份_'+todayStr()+'.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
+      toast('✅ 备份已开始下载');
+    })
+    .catch(()=>toast('导出失败，请重试'));
+}
+function importBackup(input){
+  const f=input.files&&input.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    HTWW.importJSON(String(r.result))
+      .then(()=>{ toast('✅ 备份已恢复，进度全部回来啦！'); refreshChips(); nav('me'); render(); })
+      .catch((e)=>toast('❌ '+(e.message||'导入失败')));
+  };
+  r.onerror=()=>toast('❌ 文件读取失败');
+  r.readAsText(f,'utf-8');
+  input.value='';
 }
 
 // ---------------- 启动 ----------------
+// 绑定内存状态到数据层（供导入备份 / pet3d 读取）
+if(window.HTWW){
+  HTWW.bind(()=>S, (st)=>{ S=mergeState(st); refreshChips(); render(); });
+  // 异步载入 IndexedDB 权威数据；首屏已用镜像同步渲染，不阻塞
+  HTWW.load().then((st)=>{
+    if(st){ S=mergeState(st); refreshChips(); render(); }
+  }).catch(()=>{});
+}
 refreshChips();
 render();
+// 3D 引擎与大图在首屏之后空闲时再启动，不拖慢首屏
+if(window.Pet3D && Pet3D.lazyBoot) Pet3D.lazyBoot();
 // 每次打开提醒签到
 if(!checkinDone() && streak()===0){ setTimeout(()=>toast('🌸 欢迎来到单词工坊！记得签到哦'),800); }

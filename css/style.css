@@ -364,3 +364,68 @@ body{
 .pet-photo-row{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:8px}
 .pet-photo-thumb{width:52px;height:52px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);border:2px solid #fff}
 @media(max-width:520px){.pet3d-bubble{right:8px;width:104px}.pet3d-canvas{width:92px;height:92px}}
+
+/* ============ 数据备份按钮 ============ */
+.backup-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.backup-row .btn{flex:1;min-width:150px}
+
+/* ============================================================
+   iPad 9 适配（竖屏 810pt / 横屏 1080pt）
+   验收：正文 ≥16px、输入控件 ≥16px（防 Safari 自动缩放）、
+        所有可点击目标 ≥44px、横竖屏不溢出、standalone 安全区
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(min-width:700px){
+  /* --- 字号提升到 ≥16px --- */
+  body{font-size:16px}
+  .brand-text p,.stat-chip,.muted,.card h3,.entry .e-t,.entry .e-d,
+  .root-item .r-cn,.root-item .r-meta,.word-chip .wc-parse,.back,
+  .form-card .f-label,.form-card .f-val,.daybox,.timeline,.pill,
+  .btn,.btn.small,.searchbar,.shop-item,.grade-tab,.mic-support,
+  .pet3d-name,.pet3d-speech,.p3d-stage-label,.pc-name,.pc-need,
+  .weekrow .daybox,.rec-tip,.score-dims,.dim-row{font-size:16px}
+  .card h2{font-size:19px}
+  .hero h2{font-size:22px}
+  .tab span{font-size:15px}                 /* 9 个 tab 横排，15px 不溢出 */
+  .brand-text h1{font-size:20px}
+  /* 输入控件 ≥16px：避免 iOS Safari 聚焦时自动放大页面 */
+  input,textarea,select,button{font-size:16px}
+  .searchbar{font-size:16px}
+
+  /* --- 触控目标 ≥44px --- */
+  .btn,.btn.small,.back,.grade-tab,.shop-item,.pet-card,
+  .entry,.root-item,.word-chip,.backup-row .btn{min-height:44px}
+  .btn.small{padding:11px 18px}
+  .tab{min-height:56px;padding:8px 0}
+  .pet3d-x{width:32px;height:32px;font-size:18px;line-height:30px}
+  .pet3d-grip{font-size:20px;padding:6px}
+  .pill{min-height:30px;display:inline-flex;align-items:center;padding:4px 12px}
+  .form-card .f-val{min-height:44px;display:flex;align-items:center;justify-content:center}
+  .view{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+  /* 顶部留白与内容宽度 */
+  #app{max-width:860px}
+  .card{padding:20px}
+  .view{padding-left:22px;padding-right:22px}
+  .weekrow,.pet-grid,.forms-grid{gap:12px}
+}
+
+/* 横屏：限制内容高度感、导航更紧凑、充分利用宽度 */
+@media(min-width:700px) and (orientation:landscape){
+  #app{max-width:980px}
+  .topbar{padding-left:26px;padding-right:26px}
+  .view{padding-left:30px;padding-right:30px}
+  .tabbar{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .tab{min-height:48px}
+  .view{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+
+/* 添加到主屏幕后（standalone）：补偿状态栏与安全区 */
+html.standalone .topbar{padding-top:calc(16px + env(safe-area-inset-top))}
+html.standalone .view{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html.standalone .pet3d-bubble{bottom:calc(104px + env(safe-area-inset-bottom))}
+
+/* 减少动态效果偏好 */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}

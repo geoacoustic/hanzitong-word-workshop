@@ -184,14 +184,19 @@
 
   // ---------- 全局气泡 ----------
   const SAY=['你好呀！','一起学单词！','你真棒！','再读一遍～','加油加油！','摸摸我呀～'];
-  let floatR=null, stageR=null, raf=0, last=0, bubblePetId=null;
+  let floatR=null, stageR=null, raf=0, last=0, bubblePetId=null, booted=false;
+  // 统一从数据层读内存镜像（IndexedDB 为主，localStorage 为镜像），不再各自直读
+  function stateNow(){
+    if(window.HTWW) return HTWW.state() || {};
+    try{ return JSON.parse(localStorage.getItem('htww_v1')||'{}'); }catch(e){ return {}; }
+  }
   function activePet(){
-    try{ const S=JSON.parse(localStorage.getItem('htww_v1')||'{}'); const id=(S.pet&&S.pet.active)||'cat';
+    try{ const S=stateNow(); const id=(S.pet&&S.pet.active)||'cat';
       const list=(typeof PETS!=='undefined')?PETS:[]; return list.find(p=>p.id===id)||{id:'cat',name:'小狸花',emoji:'🐱'};
     }catch(e){ return {id:'cat',name:'小狸花',emoji:'🐱'}; }
   }
   function floatEnabled(){
-    try{ const S=JSON.parse(localStorage.getItem('htww_v1')||'{}'); return S.pet?S.pet.float3d!==false:true; }catch(e){ return true; }
+    try{ const S=stateNow(); return S.pet?S.pet.float3d!==false:true; }catch(e){ return true; }
   }
   function say(text){
     const el=document.getElementById('pet3d-speech'); if(!el) return;
@@ -244,10 +249,11 @@
       grip._x=e.clientX;grip._y=e.clientY; });
     grip.addEventListener('pointerup',()=>{grip._on=false;});
     div.querySelector('.pet3d-x').addEventListener('click',()=>{
-      try{ const S=JSON.parse(localStorage.getItem('htww_v1')||'{}'); S.pet=S.pet||{}; S.pet.float3d=false;
-        localStorage.setItem('htww_v1',JSON.stringify(S)); }catch(e){}
       div.remove(); floatR=null;
+      // 由 app.js 统一写状态（走 IndexedDB 数据层），避免各处直接写 localStorage
       if(window.onPet3DHide) window.onPet3DHide();
+      else { try{ const S=stateNow(); S.pet=S.pet||{}; S.pet.float3d=false;
+        if(window.HTWW) HTWW.save(S); }catch(e){} }
       if(typeof toast==='function') toast('已收起 3D 小宠，可在宠物小屋重新打开');
     });
   }
@@ -265,18 +271,32 @@
     raf=requestAnimationFrame(loop);
   }
   function sync(){
+    // 首屏（尚未 boot）：除用户主动进入宠物页外，一律不构建 3D，等空闲再启动
+    if(!booted){
+      if(document.getElementById('pet3d-stage')) boot();
+      return;
+    }
     if(floatEnabled()) createBubble();
     else { const b=document.getElementById('pet3d-bubble'); if(b){b.remove();floatR=null;} }
     mountStage();
   }
+  // 3D 引擎懒启动：首屏内容渲染完、浏览器空闲后再起 rAF 循环
+  function boot(){
+    if(booted) return; booted=true;
+    sync();
+    if(!raf) raf=requestAnimationFrame(loop);
+  }
+  function lazyBoot(){
+    if('requestIdleCallback' in window) requestIdleCallback(()=>boot(),{timeout:1800});
+    else setTimeout(boot,350);
+  }
   window.Pet3D={
-    sync,
+    sync, boot, lazyBoot,
     spin(){ if(stageR){ stageR.yaw+=Math.PI*2; stageR.jump=1; } },
     pat(){ tapReact(stageR); },
-    toggle(){ try{ const S=JSON.parse(localStorage.getItem('htww_v1')||'{}'); S.pet=S.pet||{};
-        S.pet.float3d=S.pet.float3d===false; localStorage.setItem('htww_v1',JSON.stringify(S)); }catch(e){}
-      sync(); }
+    toggle(){ if(window.toggle3D) window.toggle3D(); else sync(); }
   };
-  window.addEventListener('load',()=>{ sync(); if(!raf) raf=requestAnimationFrame(loop); });
+  // 兜底：即使页面没主动调用 lazyBoot，load 后也会在空闲时启动
+  window.addEventListener('load',()=>{ lazyBoot(); });
   window.addEventListener('resize',()=>{ if(floatR)floatR.resize(112,112); if(stageR)stageR.resize(260,260); });
 })();

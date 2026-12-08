@@ -7,7 +7,7 @@
  *   RUNTIME 运行时缓存同源动态内容（stale-while-revalidate）
  *   OFFLINE 导航请求断网回退到首页
  * ============================================================ */
-const VERSION = 'htww-pwa-v5';
+const VERSION = 'htww-pwa-v6';
 const CORE = VERSION + '-core';
 const RUNTIME = VERSION + '-runtime';
 

@@ -1,0 +1,154 @@
+{
+  "prefixAssimilation": [
+    {
+      "base": "in-",
+      "forms": "im- (p/b/m 前) / il- (l 前) / ir- (r 前)",
+      "why": "后一个音把前一个音「拉」过去了，为了好读：嘴巴已经准备发 p/b/m，鼻音 n 就跟着变成 m；遇到 l、r 就干脆变成 l、r。",
+      "examples": [
+        "import",
+        "immense",
+        "imbibe",
+        "illegal",
+        "irregular",
+        "impossible",
+        "inactive"
+      ]
+    },
+    {
+      "base": "ad-",
+      "forms": "af-/ag-/al-/an-/ap-/ar-/as-/at-",
+      "why": "ad- 的 d 被后面那个辅音同化了：碰到 f 就变 f，碰到 p 就变 p，读起来不打架。",
+      "examples": [
+        "affect",
+        "agree",
+        "allow",
+        "announce",
+        "appear",
+        "arrive",
+        "assess",
+        "attend"
+      ]
+    },
+    {
+      "base": "con-",
+      "forms": "com- (p/b/m 前) / col- (l 前) / cor- (r 前)",
+      "why": "n 被后面的唇音拉成 m，被 l/r 拉成 l/r，就是为了顺口。",
+      "examples": [
+        "combine",
+        "collect",
+        "correct",
+        "connect"
+      ]
+    },
+    {
+      "base": "sub-",
+      "forms": "suc-/suf-/sug-/sup-/sus-",
+      "why": "b 被后面辅音同化，变成和它一样的音，省得两个不同辅音挤在一起。",
+      "examples": [
+        "succeed",
+        "suffer",
+        "suggest",
+        "support",
+        "sustain"
+      ]
+    },
+    {
+      "base": "ex-",
+      "forms": "ef- (f 前)",
+      "why": "x 的 /ks/ 碰到 f 就简化成 f，更好读。",
+      "examples": [
+        "effect",
+        "effort"
+      ]
+    },
+    {
+      "base": "ob-",
+      "forms": "oc-/of-/op-",
+      "why": "b 被后面的 c/f/p 拉过去，变成和它一样的音。",
+      "examples": [
+        "occur",
+        "offer",
+        "oppose"
+      ]
+    },
+    {
+      "base": "syn-",
+      "forms": "sym- (p/b/m 前) / syl- (l 前) / sys- (s 前)",
+      "why": "希腊前缀 syn- 的 n 同样被后一个音拉过去。",
+      "examples": [
+        "symbol",
+        "syllable",
+        "system"
+      ]
+    }
+  ],
+  "rootVowelGradation": [
+    {
+      "family": "fac / fic / fect",
+      "why": "重音挪位、词性变化时，词干换了衣服：同一个「做」在拉丁语里换了元音。",
+      "examples": [
+        "factory",
+        "efficient",
+        "effect",
+        "perfect"
+      ]
+    },
+    {
+      "family": "cap / cep / cip / cept",
+      "why": "「抓」这个动作变形时元音弱化，像同一个人换了件衣服。",
+      "examples": [
+        "capture",
+        "accept",
+        "participate",
+        "receive"
+      ]
+    },
+    {
+      "family": "spec / spic / spect",
+      "why": "重音一动，词干里的 e 变成 i，意思还是「看」。",
+      "examples": [
+        "inspect",
+        "species",
+        "spectacle"
+      ]
+    },
+    {
+      "family": "mit / miss",
+      "why": "「送」的过去分词把 t 换成 ss，读音更顺。",
+      "examples": [
+        "submit",
+        "mission",
+        "permit"
+      ]
+    },
+    {
+      "family": "duc / duct",
+      "why": "一个短一个长，长的那个常带「被引导」的意思。",
+      "examples": [
+        "produce",
+        "product",
+        "educate"
+      ]
+    },
+    {
+      "family": "tain / ten / tin",
+      "why": "「握住」在法语和拉丁语里换了不同的元音。",
+      "examples": [
+        "contain",
+        "tenant",
+        "continue"
+      ]
+    },
+    {
+      "family": "grad / gress",
+      "why": "「走」在名词里是 grad，在动词里常变 gress。",
+      "examples": [
+        "grade",
+        "progress",
+        "graduate"
+      ]
+    }
+  ],
+  "childRule": "后一个音把前一个音「拉」过去了，为了好读；词根变体则是「重音挪位、词性变化时，词干换了衣服」。",
+  "note": "每个词条在拆解处就地提示此处为何是变体（words.json 的 variant 字段）。"
+}

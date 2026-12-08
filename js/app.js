@@ -74,15 +74,44 @@ function streak(){
 let voices=[], currentAccent='en-GB';
 function loadVoices(){ voices=speechSynthesis.getVoices(); }
 if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
-function speak(text, lang){
+function speak(text, lang, rate){
   lang = lang || currentAccent;
   if(!('speechSynthesis' in window)){ toast('此设备不支持发音'); return; }
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
-  u.lang=lang; u.rate=0.82;
+  u.lang=lang; u.rate=rate||0.82;
   const v=voices.find(v=>v.lang===lang) || voices.find(v=>v.lang.indexOf(lang.split('-')[0])===0);
   if(v) u.voice=v;
   speechSynthesis.speak(u);
+}
+/** 0.8x 慢读：整词放慢，便于听清每个音 */
+function speakSlow(id,lang){
+  const w=WORDS.find(x=>x.id===id);
+  if(w) speak(w.w,lang||currentAccent,0.8);
+}
+/** 逐音节重复：把音节一个一个读出来，读得出就写得出 */
+function speakSyllables(id,lang){
+  const w=WORDS.find(x=>x.id===id); if(!w) return;
+  const L=lang||currentAccent;
+  const syl=(w.syllables&&w.syllables.length)?w.syllables:[w.w];
+  let i=0;
+  const next=()=>{
+    if(i>=syl.length) return;
+    const u=new SpeechSynthesisUtterance(syl[i]);
+    u.lang=L; u.rate=0.7;
+    const v=voices.find(v=>v.lang===L)||voices.find(v=>v.lang.indexOf(L.split('-')[0])===0);
+    if(v) u.voice=v;
+    u.onend=()=>{ i++; setTimeout(next,200); };
+    u.onerror=()=>{ i++; setTimeout(next,200); };
+    speechSynthesis.speak(u);
+  };
+  speechSynthesis.cancel(); next();
+}
+/** 单独重复某一个音节 */
+function speakSyllable(id,i,lang){
+  const w=WORDS.find(x=>x.id===id); if(!w) return;
+  const s=(w.syllables||[w.w])[i];
+  if(s) speak(s,lang||currentAccent,0.7);
 }
 // 跟读双通道：语音识别（准确度） + 本地音量分析（表现分，识别失败也能评分）
 function speechSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
@@ -530,6 +559,43 @@ function parseParts(w){
   h+='<span class="parse-arrow">=</span><span class="parse-part mean">'+w.senses[0].cn.split('；')[0]+'</span>';
   return h;
 }
+/** 拼读卡：音节对齐、英美音标、重音、拼读规则、逐音节跟读 */
+function pronView(w){
+  const syl=(w.syllables||[w.w]);
+  const rules=(w.phonicsRules||[]);
+  return `<div class="card">
+    <h2>🔤 怎么读出来（读得出就写得出）</h2>
+    <div class="pron-grid">
+      <div class="pron-cell"><b>🇬🇧 英音</b><span>${w.ipaUk||'—'}</span></div>
+      <div class="pron-cell"><b>🇺🇸 美音</b><span>${w.ipaUs||'—'}</span></div>
+      <div class="pron-cell"><b>重音</b><span>${w.stress||'—'}</span></div>
+    </div>
+    <div class="syl-row">${syl.map((s,i)=>'<button class="syl-chip" onclick="speakSyllable(\''+w.id+'\','+i+',\''+currentAccent+'\')">'+s+' 🔊</button>').join('')}</div>
+    <div class="muted">👆 点音节可单独听；下面的规则告诉你为什么这样拼。${w.ipaUkBasis||''}</div>
+    <div class="rule-list">${rules.map(r=>'<div class="rule-item"><b>'+r.rule+'</b><span class="muted">例：'+r.example+'</span></div>').join('')}</div>
+    <button class="btn small ghost" style="margin-top:8px" onclick="speakSyllables('${w.id}','${currentAccent}')">🔁 逐音节连读一遍</button>
+  </div>`;
+}
+/** 构词卡：逐段含义与来源 + 合成逻辑 + 变体就地提示 + 词源状态 */
+function morphView(w){
+  const parts=w.parts||[];
+  const v=w.variant;
+  const rows=parts.length?parts.map(p=>`<div class="morph-seg"><span class="seg-role">${p.role}</span><b>${p.seg}</b><span>${p.cn||''}</span><div class="muted">${p.origin||''}${p.originForm?'（原形 '+p.originForm+'）':''}</div>${p.story?'<div class="seg-story">📖 '+p.story+'</div>':''}</div>`).join('')
+    :'<div class="muted">这个词没有可拆的前缀 / 词根 / 后缀，按整词记忆即可（详见下方合成逻辑）。</div>';
+  return `<div class="card">
+    <h2>🧩 逐段拆解 · 为什么拼起来是这个意思</h2>
+    <div class="morph-flow">${rows}</div>
+    <div class="logic-box">💡 <b>合成逻辑</b>：${w.logic||w.parse}</div>
+    ${v?`<div class="variant-note">🔀 <b>这里为什么是 ${v.form}</b>：原本是 ${v.base}，${v.why}</div>`:''}
+    <div class="muted etym-note">🏛 ${w.etymologyStatus||''}</div>
+  </div>`;
+}
+/** 易混词 */
+function confuseView(w){
+  const c=(w.confuse||[]).filter(x=>WORDS.some(y=>y.id===x));
+  if(!c.length) return '';
+  return `<div class="card"><h2>⚠️ 容易搞混的词</h2><div class="confuse-box">${c.map(x=>'<button class="confuse-chip" onclick="openWord(\''+x+'\',\'roots\')">'+x+' ↔</button>').join('')}</div><div class="muted">点一下跳到那个词，比一比拼写和意思有什么不同。</div></div>`;
+}
 function wordCardView(id){
   const w=WORDS.find(x=>x.id===id);
   const m=mastery(id);
@@ -538,16 +604,21 @@ function wordCardView(id){
   <div class="card word-hero">
     <div class="wh-emoji">${w.emoji}</div>
     <div class="wh-word">${w.w}</div>
-    <div class="wh-ipa">${w.ipa}</div>
+    <div class="wh-ipa">🇬🇧 ${w.ipaUk||w.ipa||'—'}　🇺🇸 ${w.ipaUs||'—'}</div>
+    <div class="ipa-line">🔤 音节：${(w.syllables||[w.w]).join(' · ')}　·　${w.stress||'重音见音标'}　·　${w.level} / ${w.freq}</div>
     <div class="parse-flow">${parseParts(w)}</div>
-    <div class="muted">${w.parse} —— ${w.senses[0].note||''}</div>
-    ${w.src.map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">${w.level}</span><span class="pill ${w.freq==='高频'?'high':(w.freq==='中频'?'mid':'low')}">${w.freq}</span><span class="pill ${examFreq(w).cls}">${examFreq(w).tag}</span><span class="pill lv">掌握度 ${m}%</span>
+    <div class="muted">${w.parse}</div>
+    ${(w.src||[]).map(s=>'<span class="pill src">'+s+'</span>').join('')}<span class="pill lv">${w.level}</span><span class="pill ${w.freq==='高频'?'high':(w.freq==='中频'?'mid':'low')}">${w.freq}</span><span class="pill ${examFreq(w).cls}">${examFreq(w).tag}</span><span class="pill lv">掌握度 ${m}%</span>
+    <div class="freq-basis">📊 ${w.freqBasis||'教学近似分档'}</div>
     <div class="speak-row">
       <button class="btn small" onclick="speakWord('${w.id}','en-GB')">🇬🇧 英式发音</button>
-      <button class="btn small blue" onclick="speak('${w.w}','en-US')">🇺🇸 美式发音</button>
+      <button class="btn small blue" onclick="speakWord('${w.id}','en-US')">🇺🇸 美式发音</button>
+      <button class="btn small ghost" onclick="speakSlow('${w.id}','${currentAccent}')">🐢 0.8x 慢读</button>
       <button class="btn small green" onclick="speakSentence('${w.id}')">🔊 读例句</button>
     </div>
   </div>
+  ${pronView(w)}
+  ${morphView(w)}
   <div class="card">
     <h2>🎬 记忆画面（会动的小剧场）</h2>
     ${sceneForWord(w)}
@@ -564,6 +635,7 @@ function wordCardView(id){
       <button class="mic-btn" id="mic-btn" style="margin-top:10px">🎤</button>
       <div class="rec-tip">点击麦克风，大声读出「${w.w}」</div>
       <div class="mic-support">${micSupported()?'✓ 会同时用「语音识别 + 声音分析」评分：即使没听清文字，也能根据你读的响亮/流畅程度给分。首次请允许麦克风':'⚠ 当前浏览器拿不到麦克风，仍可用下方「自己评一评」'}</div>
+      <div class="mic-disclaimer">📌 <b>近似评分，不作音素级纠音</b>：只评估是否读完整、节奏是否接近、音量是否过小、有无明显中断；录音全程留在本机处理，不上传。精细纠音由学而思负责。</div>
       <div id="rec-result"></div>
       <div class="speak-row" style="margin-top:12px">
         <button class="btn small green" onclick="selfScore('good','${w.id}')">👏 我读得很标准 +5</button>
@@ -573,9 +645,10 @@ function wordCardView(id){
     </div>
   </div>
   <div class="card">
-    <h2>📖 所有意思都能用词根讲通！</h2>
-    ${w.senses.map(s=>'<div class="sense-row"><span class="sense-pos">'+s.pos+'</span><span><span class="sense-cn">'+s.cn+'</span>　<span class="sense-note">'+s.note+'</span></span></div>').join('')}
+    <h2>📖 每个意思都讲清楚（本义 → 引申义）</h2>
+    ${w.senses.map(s=>'<div class="sense-row"><span class="sense-pos">'+s.pos+'</span><span><span class="sense-cn">'+s.cn+'</span><div class="sense-chain">🔗 '+(s.chain||'本义 → 引申义')+'</div><div class="sense-note">'+(s.note||'')+'</div></span></div>').join('')}
   </div>
+  ${confuseView(w)}
   ${formsView(w)}
   ${phrasesView(w)}
   <div class="card">
@@ -610,7 +683,10 @@ function formsView(w){
   add('最高级','sup');
   if(!cards.length) return '';
   const rules=Object.keys(FORM_RULES).filter(k=>f[k]).map(k=>'<div class="muted" style="font-size:11.5px;padding:3px 0">• <b>'+({plural:'复数',past:'过去式',pp:'过去分词',ing:'现在分词',s:'三单',comp:'比较级',sup:'最高级'}[k])+'</b>：'+FORM_RULES[k]+'</div>').join('');
-  return '<div class="card"><h2>🔄 词形变化（点击可发音）</h2><div class="forms-grid">'+cards.join('')+'</div>'+(rules?'<div class="variant-box" style="margin-top:10px">📐 <b>变化规律</b><br>'+rules+'</div>':'')+'</div>';
+  const meta=w.formsMeta||{};
+  const metaLabels={countability:'可数性',pluralType:'复数类型',pluralRule:'复数规则',verbType:'动词三态类型',verbRule:'动词变化规则',compRule:'比较级规则'};
+  const metaRows=Object.keys(meta).map(k=>'<div class="muted meta-row">• <b>'+(metaLabels[k]||k)+'</b>：'+meta[k]+'</div>').join('');
+  return '<div class="card"><h2>🔄 词形变化（点击可发音）</h2><div class="forms-grid">'+cards.join('')+'</div>'+(rules?'<div class="variant-box" style="margin-top:10px">📐 <b>变化规律</b><br>'+rules+'</div>':'')+(metaRows?'<div class="variant-box" style="margin-top:10px">📐 <b>规则与不规则说明</b><br>'+metaRows+'</div>':'')+'</div>';
 }
 function phrasesView(w){
   if(!w.phrases||!w.phrases.length) return '';
@@ -648,22 +724,35 @@ views.rootsAfter=function(){
   });
 };
 
-const SOURCES=['全部教材','新概念英语','课本'];
+const SOURCES=['全部教材','新概念英语','课本','生活高频小词'];
+let currentUnit='全部单元';
+function unitOptions(){
+  const set=new Set();
+  WORDS.forEach(w=>(w.src||[]).forEach(s=>{ if(s) set.add(s); }));
+  return ['全部单元',...Array.from(set).sort()];
+}
+function unitSelect(){
+  return '<div class="grade-tabs" style="margin-top:2px"><select class="unit-select" onchange="setUnit(this.value)">'+
+    unitOptions().map(u=>'<option value="'+u+'" '+(currentUnit===u?'selected':'')+'>'+u+'</option>').join('')+'</select></div>';
+}
+function setUnit(u){ currentUnit=u; render(); }
 function sourceTabs(){
   return '<div class="grade-tabs" style="margin-top:2px">'+SOURCES.map(s=>'<button class="grade-tab '+(currentSource===s?'active':'')+'" onclick="setSource(\''+s+'\')">'+s+'</button>').join('')+'</div>';
 }
-function setSource(s){ currentSource=s; render(); }
+function setSource(s){ currentSource=s; currentUnit='全部单元'; render(); }
 function matchSource(w){
+  if(currentUnit!=='全部单元') return (w.src||[]).indexOf(currentUnit)>=0;
   if(currentSource==='全部教材') return true;
   if(currentSource==='新概念英语') return (w.src||[]).some(x=>/新概念/.test(x));
   if(currentSource==='课本') return (w.src||[]).some(x=>/课本|PEP|三年级起点/.test(x));
+  if(currentSource==='生活高频小词') return (w.src||[]).some(x=>/生活高频/.test(x));
   return true;
 }
 // ---------------- 分级词库 ----------------
 views.levels=function(){
   if(wordFocusId) return wordCardView(wordFocusId);
   const list=sortByFreq(WORDS.filter(w=>(currentGrade==='全部'||w.level===currentGrade)&&matchSource(w)));
-  let h=gradeTabs()+sourceTabs()+`<div class="grade-hint">${currentGrade} · ${currentSource} 共 ${list.length} 个单词 · 按高频 → 中频 → 低频排列 · 每个词都有画面和跟读</div>`;
+  let h=gradeTabs()+sourceTabs()+unitSelect()+`<div class="grade-hint">${currentGrade} · ${currentSource} · ${currentUnit} 共 ${list.length} 个单词 · 按高频 → 中频 → 低频排列 · 每个词都有画面和跟读</div>`;
   ['高频','中频','低频'].forEach(f=>{
     const group=list.filter(w=>w.freq===f);
     if(!group.length) return;
@@ -1149,6 +1238,20 @@ views.me=function(){
     </div>
     <div class="muted" style="margin-top:8px">💾 数据保存在本机（IndexedDB），断网也能完整学习。换设备时先导出备份，再到新设备导入即可恢复全部进度。</div>
     <div style="margin-top:10px"><button class="btn small ghost" onclick="resetAll()">🗑️ 清空全部学习记录（重新开始）</button></div>
+  </div>
+  <div class="card"><h2>ℹ️ 关于 · 资源署名</h2>
+    <div class="about-list">
+      <p>🌸 本工坊<b>无广告、无外链跳转、无社交、无内购、无账号</b>；除麦克风录音在本机处理外，不上传任何数据。学习进度只存在这台 iPad 的 IndexedDB 里。</p>
+      <p>🎤 跟读是<b>近似评分，不作音素级纠音</b>；发音纠音由学而思负责。词源为教学整理，串不起来的义项已标注「整体记忆，不适用构词推导」，不编造记忆故事冒充词源。</p>
+      <p>🐾 宠物照片来源与许可证（Wikimedia Commons，按 CC BY-SA 要求在此署名）：</p>
+      <ul>
+        <li>狸花猫 <code>cat.jpg</code> — CC0（Tabby cat with blue eyes-3336579.jpg）</li>
+        <li>大熊猫 <code>panda.jpg</code> — Colegota，CC BY-SA 2.5 es</li>
+        <li>恐龙 <code>dino.jpg</code> — Rjcastillo，CC BY-SA 4.0</li>
+        <li>上古青龙 <code>dragon.jpg</code> — Wingsancora93，CC BY-SA 4.0</li>
+      </ul>
+      <p>图片仅用于儿童英语学习工坊的宠物形象展示。当前 3D 为程序化低多边形渲染；后续按已定方案改为<b>真实照片分层 2.5D</b>，不引入外部模型、不依赖境外资源。</p>
+    </div>
   </div>`;
 };
 function resetAll(){

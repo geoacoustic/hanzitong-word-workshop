@@ -1,0 +1,39 @@
+{
+  "totalWords": 300,
+  "fromV5": 121,
+  "newWords": 179,
+  "roots": 48,
+  "prefixes": 20,
+  "suffixes": 17,
+  "textbookUnits": 27,
+  "fieldCoverage": {
+    "syllables": 300,
+    "ipaUk": 300,
+    "ipaUs": 300,
+    "stress": 300,
+    "phonicsRules": 300,
+    "parts": 103,
+    "logic": 295,
+    "forms": 284,
+    "formsMeta": 277,
+    "confuse": 7,
+    "variant": 13,
+    "etymologyStatus": 300,
+    "freqBasis": 300,
+    "sent": 300
+  },
+  "formationMix": {
+    "复合词（词 + 词）": 11,
+    "本族语基础词": 163,
+    "自然拼读 / 整词记忆": 22,
+    "词根/前缀构词": 104
+  },
+  "contentFiles": [
+    "roots.json",
+    "affixes.json",
+    "variant-rules.json",
+    "words.json",
+    "families.json",
+    "textbook-map.json"
+  ]
+}

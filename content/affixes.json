@@ -1,0 +1,812 @@
+{
+  "prefixes": [
+    {
+      "id": "pro",
+      "p": "pro-",
+      "src": "拉丁语 pro = 向前、在前",
+      "mean": "向前；提前；赞成",
+      "core": "\"往前走\"的方向感",
+      "variants": [
+        "在普通字母前保持 pro",
+        "无特殊变体（相对稳定）"
+      ],
+      "ex": [
+        "process",
+        "produce",
+        "progress",
+        "protect"
+      ],
+      "emoji": "➡️",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "re",
+      "p": "re-",
+      "src": "拉丁语 re = 回、再、又",
+      "mean": "回；再次；相反",
+      "core": "\"回头/再来一次\"",
+      "variants": [
+        "在元音前有时写作 re-（如 reuse），偶尔为 rhe-（极少，不用记）"
+      ],
+      "ex": [
+        "return",
+        "review",
+        "rebuild",
+        "recall"
+      ],
+      "emoji": "🔄",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "in",
+      "p": "in-/im-/il-/ir-",
+      "src": "拉丁语 in = 不；或 = 进入、向内",
+      "mean": "不（否定）；或：进入、向内",
+      "core": "两种身份：①否定\"不\"；②\"进到里面\"",
+      "variants": [
+        "在 p、b、m 前变 im：impossible, important, impatient",
+        "在 l 前变 il：illegal",
+        "在 r 前变 ir：irregular",
+        "其他字母前保持 in：inactive, incomplete"
+      ],
+      "ex": [
+        "important",
+        "impossible",
+        "indoor",
+        "inform"
+      ],
+      "emoji": "🚪",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "ex",
+      "p": "ex-/e-/ef-",
+      "src": "拉丁语 ex = 向外",
+      "mean": "向外；出；以前的",
+      "core": "\"从里往外出来\"",
+      "variants": [
+        "在 c、s、p 等清辅音前常弱化为 e-：exit, elect, expire",
+        "在 f 前变 ef-：effect"
+      ],
+      "ex": [
+        "exit",
+        "export",
+        "exchange",
+        "exam"
+      ],
+      "emoji": "📤",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "sub",
+      "p": "sub-/suc-/suf-/sup-",
+      "src": "拉丁语 sub = 在下面",
+      "mean": "下；次；低于",
+      "core": "\"在底下/次一等\"",
+      "variants": [
+        "在 c 前变 suc：succeed",
+        "在 f 前变 suf：suffer",
+        "在 p 前变 sup：support",
+        "在 m 前变 sum：summon"
+      ],
+      "ex": [
+        "subway",
+        "submarine",
+        "succeed",
+        "support"
+      ],
+      "emoji": "⬇️",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "con",
+      "p": "con-/com-/col-/cor-/co-",
+      "src": "拉丁语 cum/con = 一起、共同",
+      "mean": "共同；一起",
+      "core": "\"大家凑在一起\"",
+      "variants": [
+        "在 l 前变 col：collect",
+        "在 r 前变 cor：correct",
+        "在 b、m、p 前变 com：combine, common, complete",
+        "在元音和 h、gn 前常缩为 co：cooperate"
+      ],
+      "ex": [
+        "connect",
+        "collect",
+        "common",
+        "complete"
+      ],
+      "emoji": "🤝",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "pre",
+      "p": "pre-",
+      "src": "拉丁语 prae = 在前面、预先",
+      "mean": "前；预先",
+      "core": "\"提前站在前面\"",
+      "variants": [
+        "基本不变，非常稳定"
+      ],
+      "ex": [
+        "preview",
+        "predict",
+        "prepare",
+        "preschool"
+      ],
+      "emoji": "🔮",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "de",
+      "p": "de-",
+      "src": "拉丁语 de = 从上往下、去掉",
+      "mean": "向下；去掉；离开",
+      "core": "\"往下、往下去掉\"",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "descend",
+        "decrease",
+        "defrost",
+        "derail"
+      ],
+      "emoji": "📉",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "un",
+      "p": "un-",
+      "src": "古英语/拉丁 un = 不、相反动作",
+      "mean": "不；打开、反做",
+      "core": "\"反过来一下\"",
+      "variants": [
+        "加在动词前表示\"反过来做\"：undo, unlock；加在形容词前表示\"不\"：unhappy"
+      ],
+      "ex": [
+        "unhappy",
+        "unlock",
+        "undo",
+        "unusual"
+      ],
+      "emoji": "🚫",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "dis",
+      "p": "dis-",
+      "src": "拉丁语 dis = 分开、不",
+      "mean": "不；分开、散开",
+      "core": "\"拆开、打散\"",
+      "variants": [
+        "在 f 前常变 dif-：different, difficult",
+        "其他基本不变"
+      ],
+      "ex": [
+        "dislike",
+        "disappear",
+        "different",
+        "difficult"
+      ],
+      "emoji": "💨",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "inter",
+      "p": "inter-",
+      "src": "拉丁语 inter = 在…之间",
+      "mean": "互相；在…之间",
+      "core": "两方之间架桥",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "internet",
+        "interact",
+        "international"
+      ],
+      "emoji": "🌉",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "trans",
+      "p": "trans-",
+      "src": "拉丁语 trans = 越过",
+      "mean": "转移；跨越",
+      "core": "从这边搬到那边",
+      "variants": [
+        "基本不变；在 s 前可写作 tra-：tradition"
+      ],
+      "ex": [
+        "transport",
+        "translate",
+        "transform"
+      ],
+      "emoji": "🚚",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "circum",
+      "p": "circum-",
+      "src": "拉丁语 circum = 绕圈",
+      "mean": "围绕；环绕",
+      "core": "围着转一圈",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "circumstance",
+        "circus"
+      ],
+      "emoji": "⭕",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "retro",
+      "p": "retro-",
+      "src": "拉丁语 retro = 向后",
+      "mean": "向后；回顾",
+      "core": "往身后看",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "retrospect",
+        "retrograde"
+      ],
+      "emoji": "🔙",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "anti",
+      "p": "anti-",
+      "src": "希腊语 anti = 反对",
+      "mean": "反对；抵抗",
+      "core": "站在对面顶回去",
+      "variants": [
+        "在元音前有时缩为 ant-：antique（此处不是否定）"
+      ],
+      "ex": [
+        "antiwar",
+        "antibody"
+      ],
+      "emoji": "🛡️",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "auto",
+      "p": "auto-",
+      "src": "希腊语 autos = 自己",
+      "mean": "自己；自动",
+      "core": "自己动手不用别人",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "autograph",
+        "automatic"
+      ],
+      "emoji": "🤖",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "micro",
+      "p": "micro-",
+      "src": "希腊语 mikros = 小",
+      "mean": "微小；放大极小之物",
+      "core": "小到看不见",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "microscope",
+        "microphone"
+      ],
+      "emoji": "🔬",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "multi",
+      "p": "multi-",
+      "src": "拉丁语 multus = 多",
+      "mean": "多；许多",
+      "core": "很多个凑一起",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "multiply",
+        "multilingual"
+      ],
+      "emoji": "🔢",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "semi",
+      "p": "semi-",
+      "src": "拉丁语 semi = 一半",
+      "mean": "半；不完全",
+      "core": "只走了一半",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "semicircle",
+        "semifinal"
+      ],
+      "emoji": "◐",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    },
+    {
+      "id": "bio",
+      "p": "bio-",
+      "src": "希腊语 bios = 生命",
+      "mean": "生命；生物",
+      "core": "活着的东西",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "biology",
+        "biography"
+      ],
+      "emoji": "🌱",
+      "etymologyStatus": "教学整理，来源见 affixes.json 说明"
+    }
+  ],
+  "suffixes": [
+    {
+      "id": "tion",
+      "p": "-ion / -tion / -sion",
+      "src": "拉丁语 -tio，构成名词",
+      "mean": "行为、过程、结果（名词标志）",
+      "core": "看到它→前面多半是个动作→这个动作的结果就是名词",
+      "variants": [
+        "-tion 最常见：action, nation",
+        "-sion 常跟在 d/s 后：decision, discussion"
+      ],
+      "ex": [
+        "action",
+        "education",
+        "decision",
+        "invention"
+      ],
+      "emoji": "📦",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "er",
+      "p": "-er / -or / -ist",
+      "src": "英语/拉丁语表\"人\"或\"物\"的后缀",
+      "mean": "做…的人；做…的东西",
+      "core": "谁在干活？它给答案",
+      "variants": [
+        "-er 用得最多：teacher, worker",
+        "-or 多来自拉丁词根：actor, visitor",
+        "-ist 表示某领域的专家：artist, scientist"
+      ],
+      "ex": [
+        "teacher",
+        "player",
+        "visitor",
+        "artist"
+      ],
+      "emoji": "🧑‍🏫",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "able",
+      "p": "-able / -ible",
+      "src": "拉丁语 -abilis = 能…的",
+      "mean": "能…的；可以…的",
+      "core": "\"能做到就加上它\"",
+      "variants": [
+        "-able 更常见、可加在新词后：eatable",
+        "-ible 多在拉丁词根后：possible, invisible"
+      ],
+      "ex": [
+        "eatable",
+        "comfortable",
+        "possible",
+        "incredible"
+      ],
+      "emoji": "✅",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ful",
+      "p": "-ful",
+      "src": "英语 full 的弱化，表\"充满\"",
+      "mean": "充满…的",
+      "core": "\"满满都是它\"",
+      "variants": [
+        "基本不变；注意 helpful 里只有 1 个 l"
+      ],
+      "ex": [
+        "helpful",
+        "careful",
+        "beautiful",
+        "colorful"
+      ],
+      "emoji": "🌟",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ment",
+      "p": "-ment",
+      "src": "拉丁语 -mentum，构成名词",
+      "mean": "行为的结果、状态（名词标志）",
+      "core": "动作干完剩下的\"成果\"",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "movement",
+        "development",
+        "argument",
+        "excitement"
+      ],
+      "emoji": "🏆",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ness",
+      "p": "-ness",
+      "src": "英语构词后缀",
+      "mean": "…的性质/状态（名词标志）",
+      "core": "把形容词变成\"名词\"",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "happiness",
+        "kindness",
+        "darkness",
+        "illness"
+      ],
+      "emoji": "💭",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ly",
+      "p": "-ly",
+      "src": "英语 -lic 的演变",
+      "mean": "以…方式（副词标志）；像…的",
+      "core": "\"照它那样做\"",
+      "variants": [
+        "变 y 为 i 再加 ly：happy→happily"
+      ],
+      "ex": [
+        "quickly",
+        "slowly",
+        "friendly",
+        "lovely"
+      ],
+      "emoji": "🏃",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ive",
+      "p": "-ive",
+      "src": "拉丁语 -ivus，构成形容词",
+      "mean": "有…性质的、倾向于…的",
+      "core": "\"天生带这个劲儿\"",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "active",
+        "creative",
+        "attractive",
+        "sportive"
+      ],
+      "emoji": "⚡",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "y",
+      "p": "-y",
+      "src": "英语构词后缀",
+      "mean": "多…的；有…的",
+      "core": "\"沾满了这些\"",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "sunny",
+        "rainy",
+        "sleepy",
+        "funny"
+      ],
+      "emoji": "🌤️",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "less",
+      "p": "-less",
+      "src": "英语 less（更少）弱化",
+      "mean": "没有…的",
+      "core": "\"-ful 的反义词\"",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "helpless",
+        "careless",
+        "endless",
+        "homeless"
+      ],
+      "emoji": "❌",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ology",
+      "p": "-ology",
+      "src": "希腊语 -logia = 学问",
+      "mean": "…学（学科名词）",
+      "core": "研究某一类东西的学问",
+      "variants": [
+        "bio+logy=biology；geo+logy=geology"
+      ],
+      "ex": [
+        "biology",
+        "technology",
+        "psychology"
+      ],
+      "emoji": "📚",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ize",
+      "p": "-ize / -ise",
+      "src": "希腊语 -izein = 使成为",
+      "mean": "使…化（动词）",
+      "core": "把它变成某种样子",
+      "variants": [
+        "美式常用 -ize，英式常用 -ise"
+      ],
+      "ex": [
+        "modernize",
+        "realize",
+        "memorize"
+      ],
+      "emoji": "⚙️",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ify",
+      "p": "-ify",
+      "src": "拉丁语 -ficare = 做、使",
+      "mean": "使…化（动词）",
+      "core": "动手让它变成那样",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "simplify",
+        "identify",
+        "classify"
+      ],
+      "emoji": "🔨",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ship",
+      "p": "-ship",
+      "src": "英语 -scipe = 状态、身份",
+      "mean": "身份；状态；关系",
+      "core": "一种身份或关系",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "friendship",
+        "relationship"
+      ],
+      "emoji": "🤝",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "hood",
+      "p": "-hood",
+      "src": "古英语 -had = 状态",
+      "mean": "…时期/身份",
+      "core": "人生的某段状态",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "childhood",
+        "neighborhood"
+      ],
+      "emoji": "🧒",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ance",
+      "p": "-ance / -ence",
+      "src": "拉丁语 -antia/-entia",
+      "mean": "行为、状态（名词）",
+      "core": "动作留下的状态",
+      "variants": [
+        "-ance 和 -ence 是双胞胎，记词时要成对记"
+      ],
+      "ex": [
+        "importance",
+        "difference"
+      ],
+      "emoji": "📌",
+      "etymologyStatus": "教学整理"
+    },
+    {
+      "id": "ish",
+      "p": "-ish",
+      "src": "英语 -isc = 有点像",
+      "mean": "有点…的；像…的",
+      "core": "不是百分百，但沾点边",
+      "variants": [
+        "基本不变"
+      ],
+      "ex": [
+        "childish",
+        "foolish",
+        " reddish"
+      ],
+      "emoji": "🫧",
+      "etymologyStatus": "教学整理"
+    }
+  ],
+  "variantRules": [
+    {
+      "base": "in-",
+      "forms": "im- (p/b/m 前) / il- (l 前) / ir- (r 前)",
+      "why": "后一个音把前一个音「拉」过去了，为了好读：嘴巴已经准备发 p/b/m，鼻音 n 就跟着变成 m；遇到 l、r 就干脆变成 l、r。",
+      "examples": [
+        "import",
+        "immense",
+        "imbibe",
+        "illegal",
+        "irregular",
+        "impossible",
+        "inactive"
+      ]
+    },
+    {
+      "base": "ad-",
+      "forms": "af-/ag-/al-/an-/ap-/ar-/as-/at-",
+      "why": "ad- 的 d 被后面那个辅音同化了：碰到 f 就变 f，碰到 p 就变 p，读起来不打架。",
+      "examples": [
+        "affect",
+        "agree",
+        "allow",
+        "announce",
+        "appear",
+        "arrive",
+        "assess",
+        "attend"
+      ]
+    },
+    {
+      "base": "con-",
+      "forms": "com- (p/b/m 前) / col- (l 前) / cor- (r 前)",
+      "why": "n 被后面的唇音拉成 m，被 l/r 拉成 l/r，就是为了顺口。",
+      "examples": [
+        "combine",
+        "collect",
+        "correct",
+        "connect"
+      ]
+    },
+    {
+      "base": "sub-",
+      "forms": "suc-/suf-/sug-/sup-/sus-",
+      "why": "b 被后面辅音同化，变成和它一样的音，省得两个不同辅音挤在一起。",
+      "examples": [
+        "succeed",
+        "suffer",
+        "suggest",
+        "support",
+        "sustain"
+      ]
+    },
+    {
+      "base": "ex-",
+      "forms": "ef- (f 前)",
+      "why": "x 的 /ks/ 碰到 f 就简化成 f，更好读。",
+      "examples": [
+        "effect",
+        "effort"
+      ]
+    },
+    {
+      "base": "ob-",
+      "forms": "oc-/of-/op-",
+      "why": "b 被后面的 c/f/p 拉过去，变成和它一样的音。",
+      "examples": [
+        "occur",
+        "offer",
+        "oppose"
+      ]
+    },
+    {
+      "base": "syn-",
+      "forms": "sym- (p/b/m 前) / syl- (l 前) / sys- (s 前)",
+      "why": "希腊前缀 syn- 的 n 同样被后一个音拉过去。",
+      "examples": [
+        "symbol",
+        "syllable",
+        "system"
+      ]
+    }
+  ],
+  "rootVowelVariants": [
+    {
+      "family": "fac / fic / fect",
+      "why": "重音挪位、词性变化时，词干换了衣服：同一个「做」在拉丁语里换了元音。",
+      "examples": [
+        "factory",
+        "efficient",
+        "effect",
+        "perfect"
+      ]
+    },
+    {
+      "family": "cap / cep / cip / cept",
+      "why": "「抓」这个动作变形时元音弱化，像同一个人换了件衣服。",
+      "examples": [
+        "capture",
+        "accept",
+        "participate",
+        "receive"
+      ]
+    },
+    {
+      "family": "spec / spic / spect",
+      "why": "重音一动，词干里的 e 变成 i，意思还是「看」。",
+      "examples": [
+        "inspect",
+        "species",
+        "spectacle"
+      ]
+    },
+    {
+      "family": "mit / miss",
+      "why": "「送」的过去分词把 t 换成 ss，读音更顺。",
+      "examples": [
+        "submit",
+        "mission",
+        "permit"
+      ]
+    },
+    {
+      "family": "duc / duct",
+      "why": "一个短一个长，长的那个常带「被引导」的意思。",
+      "examples": [
+        "produce",
+        "product",
+        "educate"
+      ]
+    },
+    {
+      "family": "tain / ten / tin",
+      "why": "「握住」在法语和拉丁语里换了不同的元音。",
+      "examples": [
+        "contain",
+        "tenant",
+        "continue"
+      ]
+    },
+    {
+      "family": "grad / gress",
+      "why": "「走」在名词里是 grad，在动词里常变 gress。",
+      "examples": [
+        "grade",
+        "progress",
+        "graduate"
+      ]
+    }
+  ],
+  "childRule": "后一个音把前一个音「拉」过去了，为了好读；词根变体则是「重音挪位、词性变化时，词干换了衣服」。",
+  "note": "前后缀的语源、原形与进入英语路径在 v5 数据中以 note / story 形式给出；本表不新增未经核对的词源结论。"
+}

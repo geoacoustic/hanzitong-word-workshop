@@ -1,0 +1,878 @@
+[
+  {
+    "rootId": "cess",
+    "root": "cess / ceed / cede",
+    "cn": "走，行进",
+    "count": 5,
+    "words": [
+      "process",
+      "succeed",
+      "necessary",
+      "success",
+      "access"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "process",
+        "succeed",
+        "necessary",
+        "success",
+        "access"
+      ],
+      "confusable": [
+        "progress",
+        "succeed",
+        "success"
+      ]
+    }
+  },
+  {
+    "rootId": "duce",
+    "root": "duce / duct",
+    "cn": "引导，带领",
+    "count": 5,
+    "words": [
+      "education",
+      "reduce",
+      "introduce",
+      "produce",
+      "conductor"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "education",
+        "reduce",
+        "introduce",
+        "produce",
+        "conductor"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "ject",
+    "root": "ject",
+    "cn": "投掷，扔",
+    "count": 4,
+    "words": [
+      "project",
+      "reject",
+      "object",
+      "injection"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "project",
+        "reject",
+        "object",
+        "injection"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "port",
+    "root": "port",
+    "cn": "搬运，携带",
+    "count": 6,
+    "words": [
+      "transport",
+      "important",
+      "import",
+      "support",
+      "reporter",
+      "passport"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "transport",
+        "important",
+        "import",
+        "support",
+        "reporter",
+        "passport"
+      ],
+      "confusable": [
+        "export"
+      ]
+    }
+  },
+  {
+    "rootId": "spect",
+    "root": "spect",
+    "cn": "看",
+    "count": 3,
+    "words": [
+      "respect",
+      "expect",
+      "inspect"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "respect",
+        "expect",
+        "inspect"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "vis",
+    "root": "vis / vid",
+    "cn": "看",
+    "count": 4,
+    "words": [
+      "visit",
+      "television",
+      "invisible",
+      "vision"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "visit",
+        "television",
+        "invisible",
+        "vision"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "dict",
+    "root": "dict",
+    "cn": "说，宣布",
+    "count": 3,
+    "words": [
+      "dictionary",
+      "predict",
+      "contradict"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "dictionary",
+        "predict",
+        "contradict"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "mit",
+    "root": "mit / miss",
+    "cn": "送，发出",
+    "count": 4,
+    "words": [
+      "admit",
+      "miss",
+      "submit",
+      "mission"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "admit",
+        "miss",
+        "submit",
+        "mission"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "aud",
+    "root": "aud",
+    "cn": "听",
+    "count": 2,
+    "words": [
+      "audience",
+      "audio"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "audience",
+        "audio"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "graph",
+    "root": "graph",
+    "cn": "写，画",
+    "count": 3,
+    "words": [
+      "photograph",
+      "geography",
+      "autograph"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "photograph",
+        "geography",
+        "autograph"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "phon",
+    "root": "phon",
+    "cn": "声音",
+    "count": 2,
+    "words": [
+      "telephone",
+      "microphone"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "telephone",
+        "microphone"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "tract",
+    "root": "tract",
+    "cn": "拉，拖",
+    "count": 3,
+    "words": [
+      "attract",
+      "tractor",
+      "extract"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "attract",
+        "tractor",
+        "extract"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "pos",
+    "root": "pos / pon",
+    "cn": "放，放置",
+    "count": 3,
+    "words": [
+      "position",
+      "compose",
+      "postpone"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "position",
+        "compose",
+        "postpone"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "ven",
+    "root": "ven / vent",
+    "cn": "来",
+    "count": 3,
+    "words": [
+      "event",
+      "prevent",
+      "convention"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "event",
+        "prevent",
+        "convention"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "vert",
+    "root": "vert / vers",
+    "cn": "转，旋转",
+    "count": 2,
+    "words": [
+      "convert",
+      "reverse"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "convert",
+        "reverse"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "fer",
+    "root": "fer",
+    "cn": "带，拿",
+    "count": 2,
+    "words": [
+      "prefer",
+      "transfer"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "prefer",
+        "transfer"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "curr",
+    "root": "curr / curs",
+    "cn": "跑，流动",
+    "count": 2,
+    "words": [
+      "current",
+      "occur"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "current",
+        "occur"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "flu",
+    "root": "flu",
+    "cn": "流",
+    "count": 2,
+    "words": [
+      "influence",
+      "fluent"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "influence",
+        "fluent"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "struct",
+    "root": "struct",
+    "cn": "建造，堆起来",
+    "count": 2,
+    "words": [
+      "construct",
+      "instruct"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "construct",
+        "instruct"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "scrib",
+    "root": "scrib / script",
+    "cn": "写",
+    "count": 2,
+    "words": [
+      "describe",
+      "manuscript"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "describe",
+        "manuscript"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "cept",
+    "root": "cap / cept / ceive",
+    "cn": "拿，抓",
+    "count": 2,
+    "words": [
+      "accept",
+      "receive"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "accept",
+        "receive"
+      ],
+      "confusable": [
+        "except"
+      ]
+    }
+  },
+  {
+    "rootId": "voc",
+    "root": "voc / vok",
+    "cn": "声音，叫喊",
+    "count": 0,
+    "words": [],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "fid",
+    "root": "fid",
+    "cn": "信任， faith",
+    "count": 1,
+    "words": [
+      "confident"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "confident"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "gen",
+    "root": "gen",
+    "cn": "产生，种族",
+    "count": 2,
+    "words": [
+      "generate",
+      "genius"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "generate",
+        "genius"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "cogn",
+    "root": "cogn / gno",
+    "cn": "知道，认识",
+    "count": 1,
+    "words": [
+      "recognize"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "recognize"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "mem",
+    "root": "mem / mnem",
+    "cn": "记忆",
+    "count": 2,
+    "words": [
+      "remember",
+      "memorial"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "remember",
+        "memorial"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "man",
+    "root": "man / manu",
+    "cn": "手",
+    "count": 2,
+    "words": [
+      "manual",
+      "manufacture"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "manual",
+        "manufacture"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "ped",
+    "root": "ped / pod",
+    "cn": "脚",
+    "count": 2,
+    "words": [
+      "pedal",
+      "pedestrian"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "pedal",
+        "pedestrian"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "vit",
+    "root": "vit / viv",
+    "cn": "生命，活着",
+    "count": 2,
+    "words": [
+      "survive",
+      "vivid"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "survive",
+        "vivid"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "mort",
+    "root": "mort",
+    "cn": "死",
+    "count": 1,
+    "words": [
+      "immortal"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "immortal"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "aqua",
+    "root": "aqua",
+    "cn": "水",
+    "count": 1,
+    "words": [
+      "aquarium"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "aquarium"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "chron",
+    "root": "chron",
+    "cn": "时间",
+    "count": 1,
+    "words": [
+      "chronic"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "chronic"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "astro",
+    "root": "astro",
+    "cn": "星",
+    "count": 1,
+    "words": [
+      "astronaut"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "astronaut"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "bio",
+    "root": "bio",
+    "cn": "生命",
+    "count": 2,
+    "words": [
+      "biology",
+      "biography"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "biology",
+        "biography"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "morph",
+    "root": "morph",
+    "cn": "形状，形态",
+    "count": 0,
+    "words": [],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "path",
+    "root": "path",
+    "cn": "感受，疾病",
+    "count": 1,
+    "words": [
+      "sympathy"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "sympathy"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "grat",
+    "root": "grat",
+    "cn": "感谢，喜悦",
+    "count": 2,
+    "words": [
+      "grateful",
+      "congratulate"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "grateful",
+        "congratulate"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "val",
+    "root": "val / vail",
+    "cn": "价值，强壮",
+    "count": 2,
+    "words": [
+      "value",
+      "valid"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "value",
+        "valid"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "nov",
+    "root": "nov",
+    "cn": "新",
+    "count": 1,
+    "words": [
+      "innovate"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "innovate"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "ann",
+    "root": "ann / enn",
+    "cn": "年",
+    "count": 1,
+    "words": [
+      "annual"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "annual"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "log",
+    "root": "log / logue",
+    "cn": "说，学问",
+    "count": 1,
+    "words": [
+      "dialogue"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "dialogue"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "form",
+    "root": "form",
+    "cn": "形状，形成",
+    "count": 2,
+    "words": [
+      "uniform",
+      "reform"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "uniform",
+        "reform"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "fac",
+    "root": "fac / fect / fic",
+    "cn": "做，制造",
+    "count": 2,
+    "words": [
+      "factory",
+      "affect"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "factory",
+        "affect"
+      ],
+      "confusable": [
+        "effect"
+      ]
+    }
+  },
+  {
+    "rootId": "plic",
+    "root": "plic / ply",
+    "cn": "折叠",
+    "count": 1,
+    "words": [
+      "complicate"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "complicate"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "pend",
+    "root": "pend / pens",
+    "cn": "挂；称量",
+    "count": 1,
+    "words": [
+      "depend"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "depend"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "opt",
+    "root": "opt",
+    "cn": "选择；看",
+    "count": 1,
+    "words": [
+      "option"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "option"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "corpor",
+    "root": "corpor",
+    "cn": "身体",
+    "count": 1,
+    "words": [
+      "corporation"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "corporation"
+      ],
+      "confusable": []
+    }
+  },
+  {
+    "rootId": "terra",
+    "root": "terr / terra",
+    "cn": "地",
+    "count": 1,
+    "words": [
+      "territory"
+    ],
+    "order": "按高频→低频、同频按分级递进排列",
+    "relations": {
+      "sameRoot": [
+        "territory"
+      ],
+      "confusable": []
+    }
+  }
+]

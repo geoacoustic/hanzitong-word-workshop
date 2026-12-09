@@ -83,7 +83,7 @@
 (function(){
   // 降级：config.js 未加载成功时退回相对路径，保证不白屏
   var A = window.APP ? APP.asset : function(p){ return p; };
-  var list = ['js/data.js','js/data-extra.js','js/visuals.js','js/db.js','js/weekly.js','js/graph.js','js/games.js','js/pet3d.js','js/app.js'];
+  var list = ['js/data.js','js/data-extra.js','js/visuals.js','js/db.js','js/weekly.js','js/graph.js','js/games.js','js/vendor/three.min.js','js/pet3d.js','js/app.js'];
   for (var i=0;i<list.length;i++) {
     document.write('<script src="' + A(list[i]) + '"><\/script>');
   }

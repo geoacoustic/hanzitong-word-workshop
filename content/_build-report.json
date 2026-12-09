@@ -17,10 +17,13 @@
     "forms": 284,
     "formsMeta": 277,
     "confuse": 7,
-    "variant": 13,
+    "variant": 15,
     "etymologyStatus": 300,
     "freqBasis": 300,
-    "sent": 300
+    "sent": 300,
+    "image": 300,
+    "anim": 300,
+    "phrases": 122
   },
   "formationMix": {
     "复合词（词 + 词）": 11,

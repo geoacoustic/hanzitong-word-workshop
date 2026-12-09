@@ -7,7 +7,7 @@
  *   RUNTIME 运行时缓存同源动态内容（stale-while-revalidate）
  *   OFFLINE 导航请求断网回退到首页
  * ============================================================ */
-const VERSION = 'htww-pwa-v6';
+const VERSION = 'htww-pwa-v7';
 const CORE = VERSION + '-core';
 const RUNTIME = VERSION + '-runtime';
 
@@ -25,7 +25,7 @@ const U = (rel) => new URL(String(rel).replace(/^\.?\//, ''), BASE).href;
 const CORE_ASSETS = [
   './', './index.html', './config.js', './manifest.json', './css/style.css',
   './js/data.js', './js/data-extra.js', './js/visuals.js', './js/db.js',
-  './js/pet3d.js', './js/app.js',
+  './js/weekly.js', './js/graph.js', './js/games.js', './js/pet3d.js', './js/app.js',
   './icons/icon-192.png', './icons/icon-512.png',
   './images/pets/cat.jpg', './images/pets/panda.jpg',
   './images/pets/dino.jpg', './images/pets/dragon.jpg',

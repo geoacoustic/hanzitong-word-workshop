@@ -65,7 +65,7 @@
         "story": "拉丁语 cedere（走、让路）的过去分词是 cessus，所以同一个\"走\"有三种长相：接前缀时是 cess，直接做动词词尾是 ceed 或 cede。就像一个人换不同衣服，心还是同一个。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "process"
     ],
@@ -91,7 +91,13 @@
       "progress"
     ],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚶",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "success",
@@ -156,7 +162,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "suc",
       "cess"
@@ -181,7 +187,13 @@
       "succeed"
     ],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏆",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "succeed",
@@ -249,7 +261,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "suc",
       "ceed"
@@ -283,6 +295,12 @@
       "base": "sub-",
       "form": "suc-",
       "why": "b 被后面辅音同化，变成和它一样的音，省得两个不同辅音挤在一起。"
+    },
+    "image": "📈",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -351,7 +369,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ac",
       "cess"
@@ -376,7 +394,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚪",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "necessary",
@@ -436,7 +460,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "nec",
       "es",
@@ -462,7 +486,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚠️",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "introduce",
@@ -525,7 +555,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "tro",
@@ -554,7 +584,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🤝",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "produce",
@@ -623,7 +659,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pro",
       "duce"
@@ -651,7 +687,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏭",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "education",
@@ -711,7 +753,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ed",
       "u",
@@ -736,7 +778,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎓",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "reduce",
@@ -798,7 +846,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "duce"
@@ -826,7 +874,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📉",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "conductor",
@@ -897,7 +951,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "duc",
@@ -921,7 +975,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎼",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "project",
@@ -996,7 +1056,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "project"
     ],
@@ -1020,7 +1080,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📽️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "reject",
@@ -1082,7 +1148,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "ject"
@@ -1105,7 +1171,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🙅",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "object",
@@ -1179,7 +1251,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ob",
       "ject"
@@ -1204,7 +1276,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧸",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "injection",
@@ -1263,7 +1341,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "jec",
@@ -1287,7 +1365,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💉",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "important",
@@ -1348,7 +1432,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "im",
       "por",
@@ -1373,6 +1457,12 @@
       "base": "in-",
       "form": "im-",
       "why": "后一个音把前一个音「拉」过去了，为了好读：嘴巴已经准备发 p/b/m，鼻音 n 就跟着变成 m；遇到 l、r 就干脆变成 l、r。"
+    },
+    "image": "❗",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
     }
   },
   {
@@ -1441,7 +1531,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "trans",
       "port"
@@ -1466,7 +1556,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚌",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "passport",
@@ -1525,7 +1621,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pass",
       "port"
@@ -1548,7 +1644,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🛂",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "reporter",
@@ -1607,7 +1709,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "porter"
@@ -1630,7 +1732,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎤",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "inspect",
@@ -1692,7 +1800,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "spect"
@@ -1715,7 +1823,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔍",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "respect",
@@ -1784,7 +1898,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "spect"
@@ -1809,7 +1923,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🙇",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "expect",
@@ -1865,7 +1985,7 @@
         "story": "拉丁语 specere（看）→ 过去分词 spectus。spectator（观众）就是\"看的人\"，inspect 是\"往里看\"=检查。著名的世界语 Esperanto 本意\"希望者\"，也有同源的 spect 词族。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ex",
       "pect"
@@ -1888,7 +2008,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🤔",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "visit",
@@ -1952,7 +2078,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "vis",
       "it"
@@ -1977,7 +2103,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏠",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "television",
@@ -2037,7 +2169,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "tele",
       "vi",
@@ -2061,7 +2193,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📺",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "vision",
@@ -2120,7 +2258,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "vi",
       "sion"
@@ -2143,7 +2281,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👁️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "invisible",
@@ -2203,7 +2347,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "vis",
@@ -2225,7 +2369,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👻",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "dictionary",
@@ -2285,7 +2435,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "dic",
       "tio",
@@ -2309,7 +2459,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📖",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "predict",
@@ -2377,7 +2533,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pre",
       "dict"
@@ -2400,7 +2556,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔮",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "contradict",
@@ -2462,7 +2624,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "tra",
@@ -2486,7 +2648,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚔️",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "submit",
@@ -2548,7 +2716,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "sub",
       "mit"
@@ -2571,7 +2739,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📤",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "admit",
@@ -2633,7 +2807,7 @@
         "story": "拉丁语 mittere（送出）→ 过去分词 missus。submit 是\"从下面（sub）送上去\"=提交；miss 是\"送走了、没了\"=错过。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ad",
       "mit"
@@ -2656,7 +2830,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎫",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "miss",
@@ -2724,7 +2904,7 @@
         "story": "拉丁语 mittere（送出）→ 过去分词 missus。submit 是\"从下面（sub）送上去\"=提交；miss 是\"送走了、没了\"=错过。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "miss"
     ],
@@ -2746,7 +2926,18 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": {
+      "base": "mit",
+      "form": "mit",
+      "why": "重音挪位或换词性时，词干会换样式（miss），意思不变——像同一件衣服换颜色。",
+      "kind": "词根元音弱化"
+    },
+    "image": "😢",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "mission",
@@ -2805,7 +2996,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "mis",
       "sion"
@@ -2828,7 +3019,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚀",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "audience",
@@ -2887,7 +3084,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "au",
       "di",
@@ -2916,7 +3113,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👏",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "audio",
@@ -2975,7 +3178,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "au",
       "dio"
@@ -2998,7 +3201,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎧",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "photograph",
@@ -3058,7 +3267,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pho",
       "to",
@@ -3082,7 +3291,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📷",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "geography",
@@ -3141,7 +3356,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ge",
       "og",
@@ -3171,7 +3386,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🗺️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "autograph",
@@ -3230,7 +3451,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "au",
       "to",
@@ -3254,7 +3475,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "✒️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "telephone",
@@ -3318,7 +3545,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "tele",
       "phone"
@@ -3348,7 +3575,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "☎️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "microphone",
@@ -3407,7 +3640,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "mi",
       "cro",
@@ -3436,7 +3669,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎙️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "family",
@@ -3475,7 +3714,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "fam",
       "i",
@@ -3499,7 +3738,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👨‍👩‍👧",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "kitchen",
@@ -3538,7 +3783,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "kitchen"
     ],
@@ -3560,7 +3805,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍳",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "market",
@@ -3599,7 +3850,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "mar",
       "ket"
@@ -3622,7 +3873,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🛒",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "supermarket",
@@ -3673,7 +3930,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "su",
       "per",
@@ -3698,7 +3955,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏪",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "handmade",
@@ -3750,7 +4013,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "hand",
       "made"
@@ -3772,7 +4035,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "✂️",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "attract",
@@ -3828,7 +4097,7 @@
         "story": "拉丁语 trahere（拖）→ tractus。tractor（拖拉机）就是「拉着东西走」的机器；tractor 的 tract 和 attract 同源。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "at",
       "tract"
@@ -3855,6 +4124,12 @@
       "base": "ad-",
       "form": "at-",
       "why": "ad- 的 d 被后面那个辅音同化了：碰到 f 就变 f，碰到 p 就变 p，读起来不打架。"
+    },
+    "image": "🧲",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -3908,7 +4183,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "trac",
       "tor"
@@ -3931,7 +4206,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚜",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "extract",
@@ -3992,7 +4273,7 @@
         "story": "拉丁语 trahere（拖）→ tractus。tractor（拖拉机）就是「拉着东西走」的机器；tractor 的 tract 和 attract 同源。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ex",
       "tract"
@@ -4015,7 +4296,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🪥",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "position",
@@ -4076,7 +4363,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "po",
       "si",
@@ -4102,7 +4389,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📍",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "compose",
@@ -4157,7 +4450,7 @@
         "story": "拉丁语 ponere（放）→ positus。position 就是「放的位置」；postpone 是「往后放」=推迟。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "com",
       "pose"
@@ -4184,6 +4477,12 @@
       "base": "con-",
       "form": "com-",
       "why": "n 被后面的唇音拉成 m，被 l/r 拉成 l/r，就是为了顺口。"
+    },
+    "image": "🎼",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -4239,7 +4538,7 @@
         "story": "拉丁语 ponere（放）→ positus。position 就是「放的位置」；postpone 是「往后放」=推迟。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "post",
       "pone"
@@ -4262,7 +4561,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📅",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "convention",
@@ -4321,7 +4626,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "ven",
@@ -4345,7 +4650,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏛️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "event",
@@ -4398,7 +4709,7 @@
         "story": "拉丁语 venire（来）→ ventus。adventure（冒险）=走向未知「要来的事」；convention=大家「一起来」的会议。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "event"
     ],
@@ -4420,7 +4731,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📰",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "prevent",
@@ -4475,7 +4792,7 @@
         "story": "拉丁语 venire（来）→ ventus。adventure（冒险）=走向未知「要来的事」；convention=大家「一起来」的会议。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pre",
       "vent"
@@ -4498,7 +4815,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚧",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "convert",
@@ -4553,7 +4876,7 @@
         "story": "拉丁语 vertere（转）→ versus。convert=「完全转过去」改变；universe=「全体转向一体」宇宙。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "vert"
@@ -4576,7 +4899,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔁",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "reverse",
@@ -4637,7 +4966,7 @@
         "story": "拉丁语 vertere（转）→ versus。convert=「完全转过去」改变；universe=「全体转向一体」宇宙。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "verse"
@@ -4665,7 +4994,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔙",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "transfer",
@@ -4720,7 +5055,7 @@
         "story": "拉丁语 ferre（拿、带）。transfer=「带过去」转移；prefer=「更愿意带走」更喜欢。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "trans",
       "fer"
@@ -4743,7 +5078,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚚",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "prefer",
@@ -4798,7 +5139,7 @@
         "story": "拉丁语 ferre（拿、带）。transfer=「带过去」转移；prefer=「更愿意带走」更喜欢。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pre",
       "fer"
@@ -4821,7 +5162,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💖",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "current",
@@ -4882,7 +5229,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "cur",
       "rent"
@@ -4906,7 +5253,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚡",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "occur",
@@ -4961,7 +5314,7 @@
         "story": "拉丁语 currere（跑）→ cursus。current（水流/电流/当前的）就是「正在跑的东西」；course（课程/跑道）同源。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "oc",
       "cur"
@@ -4988,6 +5341,12 @@
       "base": "ob-",
       "form": "oc-",
       "why": "b 被后面的 c/f/p 拉过去，变成和它一样的音。"
+    },
+    "image": "💥",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -5050,7 +5409,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "flu",
@@ -5081,7 +5440,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💫",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "fluent",
@@ -5135,7 +5500,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "flu",
       "ent"
@@ -5155,7 +5520,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🗣️",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "construct",
@@ -5210,7 +5581,7 @@
         "story": "拉丁语 struere（堆建）→ structus。structure=「建好的东西」结构；instruct=「在心里建好知识」教导。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "struct"
@@ -5233,7 +5604,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏗️",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "instruct",
@@ -5288,7 +5665,7 @@
         "story": "拉丁语 struere（堆建）→ structus。structure=「建好的东西」结构；instruct=「在心里建好知识」教导。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "struct"
@@ -5311,7 +5688,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧑‍🏫",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "describe",
@@ -5366,7 +5749,7 @@
         "story": "拉丁语 scribere（写）→ scriptus。script=写好的稿子；describe=「写下来」描述。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "de",
       "scribe"
@@ -5389,7 +5772,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🖊️",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "manuscript",
@@ -5442,7 +5831,7 @@
         "story": "拉丁语 scribere（写）→ scriptus。script=写好的稿子；describe=「写下来」描述。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "man",
       "u",
@@ -5466,7 +5855,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📜",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "accept",
@@ -5521,7 +5916,7 @@
         "story": "拉丁语 capere（抓）→ captus/ceptus。accept=「去拿过来」接受；capture=「抓住」捕获。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ac",
       "cept"
@@ -5546,7 +5941,13 @@
       "except"
     ],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🤲",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "receive",
@@ -5601,7 +6002,7 @@
         "story": "拉丁语 capere（抓）→ captus/ceptus。accept=「去拿过来」接受；capture=「抓住」捕获。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "ceive"
@@ -5629,7 +6030,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📬",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "confident",
@@ -5689,7 +6096,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "fi",
@@ -5710,7 +6117,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💪",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "generate",
@@ -5765,7 +6178,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "gen",
       "er",
@@ -5799,7 +6212,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚡",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "genius",
@@ -5846,7 +6265,7 @@
         "story": "拉丁语 gignere（生）→ genus（种族）。generate=「生出来」产生；genius=天生就有才华的人。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ge",
       "nius"
@@ -5869,7 +6288,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🌟",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "remember",
@@ -5924,7 +6349,7 @@
         "story": "拉丁语 memor（记得）。remember=「重新放进记忆」记得；memory=记忆本身。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "mem",
@@ -5948,7 +6373,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💭",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "memorial",
@@ -6001,7 +6432,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "memo",
       "ri",
@@ -6025,7 +6456,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🗿",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "manual",
@@ -6086,7 +6523,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "man",
       "u",
@@ -6111,7 +6548,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📖",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "manufacture",
@@ -6166,7 +6609,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "man",
       "u",
@@ -6196,7 +6639,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏭",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "pedal",
@@ -6252,7 +6701,7 @@
         "story": "拉丁语 pes/pedis（脚）。pedal=用脚踩的踏板；pedestrian=「用脚走的人」行人。希腊 pod 在 tripod（三脚架）。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ped",
       "al"
@@ -6277,7 +6726,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚲",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pedestrian",
@@ -6330,7 +6785,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "pedes",
       "tri",
@@ -6354,7 +6809,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚶",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "survive",
@@ -6409,7 +6870,7 @@
         "story": "拉丁语 vita（生命）/ vivus（活的）。vital=「生命的」至关重要的；survive=「活过…之后」幸存。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "sur",
       "vive"
@@ -6437,7 +6898,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏔️",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "vivid",
@@ -6491,7 +6958,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "vivid"
     ],
@@ -6510,7 +6977,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎨",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "immortal",
@@ -6564,7 +7037,7 @@
         "story": "拉丁语 mors/mortis（死）。mortal=会死的；immortal=不死的。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "im",
       "mor",
@@ -6591,6 +7064,12 @@
       "base": "in-",
       "form": "im-",
       "why": "后一个音把前一个音「拉」过去了，为了好读：嘴巴已经准备发 p/b/m，鼻音 n 就跟着变成 m；遇到 l、r 就干脆变成 l、r。"
+    },
+    "image": "🐉",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
     }
   },
   {
@@ -6644,7 +7123,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "aquar",
       "i",
@@ -6668,7 +7147,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐠",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "chronic",
@@ -6722,7 +7207,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "chron",
       "ic"
@@ -6744,7 +7229,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🩺",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "astronaut",
@@ -6797,7 +7288,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "as",
       "tro",
@@ -6821,7 +7312,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👨‍🚀",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "biology",
@@ -6874,7 +7371,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "bi",
       "ol",
@@ -6899,7 +7396,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🌿",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "biography",
@@ -6952,7 +7455,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "bi",
       "og",
@@ -6977,7 +7480,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📕",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "sympathy",
@@ -7036,7 +7545,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "sym",
       "pa",
@@ -7064,6 +7573,12 @@
       "base": "syn-",
       "form": "sym-",
       "why": "希腊前缀 syn- 的 n 同样被后一个音拉过去。"
+    },
+    "image": "💗",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
     }
   },
   {
@@ -7118,7 +7633,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "grate",
       "ful"
@@ -7138,7 +7653,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🙏",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "congratulate",
@@ -7193,7 +7714,7 @@
         "story": "拉丁语 gratus（感激的）。grateful=充满感激；congratulate=「一同表达喜悦」祝贺。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "con",
       "grat",
@@ -7223,7 +7744,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎉",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "value",
@@ -7279,7 +7806,7 @@
         "story": "拉丁语 valere（强壮、有价值）。value=价值；valid=有效的（站得住脚）；prevail=占上风。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "val",
       "ue"
@@ -7304,7 +7831,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💎",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "valid",
@@ -7358,7 +7891,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "valid"
     ],
@@ -7379,7 +7912,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "✅",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "innovate",
@@ -7434,7 +7973,7 @@
         "story": "拉丁语 novus（新）。novel=新颖的小说；innovate=「进入新的状态」创新；novice=新手。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in",
       "no",
@@ -7458,7 +7997,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💡",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "annual",
@@ -7512,7 +8057,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "an",
       "nu",
@@ -7535,7 +8080,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📆",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "dialogue",
@@ -7588,7 +8139,7 @@
         "story": "希腊语 logos（话/道理）。dialogue=「两人之间说话」对话；biology=生命的学问。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "di",
       "a",
@@ -7612,7 +8163,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💬",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "uniform",
@@ -7671,7 +8228,7 @@
         "story": "拉丁语 forma（形状）。uniform=「一个形状」制服；inform=「给形状/告知」通知；reform=重新塑形=改革。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "uni",
       "form"
@@ -7694,7 +8251,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👕",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "reform",
@@ -7749,7 +8312,7 @@
         "story": "拉丁语 forma（形状）。uniform=「一个形状」制服；inform=「给形状/告知」通知；reform=重新塑形=改革。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "re",
       "form"
@@ -7772,7 +8335,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🛠️",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "factory",
@@ -7825,7 +8394,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "fac",
       "to",
@@ -7849,7 +8418,18 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": {
+      "base": "fac",
+      "form": "fac",
+      "why": "重音挪位或换词性时，词干会换样式（fic/fect），意思不变——像同一件衣服换颜色。",
+      "kind": "词根元音弱化"
+    },
+    "image": "🏭",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "affect",
@@ -7904,7 +8484,7 @@
         "story": "拉丁语 facere（做）→ factus。factory=「做东西的地方」工厂；affect=「去做影响」影响。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "af",
       "fect"
@@ -7933,6 +8513,12 @@
       "base": "ad-",
       "form": "af-",
       "why": "ad- 的 d 被后面那个辅音同化了：碰到 f 就变 f，碰到 p 就变 p，读起来不打架。"
+    },
+    "image": "💫",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -7988,7 +8574,7 @@
         "story": "拉丁语 plicare（折叠）。complicate=「一起折起来」复杂；apply=「折过去贴上」申请/应用。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "com",
       "pli",
@@ -8016,6 +8602,12 @@
       "base": "con-",
       "form": "com-",
       "why": "n 被后面的唇音拉成 m，被 l/r 拉成 l/r，就是为了顺口。"
+    },
+    "image": "🧶",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -8071,7 +8663,7 @@
         "story": "拉丁语 pendere（挂、称重）。depend=「挂在别人身上」依赖；expensive=花很多钱「称起来重」。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "de",
       "pend"
@@ -8094,7 +8686,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🪢",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "option",
@@ -8147,7 +8745,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "op",
       "tion"
@@ -8170,7 +8768,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍽️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "corporation",
@@ -8223,7 +8827,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "cor",
       "po",
@@ -8253,7 +8857,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏢",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "territory",
@@ -8306,7 +8916,7 @@
         "origin": "见「前后缀表」"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ter",
       "ri",
@@ -8331,7 +8941,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🗺️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "recognize",
@@ -8386,7 +9002,7 @@
         "story": "拉丁语 cognoscere（认知）= co-（完全）+ gnoscere（知道）。recognize=「再认识一次」认出。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "rec",
       "og",
@@ -8410,7 +9026,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔎",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "cat",
@@ -8449,7 +9071,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "cat"
     ],
@@ -8471,7 +9093,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐱",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "dog",
@@ -8510,7 +9138,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "dog"
     ],
@@ -8532,7 +9160,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐶",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "apple",
@@ -8570,7 +9204,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ap",
       "ple"
@@ -8593,7 +9227,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍎",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "ball",
@@ -8631,7 +9271,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "ball"
     ],
@@ -8653,7 +9293,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚽",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "milk",
@@ -8692,7 +9338,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "milk"
     ],
@@ -8714,7 +9360,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🥛",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "egg",
@@ -8752,7 +9404,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "egg"
     ],
@@ -8774,7 +9426,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🥚",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "sun",
@@ -8812,7 +9470,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "sun"
     ],
@@ -8834,7 +9492,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "☀️",
+    "anim": {
+      "kind": "glow",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-glow"
+    }
   },
   {
     "id": "book",
@@ -8873,7 +9537,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "book"
     ],
@@ -8895,7 +9559,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📖",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "hand",
@@ -8933,7 +9603,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "hand"
     ],
@@ -8955,7 +9625,13 @@
     },
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "✋",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_on",
@@ -9001,7 +9677,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "on"
     ],
@@ -9020,7 +9696,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📍",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_over",
@@ -9071,7 +9753,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "over"
     ],
@@ -9090,7 +9772,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🌉",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_up",
@@ -9141,7 +9829,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "up"
     ],
@@ -9160,7 +9848,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⬆️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_out",
@@ -9206,7 +9900,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "out"
     ],
@@ -9225,7 +9919,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📤",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_off",
@@ -9271,7 +9971,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "off"
     ],
@@ -9290,7 +9990,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔌",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_about",
@@ -9336,7 +10042,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "about"
     ],
@@ -9355,7 +10061,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔄",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_in",
@@ -9401,7 +10113,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "in"
     ],
@@ -9420,7 +10132,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📥",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_down",
@@ -9466,7 +10184,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "down"
     ],
@@ -9485,7 +10203,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⬇️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_with",
@@ -9526,7 +10250,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "with"
     ],
@@ -9545,7 +10269,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🤝",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "particle_for",
@@ -9591,7 +10321,7 @@
     "formation": "自然拼读 / 整词记忆",
     "logic": "这个义项按音节与字母拼读来记，不适用前后缀词根构词（英语自己的基础词）。",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "for"
     ],
@@ -9610,7 +10340,13 @@
     "formsMeta": {},
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎯",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "import",
@@ -9650,7 +10386,7 @@
         "story": "拉丁语 portare（搬运）。transport 就是\"跨过港口搬运\"=运输；port（港口）本身就是船\"运货进出的地方\"。同源词 passport（护照）=过港口要用的证件。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "im",
       "port"
@@ -9689,6 +10425,12 @@
       "base": "in-",
       "form": "im-",
       "why": "后一个音把前一个音「拉」过去了，为了好读：嘴巴已经准备发 p/b/m，鼻音 n 就跟着变成 m；遇到 l、r 就干脆变成 l、r。"
+    },
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -9729,7 +10471,7 @@
         "story": "拉丁语 portare（搬运）。transport 就是\"跨过港口搬运\"=运输；port（港口）本身就是船\"运货进出的地方\"。同源词 passport（护照）=过港口要用的证件。"
       }
     ],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "sup",
       "port"
@@ -9766,6 +10508,12 @@
       "base": "sub-",
       "form": "sup-",
       "why": "b 被后面辅音同化，变成和它一样的音，省得两个不同辅音挤在一起。"
+    },
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -9845,6 +10593,12 @@
       "base": "con-",
       "form": "col-",
       "why": "n 被后面的唇音拉成 m，被 l/r 拉成 l/r，就是为了顺口。"
+    },
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -9922,6 +10676,12 @@
       "base": "ad-",
       "form": "as-",
       "why": "ad- 的 d 被后面那个辅音同化了：碰到 f 就变 f，碰到 p 就变 p，读起来不打架。"
+    },
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
     }
   },
   {
@@ -9947,7 +10707,7 @@
     "parse": "整体记忆，不适用构词推导",
     "formation": "词根/前缀构词",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论。",
     "syllables": [
       "good"
     ],
@@ -9976,7 +10736,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "ruler",
@@ -10002,7 +10768,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "ruler"
     ],
@@ -10031,7 +10797,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📏",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pencil",
@@ -10057,7 +10829,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pen",
       "cil"
@@ -10087,7 +10859,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "✏️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "eraser",
@@ -10113,7 +10891,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "eras",
       "er"
@@ -10143,7 +10921,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧽",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "crayon",
@@ -10169,7 +10953,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "cray",
       "on"
@@ -10199,7 +10983,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🖍️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "bag",
@@ -10225,7 +11015,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "bag"
     ],
@@ -10254,7 +11044,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎒",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pen",
@@ -10280,7 +11076,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pen"
     ],
@@ -10309,7 +11105,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🖊️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "school",
@@ -10335,7 +11137,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "school"
     ],
@@ -10369,7 +11171,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏫",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "hello",
@@ -10395,7 +11203,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "hel",
       "lo"
@@ -10420,7 +11228,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "name",
@@ -10446,7 +11260,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "name"
     ],
@@ -10475,7 +11289,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "red",
@@ -10501,7 +11321,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "red"
     ],
@@ -10530,7 +11350,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔴",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "green",
@@ -10556,7 +11382,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "green"
     ],
@@ -10585,7 +11411,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🟢",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "yellow",
@@ -10611,7 +11443,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "yel",
       "low"
@@ -10641,7 +11473,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🟡",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "blue",
@@ -10667,7 +11505,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "blue"
     ],
@@ -10696,7 +11534,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🔵",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "black",
@@ -10722,7 +11566,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "black"
     ],
@@ -10751,7 +11595,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚫",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "brown",
@@ -10777,7 +11627,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "brown"
     ],
@@ -10806,7 +11656,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🤎",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "white",
@@ -10832,7 +11688,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "white"
     ],
@@ -10861,7 +11717,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⚪",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "orange",
@@ -10887,7 +11749,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "or",
       "ange"
@@ -10927,7 +11789,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🟠",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pink",
@@ -10953,7 +11821,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pink"
     ],
@@ -10982,7 +11850,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🌸",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "purple",
@@ -11008,7 +11882,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pur",
       "ple"
@@ -11043,7 +11917,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🟣",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "colour",
@@ -11069,7 +11949,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "colour"
     ],
@@ -11103,7 +11983,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "morning",
@@ -11129,7 +12015,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "morn",
       "ing"
@@ -11164,7 +12050,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "afternoon",
@@ -11190,7 +12082,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "中午之后 → 下午",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "af",
       "ter",
@@ -11226,7 +12118,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "face",
@@ -11252,7 +12150,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "face"
     ],
@@ -11286,7 +12184,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "😀",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "ear",
@@ -11312,7 +12216,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "ear"
     ],
@@ -11346,7 +12250,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👂",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "eye",
@@ -11372,7 +12282,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "eye"
     ],
@@ -11401,7 +12311,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👁️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "nose",
@@ -11427,7 +12343,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "nose"
     ],
@@ -11456,7 +12372,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👃",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "mouth",
@@ -11482,7 +12404,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "mouth"
     ],
@@ -11516,7 +12438,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👄",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "arm",
@@ -11542,7 +12470,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "arm"
     ],
@@ -11571,7 +12499,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💪",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "head",
@@ -11597,7 +12531,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "head"
     ],
@@ -11626,7 +12560,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧠",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "body",
@@ -11652,7 +12592,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "body"
     ],
@@ -11681,7 +12621,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧍",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "leg",
@@ -11707,7 +12653,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "leg"
     ],
@@ -11736,7 +12682,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🦵",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "foot",
@@ -11762,7 +12714,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "foot"
     ],
@@ -11791,7 +12743,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🦶",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "touch",
@@ -11817,7 +12775,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "touch"
     ],
@@ -11854,7 +12812,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "monkey",
@@ -11880,7 +12844,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "mon",
       "key"
@@ -11910,7 +12874,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐒",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "panda",
@@ -11936,7 +12906,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pan",
       "da"
@@ -11966,7 +12936,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐼",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "rabbit",
@@ -11992,7 +12968,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "rab",
       "bit"
@@ -12022,7 +12998,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐰",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "duck",
@@ -12048,7 +13030,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "duck"
     ],
@@ -12077,7 +13059,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🦆",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pig",
@@ -12103,7 +13091,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pig"
     ],
@@ -12132,7 +13120,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐷",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "bear",
@@ -12158,7 +13152,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "bear"
     ],
@@ -12192,7 +13186,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐻",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "bird",
@@ -12218,7 +13218,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "bird"
     ],
@@ -12247,7 +13247,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐦",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "tiger",
@@ -12273,7 +13279,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "tiger"
     ],
@@ -12307,7 +13313,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐯",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "elephant",
@@ -12333,7 +13345,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "ele",
       "phant"
@@ -12363,7 +13375,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "mouse",
@@ -12389,7 +13407,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "mouse"
     ],
@@ -12423,7 +13441,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐭",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "squirrel",
@@ -12449,7 +13473,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "squir",
       "rel"
@@ -12479,7 +13503,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐿️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "zoo",
@@ -12505,7 +13535,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "zoo"
     ],
@@ -12534,7 +13564,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "bread",
@@ -12560,7 +13596,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "bread"
     ],
@@ -12589,7 +13625,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍞",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "juice",
@@ -12615,7 +13657,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "juice"
     ],
@@ -12649,7 +13691,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧃",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "water",
@@ -12675,7 +13723,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "wa",
       "ter"
@@ -12705,7 +13753,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "💧",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "cake",
@@ -12731,7 +13785,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "cake"
     ],
@@ -12760,7 +13814,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍰",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "fish",
@@ -12786,7 +13846,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "fish"
     ],
@@ -12815,7 +13875,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🐟",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "rice",
@@ -12841,7 +13907,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "rice"
     ],
@@ -12875,7 +13941,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍚",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "hungry",
@@ -12901,7 +13973,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "hun",
       "gry"
@@ -12931,7 +14003,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "one",
@@ -12957,7 +14035,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "one"
     ],
@@ -12986,7 +14064,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "two",
@@ -13012,7 +14096,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "two"
     ],
@@ -13041,7 +14125,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "three",
@@ -13067,7 +14157,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "three"
     ],
@@ -13101,7 +14191,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "four",
@@ -13127,7 +14223,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "four"
     ],
@@ -13161,7 +14257,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "five",
@@ -13187,7 +14289,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "five"
     ],
@@ -13216,7 +14318,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "six",
@@ -13242,7 +14350,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "six"
     ],
@@ -13271,7 +14379,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "seven",
@@ -13297,7 +14411,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "sev",
       "en"
@@ -13327,7 +14441,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "eight",
@@ -13353,7 +14473,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "eight"
     ],
@@ -13382,7 +14502,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "nine",
@@ -13408,7 +14534,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "nine"
     ],
@@ -13437,7 +14563,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "ten",
@@ -13463,7 +14595,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "ten"
     ],
@@ -13492,7 +14624,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "doll",
@@ -13518,7 +14656,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "doll"
     ],
@@ -13547,7 +14685,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧸",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "boat",
@@ -13573,7 +14717,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "boat"
     ],
@@ -13602,7 +14746,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⛵",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "balloon",
@@ -13628,7 +14778,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "bal",
       "loon"
@@ -13658,7 +14808,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎈",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "car",
@@ -13684,7 +14840,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "car"
     ],
@@ -13713,7 +14869,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🚗",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "plane",
@@ -13739,7 +14901,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "plane"
     ],
@@ -13768,7 +14930,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "✈️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "kite",
@@ -13794,7 +14962,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "kite"
     ],
@@ -13823,7 +14991,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🪁",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "gift",
@@ -13849,7 +15023,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "gift"
     ],
@@ -13878,7 +15052,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎁",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "birthday",
@@ -13904,7 +15084,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "出生的那一天 → 生日",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "birth",
       "day"
@@ -13944,7 +15124,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎂",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "happy",
@@ -13970,7 +15156,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "hap",
       "py"
@@ -14000,7 +15186,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "😊",
+    "anim": {
+      "kind": "glow",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-glow"
+    }
   },
   {
     "id": "boy",
@@ -14026,7 +15218,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "boy"
     ],
@@ -14055,7 +15247,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "girl",
@@ -14081,7 +15279,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "girl"
     ],
@@ -14115,7 +15313,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "teacher",
@@ -14141,7 +15345,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "teach",
       "er"
@@ -14181,7 +15385,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "student",
@@ -14207,7 +15417,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "stu",
       "dent"
@@ -14237,7 +15447,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pupil",
@@ -14263,7 +15479,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pupil"
     ],
@@ -14292,7 +15508,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "friend",
@@ -14318,7 +15540,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "friend"
     ],
@@ -14347,7 +15569,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "today",
@@ -14373,7 +15601,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "to",
       "day"
@@ -14403,7 +15631,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "new",
@@ -14429,7 +15663,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "new"
     ],
@@ -14458,7 +15692,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "China",
@@ -14484,7 +15724,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Chi",
       "na"
@@ -14514,7 +15754,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "Canada",
@@ -14540,7 +15786,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Cana",
       "da"
@@ -14570,7 +15816,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "where",
@@ -14596,7 +15848,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "where"
     ],
@@ -14625,7 +15877,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "father",
@@ -14651,7 +15909,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "fa",
       "ther"
@@ -14686,7 +15944,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "mother",
@@ -14712,7 +15976,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "moth",
       "er"
@@ -14747,7 +16011,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "grandfather",
@@ -14773,7 +16043,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "隔了一辈的爸爸 → 爷爷/外公",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "grand",
       "fa",
@@ -14809,7 +16079,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "grandmother",
@@ -14835,7 +16111,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "隔了一辈的妈妈 → 奶奶/外婆",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "grand",
       "moth",
@@ -14871,7 +16147,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "brother",
@@ -14897,7 +16179,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "broth",
       "er"
@@ -14932,7 +16214,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "sister",
@@ -14958,7 +16246,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "sis",
       "ter"
@@ -14988,7 +16276,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "man",
@@ -15014,7 +16308,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "man"
     ],
@@ -15043,7 +16337,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "woman",
@@ -15069,7 +16369,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "wom",
       "an"
@@ -15099,7 +16399,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "who",
@@ -15125,7 +16431,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "who"
     ],
@@ -15149,7 +16455,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "tall",
@@ -15175,7 +16487,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "tall"
     ],
@@ -15204,7 +16516,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "short",
@@ -15230,7 +16548,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "short"
     ],
@@ -15264,7 +16582,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "long",
@@ -15290,7 +16614,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "long"
     ],
@@ -15319,7 +16643,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "small",
@@ -15345,7 +16675,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "small"
     ],
@@ -15374,7 +16704,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "big",
@@ -15400,7 +16736,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "big"
     ],
@@ -15429,7 +16765,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "thin",
@@ -15455,7 +16797,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "thin"
     ],
@@ -15484,7 +16826,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "fat",
@@ -15510,7 +16858,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "fat"
     ],
@@ -15539,7 +16887,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "giraffe",
@@ -15565,7 +16919,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "gi",
       "raffe"
@@ -15605,7 +16959,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🦒",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "deer",
@@ -15631,7 +16991,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "deer"
     ],
@@ -15665,7 +17025,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🦌",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "animal",
@@ -15691,7 +17057,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "an",
       "i",
@@ -15722,7 +17088,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "tail",
@@ -15748,7 +17120,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "tail"
     ],
@@ -15777,7 +17149,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "under",
@@ -15803,7 +17181,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "un",
       "der"
@@ -15828,7 +17206,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "chair",
@@ -15854,7 +17238,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "chair"
     ],
@@ -15893,7 +17277,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🪑",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "desk",
@@ -15919,7 +17309,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "desk"
     ],
@@ -15948,7 +17338,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🪑",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "cap",
@@ -15974,7 +17370,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "cap"
     ],
@@ -16003,7 +17399,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧢",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "map",
@@ -16029,7 +17431,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "map"
     ],
@@ -16058,7 +17460,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🗺️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "toy",
@@ -16084,7 +17492,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "toy"
     ],
@@ -16113,7 +17521,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧸",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "box",
@@ -16139,7 +17553,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "box"
     ],
@@ -16168,7 +17582,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📦",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pear",
@@ -16194,7 +17614,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "pear"
     ],
@@ -16228,7 +17648,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍐",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "banana",
@@ -16254,7 +17680,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "ba",
       "nana"
@@ -16284,7 +17710,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍌",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "watermelon",
@@ -16310,7 +17742,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "水分很多的瓜 → 西瓜",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "wa",
       "ter",
@@ -16342,7 +17774,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍉",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "strawberry",
@@ -16368,7 +17806,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "straw",
       "ber",
@@ -16399,7 +17837,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍓",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "grape",
@@ -16425,7 +17869,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "grape"
     ],
@@ -16454,7 +17898,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍇",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "fruit",
@@ -16480,7 +17930,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "fruit"
     ],
@@ -16509,7 +17959,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🍏",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "buy",
@@ -16535,7 +17991,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "buy"
     ],
@@ -16565,7 +18021,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "eleven",
@@ -16591,7 +18053,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "eleven"
     ],
@@ -16620,7 +18082,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "twelve",
@@ -16646,7 +18114,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "twelve"
     ],
@@ -16675,7 +18143,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "thirteen",
@@ -16701,7 +18175,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "thir",
       "teen"
@@ -16741,7 +18215,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "fourteen",
@@ -16767,7 +18247,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "four",
       "teen"
@@ -16807,7 +18287,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "fifteen",
@@ -16833,7 +18319,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "fif",
       "teen"
@@ -16863,7 +18349,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "sixteen",
@@ -16889,7 +18381,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "six",
       "teen"
@@ -16919,7 +18411,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "seventeen",
@@ -16945,7 +18443,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "sev",
       "en",
@@ -16976,7 +18474,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "eighteen",
@@ -17002,7 +18506,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "eigh",
       "teen"
@@ -17032,7 +18536,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "nineteen",
@@ -17058,7 +18568,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "nine",
       "teen"
@@ -17088,7 +18598,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "twenty",
@@ -17114,7 +18630,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "twen",
       "ty"
@@ -17144,7 +18660,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "excuse",
@@ -17170,7 +18692,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "ex",
       "cuse"
@@ -17203,7 +18725,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "handbag",
@@ -17229,7 +18757,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "hand",
       "bag"
@@ -17259,7 +18787,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "pardon",
@@ -17285,7 +18819,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "par",
       "don"
@@ -17310,7 +18844,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "watch",
@@ -17336,7 +18876,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "watch"
     ],
@@ -17365,7 +18905,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⌚",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "coat",
@@ -17391,7 +18937,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "coat"
     ],
@@ -17420,7 +18966,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🧥",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "dress",
@@ -17446,7 +18998,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "dress"
     ],
@@ -17475,7 +19027,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👗",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "skirt",
@@ -17501,7 +19059,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "skirt"
     ],
@@ -17530,7 +19088,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👗",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "shirt",
@@ -17556,7 +19120,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "shirt"
     ],
@@ -17590,7 +19154,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👕",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "house",
@@ -17616,7 +19186,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "house"
     ],
@@ -17650,7 +19220,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🏠",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "umbrella",
@@ -17676,7 +19252,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "um",
       "brel",
@@ -17707,7 +19283,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "☂️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "ticket",
@@ -17733,7 +19315,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "tick",
       "et"
@@ -17763,7 +19345,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "🎫",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "number",
@@ -17789,7 +19377,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "num",
       "ber"
@@ -17819,7 +19407,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "cloakroom",
@@ -17845,7 +19439,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "放外套的房间 → 衣帽间",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "cloak",
       "room"
@@ -17880,7 +19474,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "suit",
@@ -17906,7 +19506,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "suit"
     ],
@@ -17935,7 +19535,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "son",
@@ -17961,7 +19567,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "son"
     ],
@@ -17990,7 +19596,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "daughter",
@@ -18016,7 +19628,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "daugh",
       "ter"
@@ -18046,7 +19658,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "meet",
@@ -18072,7 +19690,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "meet"
     ],
@@ -18104,7 +19722,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "nationality",
@@ -18130,7 +19754,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "na",
       "tion",
@@ -18163,7 +19787,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "job",
@@ -18189,7 +19819,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "job"
     ],
@@ -18218,7 +19848,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "keyboard",
@@ -18244,7 +19880,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "装着一排按键的板 → 键盘",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "key",
       "board"
@@ -18279,7 +19915,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "⌨️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "operator",
@@ -18305,7 +19947,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "op",
       "er",
@@ -18337,7 +19979,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "engineer",
@@ -18363,7 +20011,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "en",
       "gi",
@@ -18404,7 +20052,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "housewife",
@@ -18430,7 +20084,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "操持家的人 → 家庭主妇",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "house",
       "wife"
@@ -18465,7 +20119,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "postman",
@@ -18491,7 +20151,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "送邮件的人 → 邮递员",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "post",
       "man"
@@ -18521,7 +20181,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📮",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "nurse",
@@ -18547,7 +20213,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "nurse"
     ],
@@ -18581,7 +20247,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👩‍⚕️",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "mechanic",
@@ -18607,7 +20279,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "me",
       "chan",
@@ -18638,7 +20310,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "hairdresser",
@@ -18664,7 +20342,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "打理头发的人 → 理发师",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "hair",
       "dress",
@@ -18700,7 +20378,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "policeman",
@@ -18726,7 +20410,7 @@
     "formation": "复合词（词 + 词）",
     "logic": "警察队伍里的人 → 警察",
     "parts": [],
-    "etymologyStatus": "教学整理：词根语源见 roots.json；故事化表述为助记，不作学术词源结论",
+    "etymologyStatus": "真实合成：由两个已有单词拼起来，合成逻辑可查；不涉及拉丁/希腊词根。",
     "syllables": [
       "po",
       "lice",
@@ -18757,7 +20441,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "👮",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "busy",
@@ -18783,7 +20473,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "busy"
     ],
@@ -18812,7 +20502,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "lazy",
@@ -18838,7 +20534,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "lazy"
     ],
@@ -18867,7 +20563,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "clean",
@@ -18893,7 +20595,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "clean"
     ],
@@ -18922,7 +20624,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "dirty",
@@ -18948,7 +20656,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "dirty"
     ],
@@ -18977,7 +20685,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "hot",
@@ -19003,7 +20717,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "hot"
     ],
@@ -19032,7 +20746,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "cold",
@@ -19058,7 +20778,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "cold"
     ],
@@ -19087,7 +20807,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "young",
@@ -19113,7 +20839,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "young"
     ],
@@ -19147,7 +20873,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "French",
@@ -19173,7 +20905,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "French"
     ],
@@ -19202,7 +20934,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "German",
@@ -19228,7 +20966,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Ger",
       "man"
@@ -19263,7 +21001,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "Japanese",
@@ -19289,7 +21033,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Ja",
       "pa",
@@ -19320,7 +21064,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "Chinese",
@@ -19346,7 +21096,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Chi",
       "nese"
@@ -19381,7 +21131,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "English",
@@ -19407,7 +21163,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Eng",
       "lish"
@@ -19442,7 +21198,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "American",
@@ -19468,7 +21230,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Amer",
       "i",
@@ -19499,7 +21261,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "Italian",
@@ -19525,7 +21293,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "Ital",
       "ian"
@@ -19555,7 +21323,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "make",
@@ -19581,7 +21355,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "make"
     ],
@@ -19606,12 +21380,29 @@
       "verbType": "ABB",
       "verbRule": "不规则动词三态需单独记忆"
     },
-    "phrases": [],
+    "phrases": [
+      {
+        "p": "make up",
+        "cn": "编造；化妆",
+        "why": "up=拼起来/完成 → 把零散的「拼」成一个故事或一张脸"
+      },
+      {
+        "p": "make sure",
+        "cn": "确保",
+        "why": "sure=确定 → 把事情做到确定为止"
+      }
+    ],
     "sent": "Let's make together! 我们一起做；制造吧！",
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "bounce",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-bounce"
+    }
   },
   {
     "id": "model",
@@ -19637,7 +21428,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "mod",
       "el"
@@ -19667,7 +21458,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "well",
@@ -19693,7 +21490,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "well"
     ],
@@ -19717,7 +21514,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "fine",
@@ -19743,7 +21546,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "fine"
     ],
@@ -19772,7 +21575,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   },
   {
     "id": "tomorrow",
@@ -19798,7 +21607,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "to",
       "mor",
@@ -19834,7 +21643,13 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "float",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-float"
+    }
   },
   {
     "id": "nice",
@@ -19860,7 +21675,7 @@
     "formation": "本族语基础词",
     "logic": "这个义项来自英语自己的老词（像中文的「山」「水」），没有前缀、词根、后缀可拆，直接把声音和样子记住就好，不要硬编故事。",
     "parts": [],
-    "etymologyStatus": "不适用构词推导",
+    "etymologyStatus": "整体记忆，不适用构词推导：英语自己的老词，没有可拆的前后缀词根；不要硬编词源故事。",
     "syllables": [
       "nice"
     ],
@@ -19894,6 +21709,12 @@
     "sentBasis": "按「小厨房 / 超市 / 手工 / 和猫玩」生活场景模板生成",
     "confuse": [],
     "freqBasis": "教学近似分档（参考 COCA / BNC 高频词表的教学分级思路，非逐词精确排名）；默认先推高频",
-    "variant": null
+    "variant": null,
+    "image": "📘",
+    "anim": {
+      "kind": "pulse",
+      "label": "点开词条看小图动起来（可在设置里关闭动画）",
+      "css": "anim-pulse"
+    }
   }
 ]

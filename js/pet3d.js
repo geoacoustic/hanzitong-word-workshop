@@ -46,6 +46,18 @@
   }
   function hex(h){ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
   function shade(c,k){ return 'rgb('+c.map(x=>clamp(Math.round(x*k),0,255)).join(',')+')'; }
+  // PBR 风格：高光 + 边缘光，让程序化模型更有质感（不引外部贴图，完全离线）
+  function pbrShade(c, ndl, ndv, spec){
+    const diff=0.55+0.55*Math.max(0,ndl);            // 漫反射
+    const rim=Math.pow(1-Math.max(0,ndv),3)*0.35;     // 边缘光，勾出毛发轮廓
+    const specular=Math.pow(Math.max(0,ndl),16)*spec; // 镜面高光，模拟毛发光泽
+    return 'rgb('+c.map(x=>clamp(Math.round(x*(diff+rim)+specular*255),0,255)).join(',')+')';
+  }
+  // 情绪：从饱食度推断（饿了没精神、饱了活蹦乱跳）
+  function moodOf(){
+    try{ const S=stateNow(); const sat=(S&&S.pet&&typeof S.pet.sat==='number')?S.pet.sat:70;
+      return sat<40?'hungry':(sat>=80?'happy':'calm'); }catch(e){ return 'calm'; }
+  }
 
   // ---------- 宠物造型 ----------
   const PALETTES={
@@ -132,18 +144,28 @@
     }
     step(dt){
       this.t+=dt;
-      if(!this.dragging) this.yaw+=dt*.45;
+      const mood=moodOf();
+      const energy=mood==='hungry'?.5:(mood==='happy'?1.4:1);
+      if(!this.dragging) this.yaw+=dt*.45*energy;
       if(this.jump>0) this.jump=Math.max(0,this.jump-dt*1.7);
-      // 每 3~5 秒眨一次眼
+      // 眨眼：开心时更频繁，饿了慢吞吞
       if(this.blink>0) this.blink=Math.max(0,this.blink-dt);
-      else if(Math.random()<dt*.35) this.blink=.13;
+      else if(Math.random()<dt*.35*energy) this.blink=.13;
+      // 摸头呼噜：happy 时气泡说悄悄话
+      if(mood==='happy' && Math.random()<dt*.08 && window.Pet3D&&Pet3D.say) Pet3D.say(['呼噜呼噜～','好舒服呀～','最喜欢你了！'][Math.floor(Math.random()*3)]);
       this.draw();
     }
     draw(){
       const ctx=this.ctx,w=this.w,h=this.h;
       ctx.clearRect(0,0,w,h);
+      const mood=moodOf();                                 // 情绪影响动作与光泽
+      const energy=mood==='hungry'?.45:(mood==='happy'?1.35:1);
       const focal=w*1.35, cx=w/2, cy=h*.56;
-      const bob=Math.sin(this.t*2.2)*.05 + Math.sin((1-this.jump)*Math.PI)*(this.jump>0?.55:0);
+      // 柔和地面投影，让小宠"站"在舞台上而不是飘着
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx, h*.88, w*.24, h*.045, 0, 0, TAU);
+      ctx.fillStyle='rgba(90,70,80,.12)'; ctx.fill(); ctx.restore();
+      const bob=Math.sin(this.t*2.2*energy)*.05*energy + Math.sin((1-this.jump)*Math.PI)*(this.jump>0?.55:0);
       const cyaw=Math.cos(this.yaw), syaw=Math.sin(this.yaw);
       const cp=Math.cos(this.pitch), sp=Math.sin(this.pitch);
       const lid=this.blink>0;
@@ -169,9 +191,12 @@
         // 把法线也转到世界坐标
         let wy=ny*cp-nz*sp,wz=ny*sp+nz*cp;
         let wx=nx*cyaw+wz*syaw; wz=-nx*syaw+wz*cyaw;
-        const light=clamp(-.35*wx+.7*wy+.6*wz,-1,1);
-        const k=.68+.36*Math.max(0,light);
-        faces.push({pts,z:zs.reduce((s,v)=>s+v,0)/zs.length,c:shade(f.c,k)});
+        // 主光 + 补光 + 视线方向，模拟摄影棚柔光
+        const ndl=clamp(-.35*wx+.7*wy+.6*wz,-1,1);          // 主光
+        const fill=clamp(.3*wx-.2*wy+.5*wz,-1,1);            // 补光
+        const ndv=clamp(Math.abs(wz),0,1);                    // 与视线夹角（边缘光用）
+        faces.push({pts,z:zs.reduce((s,v)=>s+v,0)/zs.length,
+          c:pbrShade(f.c, Math.max(ndl,fill*.5), ndv, mood==='happy'?0.22:0.14)});
       }
       faces.sort((a,b)=>b.z-a.z);
       for(const f of faces){
@@ -208,7 +233,11 @@
     }catch(e){} }
   }
   function tapReact(r){
-    if(!r) return; r.jump=1; say(SAY[Math.floor(Math.random()*SAY.length)]);
+    if(!r) return; r.jump=1;
+    const mood=moodOf();
+    if(mood==='hungry') say('咕噜咕噜…我饿了，喂我一点吧～');
+    else if(mood==='happy') say(['呼噜呼噜～','好舒服呀～','最喜欢你了！'][Math.floor(Math.random()*3)]);
+    else say(SAY[Math.floor(Math.random()*SAY.length)]);
   }
   function bindCanvas(canvas,getR){
     const down=e=>{ const r=getR(); if(!r)return; r.dragging=true; r._x=e.clientX; r._y=e.clientY; r._moved=0;
@@ -291,9 +320,10 @@
     else setTimeout(boot,350);
   }
   window.Pet3D={
-    sync, boot, lazyBoot,
+    sync, boot, lazyBoot, say,
     spin(){ if(stageR){ stageR.yaw+=Math.PI*2; stageR.jump=1; } },
     pat(){ tapReact(stageR); },
+    mood: moodOf,
     toggle(){ if(window.toggle3D) window.toggle3D(); else sync(); }
   };
   // 兜底：即使页面没主动调用 lazyBoot，load 后也会在空闲时启动
